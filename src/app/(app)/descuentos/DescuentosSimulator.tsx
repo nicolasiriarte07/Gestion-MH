@@ -1,6 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import Card from "@/components/ds/Card";
+import Input from "@/components/ds/Input";
 import type { Product } from "@/lib/types";
 import { formatCurrency } from "@/lib/currency";
 
@@ -63,135 +66,139 @@ export default function DescuentosSimulator({
   );
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-end gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div className="font-inter space-y-4">
+      <Card padding="sm" className="flex flex-wrap items-end gap-4">
         <label className="block text-sm">
-          <span className="mb-1 block font-medium text-slate-700">
+          <span className="mb-1 block font-semibold text-mh-ink">
             Descuento a aplicar (%)
           </span>
-          <input
-            type="number"
-            step="1"
-            min="0"
-            max="100"
-            value={discountPct}
-            onChange={(e) => setDiscountPct(Number(e.target.value) || 0)}
-            className="w-32 rounded-md border border-slate-300 px-3 py-1.5 text-sm focus:border-brand focus:outline-none"
-          />
+          <div className="w-32">
+            <Input
+              type="number"
+              step="1"
+              min="0"
+              max="100"
+              value={discountPct}
+              onChange={(e) => setDiscountPct(Number(e.target.value) || 0)}
+            />
+          </div>
         </label>
         <label className="block flex-1 text-sm">
-          <span className="mb-1 block font-medium text-slate-700">
+          <span className="mb-1 block font-semibold text-mh-ink">
             Buscar producto
           </span>
-          <input
-            type="text"
-            placeholder="Buscar por código o descripción..."
-            value={search}
-            onChange={(e) => {
-              setSearch(e.target.value);
-              setPage(1);
-            }}
-            className="w-full max-w-md rounded-md border border-slate-300 px-3 py-1.5 text-sm focus:border-brand focus:outline-none"
-          />
+          <div className="max-w-md">
+            <Input
+              type="text"
+              placeholder="Buscar por código o descripción..."
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setPage(1);
+              }}
+            />
+          </div>
         </label>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-mh-ink-muted">
           {filtered.length} producto(s) con Costo cargado
         </p>
-      </div>
+      </Card>
 
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b border-slate-200 bg-slate-50 text-left text-xs tracking-wide text-slate-500 uppercase">
-              <th className="px-4 py-2 font-medium">Producto</th>
-              <th className="px-4 py-2 text-right font-medium">Costo</th>
-              <th className="px-4 py-2 text-right font-medium">P. Web</th>
-              {FINANCIAL_COST_OPTIONS.map((option) => (
-                <th key={option.key} className="px-4 py-2 text-right font-medium">
-                  {option.label} ({formatPct(option.pct)})
-                </th>
+      <Card padding="none" className="overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-mh-border bg-mh-bg text-left text-xs font-semibold tracking-wide text-mh-ink-muted uppercase">
+                <th className="px-4 py-2">Producto</th>
+                <th className="px-4 py-2 text-right">Costo</th>
+                <th className="px-4 py-2 text-right">P. Web</th>
+                {FINANCIAL_COST_OPTIONS.map((option) => (
+                  <th key={option.key} className="px-4 py-2 text-right">
+                    {option.label} ({formatPct(option.pct)})
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {pagedProducts.map((product) => (
+                <tr key={product.id} className="border-b border-mh-border/70">
+                  <td className="px-4 py-2">
+                    <p className="font-bold text-mh-ink">
+                      {product.description}
+                    </p>
+                    <p className="text-xs text-mh-ink-muted">{product.sku}</p>
+                  </td>
+                  <td className="tabular-nums-mh px-4 py-2 text-right text-mh-ink">
+                    {formatCurrency(product.cost)}
+                  </td>
+                  <td className="tabular-nums-mh px-4 py-2 text-right text-mh-ink">
+                    {formatCurrency(product.price_web)}
+                  </td>
+                  {FINANCIAL_COST_OPTIONS.map((option) => {
+                    const { amount, marginPct } = netProfitFor(
+                      product.price_web,
+                      product.cost,
+                      discountPct,
+                      option.pct
+                    );
+                    const colorClass =
+                      amount >= 0 ? "text-emerald-600" : "text-red-600";
+                    return (
+                      <td key={option.key} className="tabular-nums-mh px-4 py-2 text-right">
+                        <p className={`font-semibold ${colorClass}`}>
+                          {formatCurrency(amount)}
+                        </p>
+                        <p className={`text-xs ${colorClass}`}>
+                          {formatPct(marginPct)}
+                        </p>
+                      </td>
+                    );
+                  })}
+                </tr>
               ))}
-            </tr>
-          </thead>
-          <tbody>
-            {pagedProducts.map((product) => (
-              <tr key={product.id} className="border-b border-slate-100">
-                <td className="px-4 py-2">
-                  <p className="font-medium text-slate-900">
-                    {product.description}
-                  </p>
-                  <p className="text-xs text-slate-400">{product.sku}</p>
-                </td>
-                <td className="px-4 py-2 text-right text-slate-700">
-                  {formatCurrency(product.cost)}
-                </td>
-                <td className="px-4 py-2 text-right text-slate-700">
-                  {formatCurrency(product.price_web)}
-                </td>
-                {FINANCIAL_COST_OPTIONS.map((option) => {
-                  const { amount, marginPct } = netProfitFor(
-                    product.price_web,
-                    product.cost,
-                    discountPct,
-                    option.pct
-                  );
-                  const colorClass =
-                    amount >= 0 ? "text-emerald-700" : "text-red-600";
-                  return (
-                    <td key={option.key} className="px-4 py-2 text-right">
-                      <p className={`font-semibold ${colorClass}`}>
-                        {formatCurrency(amount)}
-                      </p>
-                      <p className={`text-xs ${colorClass}`}>
-                        {formatPct(marginPct)}
-                      </p>
-                    </td>
-                  );
-                })}
-              </tr>
-            ))}
-            {pagedProducts.length === 0 && (
-              <tr>
-                <td
-                  colSpan={3 + FINANCIAL_COST_OPTIONS.length}
-                  className="px-4 py-8 text-center text-slate-400"
-                >
-                  No hay productos que coincidan con la búsqueda.
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
+              {pagedProducts.length === 0 && (
+                <tr>
+                  <td
+                    colSpan={3 + FINANCIAL_COST_OPTIONS.length}
+                    className="px-4 py-8 text-center text-mh-ink-muted"
+                  >
+                    No hay productos que coincidan con la búsqueda.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
 
         {filtered.length > 0 && (
-          <div className="flex items-center justify-between border-t border-slate-200 px-4 py-2 text-xs text-slate-500">
+          <div className="flex items-center justify-between border-t border-mh-border px-4 py-3 text-xs text-mh-ink-muted">
             <span>
               Mostrando {(currentPage - 1) * PRODUCTS_PER_PAGE + 1}–
               {Math.min(currentPage * PRODUCTS_PER_PAGE, filtered.length)} de{" "}
               {filtered.length} producto(s)
             </span>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1">
               <button
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={currentPage <= 1}
-                className="rounded-md border border-slate-300 px-2.5 py-1 font-medium text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-lg p-1.5 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-30"
               >
-                Anterior
+                <ChevronLeft size={16} />
               </button>
-              <span>
-                Página {currentPage} de {totalPages}
+              <span className="px-2 text-sm font-semibold text-mh-ink">
+                {currentPage} / {totalPages}
               </span>
               <button
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={currentPage >= totalPages}
-                className="rounded-md border border-slate-300 px-2.5 py-1 font-medium text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-lg p-1.5 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-30"
               >
-                Siguiente
+                <ChevronRight size={16} />
               </button>
             </div>
           </div>
         )}
-      </div>
+      </Card>
     </div>
   );
 }

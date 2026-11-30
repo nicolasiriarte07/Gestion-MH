@@ -26,12 +26,12 @@ export default async function SimuladorWebPage() {
     : 0;
 
   return (
-    <div className="space-y-4">
+    <div className="font-inter space-y-6">
       <div>
-        <h1 className="text-lg font-semibold text-slate-900">
+        <h1 className="text-[1.75rem] leading-tight font-extrabold tracking-tight text-mh-ink">
           Simulador Web
         </h1>
-        <p className="text-sm text-slate-500">
+        <p className="mt-1 text-sm font-medium text-mh-ink-muted">
           Simulá la rentabilidad de una venta por la web según el medio de
           pago elegido.
         </p>

@@ -1,6 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Card from "@/components/ds/Card";
+import Input from "@/components/ds/Input";
+import Select from "@/components/ds/Select";
 import { formatCurrency } from "@/lib/currency";
 import { parseFlexibleNumber } from "@/lib/excel";
 
@@ -96,110 +99,107 @@ export default function SimuladorWeb({
   }
 
   return (
-    <div className="space-y-4">
-      <div className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-3">
+    <div className="font-inter space-y-4">
+      <Card padding="sm" className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <label className="block text-sm">
-          <span className="mb-1 block font-medium text-slate-700">
+          <span className="mb-1 block font-semibold text-mh-ink">
             Precio de venta
           </span>
-          <input
+          <Input
             type="text"
             inputMode="numeric"
             defaultValue={formatCurrency(price)}
             onFocus={(e) => e.target.select()}
             onBlur={handlePriceBlur}
-            className="w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm focus:border-brand focus:outline-none"
           />
         </label>
         <label className="block text-sm">
-          <span className="mb-1 block font-medium text-slate-700">
+          <span className="mb-1 block font-semibold text-mh-ink">
             COGS (%)
           </span>
-          <input
+          <Input
             type="number"
             step="0.1"
             value={cogsPct}
             onChange={(e) => setCogsPct(Number(e.target.value) || 0)}
-            className="w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm focus:border-brand focus:outline-none"
           />
         </label>
         <label className="block text-sm">
-          <span className="mb-1 block font-medium text-slate-700">
+          <span className="mb-1 block font-semibold text-mh-ink">
             Costo financiero
           </span>
-          <select
+          <Select
             value={financialKey}
             onChange={(e) => setFinancialKey(e.target.value as FinancialCostKey)}
-            className="w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm focus:border-brand focus:outline-none"
           >
             {FINANCIAL_COST_OPTIONS.map((o) => (
               <option key={o.key} value={o.key}>
                 {o.label} ({formatPct(o.pct)})
               </option>
             ))}
-          </select>
+          </Select>
         </label>
-      </div>
+      </Card>
 
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <Card padding="none" className="overflow-hidden">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-slate-200 bg-slate-50 text-left text-xs tracking-wide text-slate-500 uppercase">
-              <th className="px-4 py-2 font-medium">Concepto</th>
-              <th className="px-4 py-2 text-right font-medium">
+            <tr className="border-b border-mh-border bg-mh-bg text-left text-xs font-semibold tracking-wide text-mh-ink-muted uppercase">
+              <th className="px-4 py-2">Concepto</th>
+              <th className="px-4 py-2 text-right">
                 % s/ precio de venta
               </th>
-              <th className="px-4 py-2 text-right font-medium">Monto ($)</th>
+              <th className="px-4 py-2 text-right">Monto ($)</th>
             </tr>
           </thead>
           <tbody>
-            <tr className="border-b border-slate-100 bg-slate-50/60">
-              <td className="px-4 py-2 font-semibold text-slate-900">
+            <tr className="border-b border-mh-border/70 bg-mh-bg/60">
+              <td className="px-4 py-2 font-bold text-mh-ink">
                 Precio de venta
               </td>
-              <td className="px-4 py-2 text-right font-semibold text-slate-900">
+              <td className="tabular-nums-mh px-4 py-2 text-right font-bold text-mh-ink">
                 100,0%
               </td>
-              <td className="px-4 py-2 text-right font-semibold text-slate-900">
+              <td className="tabular-nums-mh px-4 py-2 text-right font-bold text-mh-ink">
                 {formatCurrency(price)}
               </td>
             </tr>
             {rows.map((r) => (
-              <tr key={r.label} className="border-b border-slate-100">
-                <td className="px-4 py-2 text-slate-700">{r.label}</td>
-                <td className="px-4 py-2 text-right text-slate-700">
+              <tr key={r.label} className="border-b border-mh-border/70">
+                <td className="px-4 py-2 text-mh-ink">{r.label}</td>
+                <td className="tabular-nums-mh px-4 py-2 text-right text-mh-ink">
                   {formatPct(r.pct)}
                 </td>
-                <td className="px-4 py-2 text-right text-slate-700">
+                <td className="tabular-nums-mh px-4 py-2 text-right text-mh-ink">
                   {formatCurrency((price * r.pct) / 100)}
                 </td>
               </tr>
             ))}
-            <tr className="border-b border-slate-100 bg-slate-50">
-              <td className="px-4 py-2 font-semibold text-slate-900">
+            <tr className="border-b border-mh-border/70 bg-mh-bg">
+              <td className="px-4 py-2 font-bold text-mh-ink">
                 Total costos variables
               </td>
-              <td className="px-4 py-2 text-right font-semibold text-slate-900">
+              <td className="tabular-nums-mh px-4 py-2 text-right font-bold text-mh-ink">
                 {formatPct(totalVariablePct)}
               </td>
-              <td className="px-4 py-2 text-right font-semibold text-slate-900">
+              <td className="tabular-nums-mh px-4 py-2 text-right font-bold text-mh-ink">
                 {formatCurrency(totalVariableAmount)}
               </td>
             </tr>
             <tr>
-              <td className="px-4 py-2 font-semibold text-slate-900">
+              <td className="px-4 py-2 font-bold text-mh-ink">
                 Ganancia neta
               </td>
               <td
-                className={`px-4 py-2 text-right font-semibold ${
-                  netProfitPct >= 0 ? "text-emerald-700" : "text-red-600"
+                className={`tabular-nums-mh px-4 py-2 text-right font-bold ${
+                  netProfitPct >= 0 ? "text-emerald-600" : "text-red-600"
                 }`}
               >
                 {formatPct(netProfitPct)}
               </td>
               <td
-                className={`px-4 py-2 text-right font-semibold ${
-                  netProfitAmount >= 0 ? "text-emerald-700" : "text-red-600"
+                className={`tabular-nums-mh px-4 py-2 text-right font-bold ${
+                  netProfitAmount >= 0 ? "text-emerald-600" : "text-red-600"
                 }`}
               >
                 {formatCurrency(netProfitAmount)}
@@ -207,21 +207,21 @@ export default function SimuladorWeb({
             </tr>
           </tbody>
         </table>
-      </div>
+      </Card>
 
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <Card padding="none" className="overflow-hidden">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-slate-200 bg-slate-50 text-left text-xs tracking-wide text-slate-500 uppercase">
-              <th className="px-4 py-2 font-medium" colSpan={2}>
+            <tr className="border-b border-mh-border bg-mh-bg text-left text-xs font-semibold tracking-wide text-mh-ink-muted uppercase">
+              <th className="px-4 py-2" colSpan={2}>
                 Costos fijos mensuales
               </th>
             </tr>
           </thead>
           <tbody>
             {FIXED_COST_DEFAULTS.map((c) => (
-              <tr key={c.key} className="border-b border-slate-100">
-                <td className="px-4 py-2 text-slate-700">{c.label}</td>
+              <tr key={c.key} className="border-b border-mh-border/70">
+                <td className="px-4 py-2 text-mh-ink">{c.label}</td>
                 <td className="px-4 py-2 text-right">
                   <input
                     type="text"
@@ -229,40 +229,40 @@ export default function SimuladorWeb({
                     defaultValue={formatCurrency(fixedCosts[c.key])}
                     onFocus={(e) => e.target.select()}
                     onBlur={(e) => handleFixedCostBlur(c.key, e)}
-                    className="w-40 rounded-md border border-transparent px-2 py-1 text-right text-slate-700 hover:border-slate-300 focus:border-brand focus:outline-none"
+                    className="tabular-nums-mh w-40 rounded-lg border border-transparent px-2 py-1 text-right text-mh-ink hover:border-mh-border focus:border-mh-pink focus:bg-mh-surface focus:outline-none"
                   />
                 </td>
               </tr>
             ))}
-            <tr className="bg-slate-50">
-              <td className="px-4 py-2 font-semibold text-slate-900">
+            <tr className="bg-mh-bg">
+              <td className="px-4 py-2 font-bold text-mh-ink">
                 Total costos fijos
               </td>
-              <td className="px-4 py-2 text-right font-semibold text-slate-900">
+              <td className="tabular-nums-mh px-4 py-2 text-right font-bold text-mh-ink">
                 {formatCurrency(totalFixedCosts)}
               </td>
             </tr>
           </tbody>
         </table>
-      </div>
+      </Card>
 
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <Card padding="none" className="overflow-hidden">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-slate-200 bg-slate-50 text-left text-xs tracking-wide text-slate-500 uppercase">
-              <th className="px-4 py-2 font-medium" colSpan={2}>
+            <tr className="border-b border-mh-border bg-mh-bg text-left text-xs font-semibold tracking-wide text-mh-ink-muted uppercase">
+              <th className="px-4 py-2" colSpan={2}>
                 Punto de equilibrio mensual
               </th>
             </tr>
           </thead>
           <tbody>
-            <tr className="border-b border-slate-100">
-              <td className="px-4 py-2 text-slate-700">
+            <tr className="border-b border-mh-border/70">
+              <td className="px-4 py-2 text-mh-ink">
                 Ganancia neta por unidad vendida
               </td>
               <td
-                className={`px-4 py-2 text-right font-semibold ${
-                  netProfitAmount >= 0 ? "text-emerald-700" : "text-red-600"
+                className={`tabular-nums-mh px-4 py-2 text-right font-bold ${
+                  netProfitAmount >= 0 ? "text-emerald-600" : "text-red-600"
                 }`}
               >
                 {formatCurrency(netProfitAmount)}
@@ -270,19 +270,19 @@ export default function SimuladorWeb({
             </tr>
             {canBreakEven ? (
               <>
-                <tr className="border-b border-slate-100">
-                  <td className="px-4 py-2 font-semibold text-slate-900">
+                <tr className="border-b border-mh-border/70">
+                  <td className="px-4 py-2 font-bold text-mh-ink">
                     Unidades mínimas para cubrir costos fijos
                   </td>
-                  <td className="px-4 py-2 text-right font-semibold text-slate-900">
+                  <td className="tabular-nums-mh px-4 py-2 text-right font-bold text-mh-ink">
                     {breakEvenUnits} unid./mes
                   </td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-2 font-semibold text-slate-900">
+                  <td className="px-4 py-2 font-bold text-mh-ink">
                     Facturación mínima mensual
                   </td>
-                  <td className="px-4 py-2 text-right font-semibold text-slate-900">
+                  <td className="tabular-nums-mh px-4 py-2 text-right font-bold text-mh-ink">
                     {formatCurrency(breakEvenRevenue ?? 0)}
                   </td>
                 </tr>
@@ -298,7 +298,7 @@ export default function SimuladorWeb({
             )}
           </tbody>
         </table>
-      </div>
+      </Card>
     </div>
   );
 }

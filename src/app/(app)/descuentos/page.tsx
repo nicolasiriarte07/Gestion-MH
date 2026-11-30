@@ -19,10 +19,12 @@ export default async function DescuentosPage() {
   );
 
   return (
-    <div className="space-y-4">
+    <div className="font-inter space-y-6">
       <div>
-        <h1 className="text-lg font-semibold text-slate-900">Descuentos</h1>
-        <p className="text-sm text-slate-500">
+        <h1 className="text-[1.75rem] leading-tight font-extrabold tracking-tight text-mh-ink">
+          Descuentos
+        </h1>
+        <p className="mt-1 text-sm font-medium text-mh-ink-muted">
           Probá un % de descuento y mirá la ganancia neta resultante por
           producto, en cada medio de pago, para saber hasta cuánto podés
           descontar.
