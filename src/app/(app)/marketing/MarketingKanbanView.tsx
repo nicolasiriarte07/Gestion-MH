@@ -62,7 +62,8 @@ export default function MarketingKanbanView({
                         {itemTitle(item)}
                       </p>
                       <p className="mt-1 text-xs text-mh-ink-muted">
-                        {itemStartDate(item)} · {formatCurrency(itemInvestment(item))}
+                        {itemStartDate(item)} ·{" "}
+                        <span className="tabular-nums-mh">{formatCurrency(itemInvestment(item))}</span>
                       </p>
                     </Card>
                   </button>

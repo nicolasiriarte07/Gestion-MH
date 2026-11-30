@@ -3,11 +3,9 @@
 import { useState } from "react";
 import { Plus, Sparkles, Tag, CheckSquare, Upload, Download } from "lucide-react";
 import type { BusinessUnit } from "@/lib/types";
+import Button from "@/components/ds/Button";
 import MarketingQuickCreateModal from "./MarketingQuickCreateModal";
 import { itemTitle, itemStartDate, itemEndDate, itemInvestment, itemStatus, statusLabel, todayISO, type MarketingItem } from "./normalize";
-
-const buttonClass =
-  "flex items-center gap-1.5 rounded-xl border border-mh-border bg-white px-3.5 py-2.5 text-sm font-semibold text-mh-ink shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white";
 
 function toCsvValue(value: string | number): string {
   const text = String(value);
@@ -57,30 +55,34 @@ export default function MarketingToolbar({
   return (
     <>
       <div className="flex flex-wrap items-center gap-2">
-        <button className={buttonClass} onClick={() => setCreating("campaign")}>
-          <Plus size={16} />
+        <Button variant="secondary" icon={<Plus size={16} />} onClick={() => setCreating("campaign")}>
           Nueva campaña
-        </button>
-        <button className={buttonClass} onClick={() => setCreating("post")}>
-          <Sparkles size={16} />
+        </Button>
+        <Button variant="secondary" icon={<Sparkles size={16} />} onClick={() => setCreating("post")}>
           Nueva publicación
-        </button>
-        <button className={buttonClass} disabled title="Próximamente: Descuentos es un módulo aparte">
-          <Tag size={16} />
+        </Button>
+        <Button
+          variant="secondary"
+          icon={<Tag size={16} />}
+          disabled
+          title="Próximamente: Descuentos es un módulo aparte"
+        >
           Nueva promoción
-        </button>
-        <button className={buttonClass} disabled title="Próximamente: no existe una entidad de tareas">
-          <CheckSquare size={16} />
+        </Button>
+        <Button
+          variant="secondary"
+          icon={<CheckSquare size={16} />}
+          disabled
+          title="Próximamente: no existe una entidad de tareas"
+        >
           Nueva tarea
-        </button>
-        <button className={buttonClass} disabled title="Próximamente">
-          <Upload size={16} />
+        </Button>
+        <Button variant="secondary" icon={<Upload size={16} />} disabled title="Próximamente">
           Importar calendario
-        </button>
-        <button className={buttonClass} onClick={() => exportCsv(items)}>
-          <Download size={16} />
+        </Button>
+        <Button variant="secondary" icon={<Download size={16} />} onClick={() => exportCsv(items)}>
           Exportar
-        </button>
+        </Button>
       </div>
 
       {creating && (

@@ -5,6 +5,9 @@ import { useRouter } from "next/navigation";
 import { Copy, CheckCircle2, Trash2 } from "lucide-react";
 import Drawer from "@/components/ds/Drawer";
 import Badge from "@/components/ds/Badge";
+import Input from "@/components/ds/Input";
+import Select from "@/components/ds/Select";
+import Button from "@/components/ds/Button";
 import { formatCurrency } from "@/lib/currency";
 import { parseFlexibleNumber } from "@/lib/excel";
 import type { BusinessUnit, ContentType } from "@/lib/types";
@@ -159,8 +162,7 @@ export default function MarketingItemDrawer({
           <>
             <label className="block">
               <span className={labelClass}>Concepto</span>
-              <input
-                className={inputClass}
+              <Input
                 defaultValue={item.data.concept}
                 onBlur={(e) => {
                   const v = e.target.value.trim();
@@ -183,8 +185,7 @@ export default function MarketingItemDrawer({
             <div className="grid grid-cols-2 gap-3">
               <label className="block">
                 <span className={labelClass}>Vertical</span>
-                <select
-                  className={inputClass}
+                <Select
                   defaultValue={item.data.business_unit_id ?? ""}
                   onChange={(e) => saveField({ business_unit_id: e.target.value || null })}
                 >
@@ -194,12 +195,11 @@ export default function MarketingItemDrawer({
                       {bu.name}
                     </option>
                   ))}
-                </select>
+                </Select>
               </label>
               <label className="block">
                 <span className={labelClass}>Tipo de contenido</span>
-                <select
-                  className={inputClass}
+                <Select
                   defaultValue={item.data.content_type ?? ""}
                   onChange={(e) =>
                     saveField({ content_type: (e.target.value as ContentType) || null })
@@ -213,14 +213,13 @@ export default function MarketingItemDrawer({
                       </option>
                     )
                   )}
-                </select>
+                </Select>
               </label>
             </div>
             <label className="block">
               <span className={labelClass}>Fecha de publicación</span>
-              <input
+              <Input
                 type="date"
-                className={inputClass}
                 defaultValue={item.data.publish_date}
                 onChange={(e) => e.target.value && saveField({ publish_date: e.target.value })}
               />
@@ -250,8 +249,7 @@ export default function MarketingItemDrawer({
           <>
             <label className="block">
               <span className={labelClass}>Nombre de la campaña</span>
-              <input
-                className={inputClass}
+              <Input
                 defaultValue={item.data.campaign_name}
                 onBlur={(e) => {
                   const v = e.target.value.trim();
@@ -262,18 +260,16 @@ export default function MarketingItemDrawer({
             <div className="grid grid-cols-2 gap-3">
               <label className="block">
                 <span className={labelClass}>Fecha de inicio</span>
-                <input
+                <Input
                   type="date"
-                  className={inputClass}
                   defaultValue={item.data.start_date}
                   onChange={(e) => e.target.value && saveField({ start_date: e.target.value })}
                 />
               </label>
               <label className="block">
                 <span className={labelClass}>Fecha de fin</span>
-                <input
+                <Input
                   type="date"
-                  className={inputClass}
                   defaultValue={item.data.end_date}
                   onChange={(e) => e.target.value && saveField({ end_date: e.target.value })}
                 />
@@ -281,8 +277,7 @@ export default function MarketingItemDrawer({
             </div>
             <label className="block">
               <span className={labelClass}>Alcance estimado</span>
-              <input
-                className={inputClass}
+              <Input
                 defaultValue={String(item.data.reach)}
                 onBlur={(e) => {
                   const v = parseFlexibleNumber(e.target.value);
@@ -295,8 +290,8 @@ export default function MarketingItemDrawer({
 
         <label className="block">
           <span className={labelClass}>Inversión</span>
-          <input
-            className={inputClass}
+          <Input
+            className="tabular-nums-mh"
             defaultValue={formatCurrency(item.data.investment_ars)}
             onFocus={(e) => e.target.select()}
             onBlur={(e) => {
@@ -310,31 +305,27 @@ export default function MarketingItemDrawer({
 
       <div className="space-y-2 border-t border-mh-border p-6">
         <div className="grid grid-cols-2 gap-2">
-          <button
-            onClick={handleDuplicate}
-            disabled={saving}
-            className="flex items-center justify-center gap-1.5 rounded-xl border border-mh-border px-4 py-2.5 text-sm font-semibold text-mh-ink hover:bg-slate-50 disabled:opacity-50"
-          >
-            <Copy size={16} />
+          <Button variant="secondary" icon={<Copy size={16} />} disabled={saving} onClick={handleDuplicate}>
             Duplicar
-          </button>
-          <button
-            onClick={handleFinish}
+          </Button>
+          <Button
+            variant="secondary"
+            icon={<CheckCircle2 size={16} />}
             disabled={saving || alreadyFinished}
-            className="flex items-center justify-center gap-1.5 rounded-xl border border-mh-border px-4 py-2.5 text-sm font-semibold text-mh-ink hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+            onClick={handleFinish}
           >
-            <CheckCircle2 size={16} />
             Finalizar
-          </button>
+          </Button>
         </div>
-        <button
-          onClick={handleDelete}
+        <Button
+          variant="ghost"
+          className="w-full text-red-600 hover:bg-red-50"
+          icon={<Trash2 size={16} />}
           disabled={saving}
-          className="flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-50 disabled:opacity-50"
+          onClick={handleDelete}
         >
-          <Trash2 size={16} />
           Eliminar
-        </button>
+        </Button>
       </div>
         </>
       )}

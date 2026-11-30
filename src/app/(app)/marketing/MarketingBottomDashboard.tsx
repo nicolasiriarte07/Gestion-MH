@@ -1,6 +1,7 @@
-import { Megaphone } from "lucide-react";
+import { CalendarClock, Megaphone } from "lucide-react";
 import Card from "@/components/ds/Card";
 import Donut, { type DonutRow } from "@/components/ds/Donut";
+import EmptyState from "@/components/ds/EmptyState";
 import { itemTitle, itemStartDate, todayISO, type MarketingItem } from "./normalize";
 
 export type MonthlyPerformanceRow = {
@@ -70,13 +71,11 @@ export default function MarketingBottomDashboard({
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       <Card padding="sm">
         <p className="mb-4 text-sm font-bold text-mh-ink">Campañas por canal</p>
-        <div className="flex flex-col items-center gap-2 py-6 text-center">
-          <Megaphone size={24} className="text-slate-300" />
-          <p className="max-w-[28ch] text-sm text-mh-ink-muted">
-            No hay un canal (Instagram, Facebook, Google, Email, WhatsApp) cargado por campaña
-            o publicación en el sistema.
-          </p>
-        </div>
+        <EmptyState
+          icon={Megaphone}
+          title="Sin canal cargado"
+          description="No hay un canal (Instagram, Facebook, Google, Email, WhatsApp) cargado por campaña o publicación en el sistema."
+        />
       </Card>
 
       <Card padding="sm">
@@ -87,7 +86,11 @@ export default function MarketingBottomDashboard({
       <Card padding="sm">
         <p className="mb-4 text-sm font-bold text-mh-ink">Próximas acciones</p>
         {upcomingActions.length === 0 ? (
-          <p className="text-sm text-mh-ink-muted">No hay próximas acciones cargadas.</p>
+          <EmptyState
+            icon={CalendarClock}
+            title="Sin próximas acciones"
+            description="No hay próximas acciones cargadas."
+          />
         ) : (
           <ol className="space-y-4 border-l-2 border-mh-border pl-4">
             {upcomingActions.map((item) => (

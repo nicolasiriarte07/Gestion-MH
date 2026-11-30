@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import type { AdCampaign, BusinessUnit, MarketingPost } from "@/lib/types";
 import {
   itemStartDate,
@@ -85,10 +86,16 @@ export default function MarketingView({
 
   return (
     <div className="font-inter space-y-8">
-      <MarketingHeader
-        subtitle={`${items.length} acción(es) de comunicación`}
-        businessUnits={businessUnits}
-      />
+      <motion.div
+        initial={{ opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.18 }}
+      >
+        <MarketingHeader
+          subtitle={`${items.length} acción(es) de comunicación`}
+          businessUnits={businessUnits}
+        />
+      </motion.div>
 
       <MarketingToolbar items={items} businessUnits={businessUnits} />
 
@@ -108,11 +115,17 @@ export default function MarketingView({
         )}
       </div>
 
-      <MarketingBottomDashboard
-        campaignStatusRows={campaignStatusRows}
-        upcomingActions={upcomingActions}
-        monthlyPerformance={monthlyPerformance}
-      />
+      <motion.div
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.18 }}
+      >
+        <MarketingBottomDashboard
+          campaignStatusRows={campaignStatusRows}
+          upcomingActions={upcomingActions}
+          monthlyPerformance={monthlyPerformance}
+        />
+      </motion.div>
 
       <MarketingItemDrawer
         item={selectedItem}

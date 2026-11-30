@@ -3,13 +3,14 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Modal from "@/components/Modal";
+import Input from "@/components/ds/Input";
+import Select from "@/components/ds/Select";
+import Button from "@/components/ds/Button";
 import type { BusinessUnit } from "@/lib/types";
 import { createMarketingPost } from "./actions";
 import { createAdCampaign } from "./pauta-actions";
 import { todayISO } from "./normalize";
 
-const inputClass =
-  "font-inter w-full rounded-xl border border-mh-border px-3 py-2 text-sm text-mh-ink focus:border-mh-pink focus:outline-none";
 const labelClass = "mb-1 block text-sm font-semibold text-mh-ink";
 
 // Mismos campos mínimos que ya pedía la fila "borrador" de la tabla
@@ -80,42 +81,29 @@ export default function MarketingQuickCreateModal({
         )}
         <label className="block">
           <span className={labelClass}>{kind === "post" ? "Concepto" : "Nombre de la campaña"}</span>
-          <input className={inputClass} value={name} onChange={(e) => setName(e.target.value)} autoFocus />
+          <Input value={name} onChange={(e) => setName(e.target.value)} autoFocus />
         </label>
         {kind === "post" && (
           <label className="block">
             <span className={labelClass}>Vertical</span>
-            <select
-              className={inputClass}
-              value={businessUnitId}
-              onChange={(e) => setBusinessUnitId(e.target.value)}
-            >
+            <Select value={businessUnitId} onChange={(e) => setBusinessUnitId(e.target.value)}>
               <option value="">Sin asignar</option>
               {businessUnits.map((bu) => (
                 <option key={bu.id} value={bu.id}>
                   {bu.name}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
         )}
         <label className="block">
           <span className={labelClass}>{kind === "post" ? "Fecha de publicación" : "Fecha de inicio"}</span>
-          <input
-            type="date"
-            className={inputClass}
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-          />
+          <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
         </label>
         <div className="flex justify-end pt-1">
-          <button
-            onClick={handleSave}
-            disabled={saving}
-            className="rounded-xl bg-mh-pink px-4 py-2.5 text-sm font-semibold text-white hover:bg-mh-pink-dark disabled:opacity-50"
-          >
+          <Button disabled={saving} onClick={handleSave}>
             {saving ? "Guardando..." : "Crear"}
-          </button>
+          </Button>
         </div>
       </div>
     </Modal>

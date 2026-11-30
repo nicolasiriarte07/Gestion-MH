@@ -1,5 +1,7 @@
+import { CalendarX } from "lucide-react";
 import Card from "@/components/ds/Card";
 import Badge from "@/components/ds/Badge";
+import EmptyState from "@/components/ds/EmptyState";
 import { formatCurrency } from "@/lib/currency";
 import {
   itemStartDate,
@@ -43,9 +45,11 @@ export default function MarketingAgendaView({
   if (days.length === 0) {
     return (
       <Card padding="sm" className="font-inter">
-        <p className="py-8 text-center text-sm text-mh-ink-muted">
-          Todavía no hay campañas ni publicaciones cargadas.
-        </p>
+        <EmptyState
+          icon={CalendarX}
+          title="Sin acciones cargadas"
+          description="Todavía no hay campañas ni publicaciones cargadas."
+        />
       </Card>
     );
   }
@@ -71,7 +75,7 @@ export default function MarketingAgendaView({
                     <p className="truncate text-sm font-bold text-mh-ink">{itemTitle(item)}</p>
                     <p className="text-xs text-mh-ink-muted">
                       {item.kind === "post" ? "Publicación orgánica" : "Campaña de pauta"} ·{" "}
-                      {formatCurrency(itemInvestment(item))}
+                      <span className="tabular-nums-mh">{formatCurrency(itemInvestment(item))}</span>
                     </p>
                   </div>
                   <Badge tone={statusTone(status)}>{statusLabel(status)}</Badge>
