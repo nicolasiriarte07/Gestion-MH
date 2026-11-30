@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Plus, Users, CheckCircle2, Wallet, ShoppingBag, Clock } from "lucide-react";
