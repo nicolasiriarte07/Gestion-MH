@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ChevronDown } from "lucide-react";
 import Card from "@/components/ds/Card";
+import Select from "@/components/ds/Select";
 import { formatCurrency } from "@/lib/currency";
 import type { SaleItem } from "@/lib/types";
 
@@ -91,22 +91,14 @@ export default function EquipamientosMonthlyChart({ rows }: { rows: SaleItem[] }
     <Card padding="none" className="font-inter overflow-hidden">
       <div className="flex items-center justify-between border-b border-mh-border px-6 py-4">
         <p className="text-sm font-bold text-mh-ink">Análisis Mensual</p>
-        <div className="relative">
-          <select
-            value={metric}
-            onChange={(e) => setMetric(e.target.value as Metric)}
-            className="appearance-none rounded-xl border border-mh-border bg-mh-bg py-2 pr-9 pl-3 text-sm font-medium text-mh-ink focus:border-mh-pink focus:outline-none"
-          >
+        <div className="w-48">
+          <Select value={metric} onChange={(e) => setMetric(e.target.value as Metric)}>
             {(Object.entries(METRIC_LABELS) as [Metric, string][]).map(([key, label]) => (
               <option key={key} value={key}>
                 {label}
               </option>
             ))}
-          </select>
-          <ChevronDown
-            size={14}
-            className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-mh-ink-muted"
-          />
+          </Select>
         </div>
       </div>
 

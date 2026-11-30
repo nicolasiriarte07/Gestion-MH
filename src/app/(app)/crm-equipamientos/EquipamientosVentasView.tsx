@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { DollarSign, ShoppingCart, TrendingUp } from "lucide-react";
 import Card from "@/components/ds/Card";
+import Select from "@/components/ds/Select";
 import { formatCurrency, type Currency } from "@/lib/currency";
 import type { SaleItem } from "@/lib/types";
 import EquipamientosVentasTable from "./EquipamientosVentasTable";
@@ -45,7 +46,7 @@ function StatCard({
         <p className="text-sm font-semibold text-mh-ink-muted">{label}</p>
         <Icon size={18} className={iconClassName} />
       </div>
-      <p className={`mt-3 text-2xl font-extrabold tracking-tight ${valueClassName}`}>
+      <p className={`tabular-nums-mh mt-3 text-2xl font-extrabold tracking-tight ${valueClassName}`}>
         {value}
       </p>
       <p className="mt-1 text-xs text-mh-ink-muted">{sublabel}</p>
@@ -78,20 +79,18 @@ export default function EquipamientosVentasView({ rows }: { rows: SaleItem[] }) 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2.5">
-        <select
-          value={month}
-          onChange={(e) => setMonth(e.target.value)}
-          className="rounded-xl border border-mh-border bg-white px-3 py-2.5 text-sm font-medium text-mh-ink focus:border-mh-pink focus:outline-none"
-        >
-          <option value={ALL_MONTHS}>Todos los meses</option>
-          {months.map((m) => (
-            <option key={m} value={m}>
-              {monthLabel(m)}
-            </option>
-          ))}
-        </select>
+        <div className="w-52">
+          <Select value={month} onChange={(e) => setMonth(e.target.value)}>
+            <option value={ALL_MONTHS}>Todos los meses</option>
+            {months.map((m) => (
+              <option key={m} value={m}>
+                {monthLabel(m)}
+              </option>
+            ))}
+          </Select>
+        </div>
 
-        <div className="flex items-center gap-1 rounded-xl border border-mh-border bg-white p-1">
+        <div className="flex items-center gap-1 rounded-mh-control border border-mh-border bg-mh-surface p-1">
           {(["ars", "usd"] as Currency[]).map((c) => (
             <button
               key={c}

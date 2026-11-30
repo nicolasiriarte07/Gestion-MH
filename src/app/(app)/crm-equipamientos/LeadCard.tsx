@@ -61,7 +61,7 @@ export default function LeadCard({
         e.dataTransfer.effectAllowed = "move";
       }}
       onClick={() => onOpenContact(contact.id)}
-      className="cursor-grab space-y-2 rounded-xl border border-mh-border bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:border-mh-pink/40 active:cursor-grabbing"
+      className="cursor-grab space-y-2 rounded-xl border border-mh-border bg-mh-surface p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:border-mh-pink/40 active:cursor-grabbing"
     >
       <div className="flex items-center gap-2">
         <Avatar name={contact.name || contact.business_name || "?"} size={28} />

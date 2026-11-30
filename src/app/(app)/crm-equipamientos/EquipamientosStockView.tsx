@@ -25,7 +25,7 @@ function StatCard({
         <p className="text-sm font-semibold text-mh-ink-muted">{label}</p>
         <Icon size={18} className={iconClassName} />
       </div>
-      <p className={`mt-3 text-2xl font-extrabold tracking-tight ${valueClassName}`}>
+      <p className={`tabular-nums-mh mt-3 text-2xl font-extrabold tracking-tight ${valueClassName}`}>
         {value}
       </p>
       <p className="mt-1 text-xs text-mh-ink-muted">{sublabel}</p>

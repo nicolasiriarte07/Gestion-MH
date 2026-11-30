@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import Modal from "@/components/Modal";
+import Input from "@/components/ds/Input";
+import Select from "@/components/ds/Select";
+import Button from "@/components/ds/Button";
 import { formatCurrency } from "@/lib/currency";
 import {
   INSTALLMENT_FREQUENCIES,
@@ -89,10 +92,9 @@ export default function NewInstallmentSaleModal({
       <form onSubmit={handleSubmit} className="font-inter space-y-4">
         <div>
           <label className={labelClass}>Cliente</label>
-          <input
+          <Input
             autoFocus
             list="crm-installment-client-names"
-            className={inputClass}
             value={clientName}
             onChange={(e) => setClientName(e.target.value)}
           />
@@ -105,25 +107,19 @@ export default function NewInstallmentSaleModal({
 
         <div>
           <label className={labelClass}>Producto</label>
-          <input className={inputClass} value={product} onChange={(e) => setProduct(e.target.value)} />
+          <Input value={product} onChange={(e) => setProduct(e.target.value)} />
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className={labelClass}>Fecha de venta</label>
-            <input
-              type="date"
-              className={inputClass}
-              value={saleDate}
-              onChange={(e) => setSaleDate(e.target.value)}
-            />
+            <Input type="date" value={saleDate} onChange={(e) => setSaleDate(e.target.value)} />
           </div>
           <div>
             <label className={labelClass}>Entrega</label>
-            <input
+            <Input
               type="number"
               step="0.01"
-              className={inputClass}
               value={downPayment}
               onChange={(e) => setDownPayment(e.target.value)}
               placeholder="0"
@@ -134,24 +130,19 @@ export default function NewInstallmentSaleModal({
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className={labelClass}>Frecuencia de cuota</label>
-            <select
-              className={inputClass}
-              value={frequency}
-              onChange={(e) => setFrequency(e.target.value as InstallmentFrequency)}
-            >
+            <Select value={frequency} onChange={(e) => setFrequency(e.target.value as InstallmentFrequency)}>
               {INSTALLMENT_FREQUENCIES.map((f) => (
                 <option key={f} value={f}>
                   {FREQUENCY_LABELS[f]}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
           <div>
             <label className={labelClass}>Monto de cada cuota</label>
-            <input
+            <Input
               type="number"
               step="0.01"
-              className={inputClass}
               value={installmentAmount}
               onChange={(e) => setInstallmentAmount(e.target.value)}
               placeholder="0"
@@ -162,22 +153,16 @@ export default function NewInstallmentSaleModal({
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className={labelClass}>Cantidad de cuotas</label>
-            <input
+            <Input
               type="number"
               min={1}
-              className={inputClass}
               value={installmentsCount}
               onChange={(e) => setInstallmentsCount(e.target.value)}
             />
           </div>
           <div>
             <label className={labelClass}>Fecha de la 1ª cuota</label>
-            <input
-              type="date"
-              className={inputClass}
-              value={firstDueDate}
-              onChange={(e) => setFirstDueDate(e.target.value)}
-            />
+            <Input type="date" value={firstDueDate} onChange={(e) => setFirstDueDate(e.target.value)} />
           </div>
         </div>
 
@@ -201,20 +186,12 @@ export default function NewInstallmentSaleModal({
         {error && <p className="text-sm text-red-600">{error}</p>}
 
         <div className="flex justify-end gap-2 border-t border-mh-border pt-4">
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-xl px-4 py-2 text-sm font-semibold text-mh-ink-muted hover:bg-slate-50"
-          >
+          <Button type="button" variant="ghost" onClick={onClose}>
             Cancelar
-          </button>
-          <button
-            type="submit"
-            disabled={saving}
-            className="rounded-xl bg-mh-pink px-4 py-2 text-sm font-semibold text-white hover:bg-mh-pink-dark disabled:opacity-50"
-          >
+          </Button>
+          <Button type="submit" disabled={saving}>
             {saving ? "Guardando..." : "Guardar"}
-          </button>
+          </Button>
         </div>
       </form>
     </Modal>

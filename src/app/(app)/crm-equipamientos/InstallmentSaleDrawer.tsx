@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CheckCircle2, Circle, Trash2 } from "lucide-react";
 import Drawer from "@/components/ds/Drawer";
 import Badge from "@/components/ds/Badge";
+import Button from "@/components/ds/Button";
 import { formatCurrency } from "@/lib/currency";
 import type { CrmInstallment, CrmInstallmentSale, InstallmentFrequency } from "@/lib/types";
 import { deleteInstallmentSale, toggleInstallmentPaid } from "./actions";
@@ -86,7 +87,7 @@ export default function InstallmentSaleDrawer({
               </div>
               <div>
                 <p className="text-xs font-semibold text-mh-ink-muted">Entrega</p>
-                <p className="font-semibold text-mh-ink">{formatCurrency(sale.down_payment)}</p>
+                <p className="tabular-nums-mh font-semibold text-mh-ink">{formatCurrency(sale.down_payment)}</p>
               </div>
               <div>
                 <p className="text-xs font-semibold text-mh-ink-muted">Frecuencia</p>
@@ -96,7 +97,7 @@ export default function InstallmentSaleDrawer({
               </div>
               <div>
                 <p className="text-xs font-semibold text-mh-ink-muted">Total del plan</p>
-                <p className="font-semibold text-mh-ink">{formatCurrency(total)}</p>
+                <p className="tabular-nums-mh font-semibold text-mh-ink">{formatCurrency(total)}</p>
               </div>
             </div>
 
@@ -108,7 +109,7 @@ export default function InstallmentSaleDrawer({
 
             <div>
               <p className="mb-2 text-sm font-bold text-mh-ink">
-                Cuotas · {formatCurrency(pending)} pendiente
+                Cuotas · <span className="tabular-nums-mh">{formatCurrency(pending)}</span> pendiente
               </p>
               <div className="space-y-1.5">
                 {installments.map((inst) => (
@@ -131,7 +132,7 @@ export default function InstallmentSaleDrawer({
                         <p className="text-xs text-mh-ink-muted">Vence {inst.due_date}</p>
                       </div>
                     </div>
-                    <span className="text-sm font-bold text-mh-ink">
+                    <span className="tabular-nums-mh text-sm font-bold text-mh-ink">
                       {formatCurrency(inst.amount)}
                     </span>
                   </button>
@@ -141,14 +142,15 @@ export default function InstallmentSaleDrawer({
           </div>
 
           <div className="border-t border-mh-border p-6">
-            <button
-              onClick={handleDelete}
+            <Button
+              variant="ghost"
+              className="w-full text-red-600 hover:bg-red-50"
+              icon={<Trash2 size={16} />}
               disabled={deleting}
-              className="flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-50 disabled:opacity-50"
+              onClick={handleDelete}
             >
-              <Trash2 size={16} />
               Eliminar venta
-            </button>
+            </Button>
           </div>
         </>
       )}

@@ -45,7 +45,7 @@ export default function FollowUpBanner({
             <button
               key={contact.id}
               onClick={() => onSelect(contact.id)}
-              className="flex shrink-0 flex-col items-start gap-1 rounded-xl border border-mh-border bg-white px-3 py-2 text-left hover:border-mh-pink/40"
+              className="flex shrink-0 flex-col items-start gap-1 rounded-xl border border-mh-border bg-mh-surface px-3 py-2 text-left hover:border-mh-pink/40"
             >
               <div className="flex items-center gap-1.5">
                 <span className="text-sm font-semibold text-mh-ink">{contact.name}</span>

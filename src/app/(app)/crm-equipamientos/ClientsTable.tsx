@@ -252,7 +252,7 @@ export default function ClientsTable({
                     {openMenuId === row.id && (
                       <div
                         ref={menuRef}
-                        className="absolute top-full right-3 z-20 w-40 rounded-xl border border-mh-border bg-white py-1 shadow-lg"
+                        className="absolute top-full right-3 z-20 w-40 rounded-xl border border-mh-border bg-mh-surface py-1 shadow-lg"
                       >
                         <button
                           onClick={() => handleDelete(row)}

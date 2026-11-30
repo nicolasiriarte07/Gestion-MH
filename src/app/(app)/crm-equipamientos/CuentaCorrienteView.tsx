@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { AlertTriangle, Plus, Wallet } from "lucide-react";
 import KpiCard from "@/components/ds/KpiCard";
+import Button from "@/components/ds/Button";
 import { formatCurrency } from "@/lib/currency";
 import type { CrmInstallment, CrmInstallmentSale } from "@/lib/types";
 import ReceivablesCalendarGrid, { type CalendarInstallment } from "./ReceivablesCalendarGrid";
@@ -85,13 +86,9 @@ export default function CuentaCorrienteView({
             Cuentas a cobrar de clientes financiados en cuotas.
           </p>
         </div>
-        <button
-          onClick={() => setCreating(true)}
-          className="flex items-center gap-1.5 rounded-xl bg-mh-pink px-4 py-2.5 text-sm font-semibold text-white hover:bg-mh-pink-dark"
-        >
-          <Plus size={16} />
+        <Button variant="primary" icon={<Plus size={16} />} onClick={() => setCreating(true)}>
           Nueva venta
-        </button>
+        </Button>
       </div>
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">

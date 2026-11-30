@@ -58,7 +58,7 @@ export default function EquipamientosVentasTable({
                 <td className="overflow-hidden px-3 py-3 text-mh-ink">
                   <p className="truncate">{row.product_description_raw}</p>
                 </td>
-                <td className="overflow-hidden px-3 py-3 font-semibold text-mh-ink">
+                <td className="tabular-nums-mh overflow-hidden px-3 py-3 font-semibold text-mh-ink">
                   <p className="truncate">
                     {formatCurrency(
                       currency === "usd" ? (row.amount_usd ?? 0) : row.subtotal_with_iva,
