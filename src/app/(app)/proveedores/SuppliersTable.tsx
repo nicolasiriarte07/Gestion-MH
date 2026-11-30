@@ -13,6 +13,7 @@ import {
 import Card from "@/components/ds/Card";
 import Badge from "@/components/ds/Badge";
 import Avatar from "@/components/ds/Avatar";
+import Button from "@/components/ds/Button";
 import { formatCurrency } from "@/lib/currency";
 import type { Supplier } from "@/lib/types";
 import { deleteSupplier } from "./actions";
@@ -99,14 +100,16 @@ export default function SuppliersTable({ rows }: { rows: SupplierRow[] }) {
           <span className="text-sm font-semibold text-mh-pink">
             {selectedIds.size} seleccionado(s)
           </span>
-          <button
-            onClick={handleDeleteSelected}
+          <Button
+            variant="secondary"
+            size="sm"
+            className="text-red-600 hover:bg-red-50"
+            icon={<Trash2 size={14} />}
             disabled={deleting}
-            className="flex items-center gap-1.5 rounded-lg border border-mh-border px-3 py-1.5 text-xs font-semibold text-red-600 hover:border-red-300 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+            onClick={handleDeleteSelected}
           >
-            <Trash2 size={14} />
             Eliminar
-          </button>
+          </Button>
         </div>
       )}
 
@@ -194,10 +197,10 @@ export default function SuppliersTable({ rows }: { rows: SupplierRow[] }) {
                     {row.cash_discount != null ? `${row.cash_discount}%` : "—"}
                   </p>
                 </td>
-                <td className="overflow-hidden px-3 py-3 font-medium text-mh-ink">
+                <td className="tabular-nums-mh overflow-hidden px-3 py-3 font-medium text-mh-ink">
                   <p className="truncate">{formatCurrency(row.totalPurchased)}</p>
                 </td>
-                <td className="overflow-hidden px-3 py-3">
+                <td className="tabular-nums-mh overflow-hidden px-3 py-3">
                   <p className={`truncate font-bold ${row.balance > 0 ? "text-red-600" : "text-mh-ink"}`}>
                     {formatCurrency(row.balance)}
                   </p>
@@ -220,7 +223,7 @@ export default function SuppliersTable({ rows }: { rows: SupplierRow[] }) {
                   {openMenuId === row.id && (
                     <div
                       ref={menuRef}
-                      className="absolute top-full right-3 z-20 w-40 rounded-xl border border-mh-border bg-white py-1 shadow-lg"
+                      className="absolute top-full right-3 z-20 w-40 rounded-xl border border-mh-border bg-mh-surface py-1 shadow-lg"
                     >
                       <Link
                         href={`/proveedores/${row.id}/editar`}

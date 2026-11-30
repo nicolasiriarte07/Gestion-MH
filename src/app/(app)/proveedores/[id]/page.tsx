@@ -6,6 +6,7 @@ import type { Brand, Supplier, SupplierBalance } from "@/lib/types";
 import { formatCurrency } from "@/lib/currency";
 import Badge from "@/components/ds/Badge";
 import Avatar from "@/components/ds/Avatar";
+import { buttonClasses } from "@/components/ds/Button";
 import SupplierTabs, { type SupplierTab } from "./SupplierTabs";
 import SupplierSummaryTab from "./SupplierSummaryTab";
 import SupplierProductsTab from "./SupplierProductsTab";
@@ -100,17 +101,14 @@ export default async function SupplierDetailPage({
           <div className="text-right">
             <p className="text-xs font-semibold text-mh-ink-muted">Saldo de cuenta corriente</p>
             <p
-              className={`text-xl font-extrabold ${
+              className={`tabular-nums-mh text-xl font-extrabold ${
                 supplierBalance.balance > 0 ? "text-red-600" : "text-mh-ink"
               }`}
             >
               {formatCurrency(supplierBalance.balance)}
             </p>
           </div>
-          <Link
-            href={`/proveedores/${id}/editar`}
-            className="flex items-center gap-1.5 rounded-xl bg-mh-pink px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:bg-mh-pink-dark"
-          >
+          <Link href={`/proveedores/${id}/editar`} className={buttonClasses("primary")}>
             <Pencil size={16} />
             Editar
           </Link>

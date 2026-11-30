@@ -24,7 +24,7 @@ export default function SupplierNotes({
         cheques&quot;, &quot;Siempre mejora precio a fin de mes&quot;).
       </p>
       <AutoGrowTextarea
-        className="w-full rounded-xl border border-mh-border px-3 py-2 text-sm focus:border-mh-pink focus:outline-none"
+        className="w-full rounded-mh-control border border-mh-border bg-mh-surface px-3 py-2 text-sm focus:border-mh-pink focus:outline-none"
         defaultValue={initialNotes ?? ""}
         onBlur={async (e) => {
           const value = e.target.value.trim();

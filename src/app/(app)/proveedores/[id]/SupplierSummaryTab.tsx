@@ -19,7 +19,7 @@ function StatCard({
   return (
     <Card padding="sm" title={title}>
       <p className="text-xs font-semibold text-mh-ink-muted">{label}</p>
-      <p className="mt-1 truncate text-2xl font-extrabold text-mh-ink">
+      <p className="tabular-nums-mh mt-1 truncate text-2xl font-extrabold text-mh-ink">
         {value}
       </p>
     </Card>

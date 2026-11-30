@@ -8,6 +8,8 @@ import { formatCurrency } from "@/lib/currency";
 import { parseFlexibleNumber } from "@/lib/excel";
 import Modal from "@/components/Modal";
 import Card from "@/components/ds/Card";
+import Input from "@/components/ds/Input";
+import Button from "@/components/ds/Button";
 import { addLedgerEntry, deleteLedgerEntry } from "../actions";
 
 function todayISO(): string {
@@ -93,13 +95,9 @@ export default function SupplierPaymentsTable({
   return (
     <div className="font-inter space-y-4">
       <div className="flex justify-end">
-        <button
-          onClick={() => setShowModal(true)}
-          className="flex items-center gap-1.5 rounded-xl bg-mh-pink px-4 py-2.5 text-sm font-semibold text-white hover:bg-mh-pink-dark"
-        >
-          <Plus size={16} />
+        <Button icon={<Plus size={16} />} onClick={() => setShowModal(true)}>
           Registrar pago
-        </button>
+        </Button>
       </div>
 
       <Card padding="none" className="overflow-hidden">
@@ -124,7 +122,7 @@ export default function SupplierPaymentsTable({
                   <td className="px-4 py-3 whitespace-nowrap text-mh-ink-muted">
                     {p.entry_date}
                   </td>
-                  <td className="px-3 py-3 font-bold text-mh-ink">
+                  <td className="tabular-nums-mh px-3 py-3 font-bold text-mh-ink">
                     {formatCurrency(p.credit)}
                   </td>
                   <td className="px-3 py-3 text-mh-ink-muted">
@@ -167,9 +165,8 @@ export default function SupplierPaymentsTable({
             )}
             <label className="block text-sm">
               <span className="mb-1 block font-semibold text-mh-ink">Fecha</span>
-              <input
+              <Input
                 type="date"
-                className="w-full rounded-xl border border-mh-border px-3 py-2 text-sm focus:border-mh-pink focus:outline-none"
                 value={form.entry_date}
                 onChange={(e) =>
                   setForm((f) => ({ ...f, entry_date: e.target.value }))
@@ -178,8 +175,7 @@ export default function SupplierPaymentsTable({
             </label>
             <label className="block text-sm">
               <span className="mb-1 block font-semibold text-mh-ink">Monto</span>
-              <input
-                className="w-full rounded-xl border border-mh-border px-3 py-2 text-sm focus:border-mh-pink focus:outline-none"
+              <Input
                 value={form.amount}
                 onChange={(e) =>
                   setForm((f) => ({ ...f, amount: e.target.value }))
@@ -190,8 +186,7 @@ export default function SupplierPaymentsTable({
               <span className="mb-1 block font-semibold text-mh-ink">
                 Medio de pago
               </span>
-              <input
-                className="w-full rounded-xl border border-mh-border px-3 py-2 text-sm focus:border-mh-pink focus:outline-none"
+              <Input
                 value={form.payment_method}
                 onChange={(e) =>
                   setForm((f) => ({ ...f, payment_method: e.target.value }))
@@ -203,8 +198,7 @@ export default function SupplierPaymentsTable({
               <span className="mb-1 block font-semibold text-mh-ink">
                 Comprobante
               </span>
-              <input
-                className="w-full rounded-xl border border-mh-border px-3 py-2 text-sm focus:border-mh-pink focus:outline-none"
+              <Input
                 value={form.receipt_number}
                 onChange={(e) =>
                   setForm((f) => ({ ...f, receipt_number: e.target.value }))
@@ -216,7 +210,7 @@ export default function SupplierPaymentsTable({
                 Observaciones
               </span>
               <textarea
-                className="w-full rounded-xl border border-mh-border px-3 py-2 text-sm focus:border-mh-pink focus:outline-none"
+                className="font-inter w-full rounded-mh-control border border-mh-border bg-mh-surface px-3 py-2 text-sm focus:border-mh-pink focus:outline-none"
                 rows={2}
                 value={form.notes}
                 onChange={(e) =>
@@ -225,13 +219,9 @@ export default function SupplierPaymentsTable({
               />
             </label>
             <div className="flex justify-end">
-              <button
-                onClick={handleRegister}
-                disabled={saving}
-                className="rounded-xl bg-mh-pink px-4 py-2.5 text-sm font-semibold text-white hover:bg-mh-pink-dark disabled:opacity-50"
-              >
+              <Button disabled={saving} onClick={handleRegister}>
                 {saving ? "Guardando..." : "Registrar pago"}
-              </button>
+              </Button>
             </div>
           </div>
         </Modal>

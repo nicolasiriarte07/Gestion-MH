@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { FileText, FileSpreadsheet, File as FileIcon, Trash2, Upload } from "lucide-react";
 import type { SupplierDocType, SupplierDocument } from "@/lib/types";
 import Card from "@/components/ds/Card";
+import Select from "@/components/ds/Select";
+import Button from "@/components/ds/Button";
 import { deleteSupplierDocument, uploadSupplierDocument } from "../actions";
 
 export type SupplierDocumentRow = SupplierDocument & { signedUrl: string | null };
@@ -87,33 +89,26 @@ export default function SupplierDocumentsGallery({
   return (
     <div className="font-inter space-y-4">
       <Card padding="sm" className="flex flex-wrap items-center gap-3">
-        <select
-          value={docType}
-          onChange={(e) => setDocType(e.target.value as SupplierDocType)}
-          className="rounded-xl border border-mh-border px-3 py-2 text-sm focus:border-mh-pink focus:outline-none"
-        >
-          {(Object.entries(DOC_TYPE_LABELS) as [SupplierDocType, string][]).map(
-            ([key, label]) => (
-              <option key={key} value={key}>
-                {label}
-              </option>
-            )
-          )}
-        </select>
+        <div className="w-48">
+          <Select value={docType} onChange={(e) => setDocType(e.target.value as SupplierDocType)}>
+            {(Object.entries(DOC_TYPE_LABELS) as [SupplierDocType, string][]).map(
+              ([key, label]) => (
+                <option key={key} value={key}>
+                  {label}
+                </option>
+              )
+            )}
+          </Select>
+        </div>
         <input
           ref={fileInputRef}
           type="file"
           accept=".pdf,.xls,.xlsx,.png,.jpg,.jpeg,.webp"
-          className="text-sm text-mh-ink-muted file:mr-3 file:rounded-xl file:border-0 file:bg-mh-pink file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-mh-pink-dark"
+          className="text-sm text-mh-ink-muted file:mr-3 file:rounded-mh-control file:border-0 file:bg-mh-pink file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-mh-pink-dark"
         />
-        <button
-          onClick={handleUpload}
-          disabled={uploading}
-          className="flex items-center gap-1.5 rounded-xl bg-mh-pink px-4 py-2.5 text-sm font-semibold text-white hover:bg-mh-pink-dark disabled:opacity-50"
-        >
-          <Upload size={16} />
+        <Button icon={<Upload size={16} />} disabled={uploading} onClick={handleUpload}>
           {uploading ? "Subiendo..." : "Subir documento"}
-        </button>
+        </Button>
         {error && <p className="text-sm font-medium text-red-600">{error}</p>}
       </Card>
 
@@ -159,7 +154,7 @@ export default function SupplierDocumentsGallery({
               <button
                 onClick={() => handleDelete(doc)}
                 disabled={removingId === doc.id}
-                className="absolute top-1.5 right-1.5 rounded-lg bg-white/90 p-1.5 text-red-600 opacity-0 shadow-sm hover:bg-red-50 disabled:opacity-50 group-hover:opacity-100"
+                className="absolute top-1.5 right-1.5 rounded-lg bg-mh-surface/90 p-1.5 text-red-600 opacity-0 shadow-sm hover:bg-red-50 disabled:opacity-50 group-hover:opacity-100"
               >
                 <Trash2 size={14} />
               </button>

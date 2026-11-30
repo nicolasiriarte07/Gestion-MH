@@ -4,9 +4,9 @@ import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { useTransition } from "react";
 import { Search, X } from "lucide-react";
 import type { Brand } from "@/lib/types";
-
-const selectClass =
-  "font-inter rounded-xl border border-mh-border bg-white px-3 py-2.5 text-sm font-medium text-mh-ink focus:border-mh-pink focus:outline-none";
+import Input from "@/components/ds/Input";
+import Select from "@/components/ds/Select";
+import Button from "@/components/ds/Button";
 
 export default function SupplierFilterBar({
   categories,
@@ -44,90 +44,72 @@ export default function SupplierFilterBar({
 
   return (
     <div className="font-inter flex flex-wrap items-center gap-3 rounded-2xl border border-mh-border bg-mh-surface p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
-      <div className="relative min-w-[240px] flex-1">
-        <Search
-          size={16}
-          className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-mh-ink-muted"
-        />
-        <input
+      <div className="min-w-[240px] flex-1">
+        <Input
+          icon={<Search size={16} />}
           type="text"
           placeholder="Buscar proveedor, razón social o CUIT..."
           defaultValue={searchParams.get("q") ?? ""}
           onChange={(e) => setParam("q", e.target.value)}
-          className="font-inter w-full rounded-xl border border-mh-border bg-white py-2.5 pr-3 pl-9 text-sm font-medium text-mh-ink focus:border-mh-pink focus:outline-none"
         />
       </div>
 
-      <select
-        defaultValue={searchParams.get("brand") ?? ""}
-        onChange={(e) => setParam("brand", e.target.value)}
-        className={selectClass}
-      >
-        <option value="">Marca: todas</option>
-        {brands.map((b) => (
-          <option key={b.id} value={b.id}>
-            {b.name}
-          </option>
-        ))}
-      </select>
+      <div className="w-40">
+        <Select defaultValue={searchParams.get("brand") ?? ""} onChange={(e) => setParam("brand", e.target.value)}>
+          <option value="">Marca: todas</option>
+          {brands.map((b) => (
+            <option key={b.id} value={b.id}>
+              {b.name}
+            </option>
+          ))}
+        </Select>
+      </div>
 
-      <select
-        defaultValue={searchParams.get("cat") ?? ""}
-        onChange={(e) => setParam("cat", e.target.value)}
-        className={selectClass}
-      >
-        <option value="">Categoría: todas</option>
-        {categories.map((cat) => (
-          <option key={cat} value={cat}>
-            {cat}
-          </option>
-        ))}
-      </select>
+      <div className="w-48">
+        <Select defaultValue={searchParams.get("cat") ?? ""} onChange={(e) => setParam("cat", e.target.value)}>
+          <option value="">Categoría: todas</option>
+          {categories.map((cat) => (
+            <option key={cat} value={cat}>
+              {cat}
+            </option>
+          ))}
+        </Select>
+      </div>
 
-      <select
-        defaultValue={searchParams.get("status") ?? ""}
-        onChange={(e) => setParam("status", e.target.value)}
-        className={selectClass}
-      >
-        <option value="">Estado: todos</option>
-        <option value="active">Activo</option>
-        <option value="inactive">Inactivo</option>
-        <option value="con_deuda">Con deuda</option>
-        <option value="al_dia">Al día</option>
-      </select>
+      <div className="w-44">
+        <Select defaultValue={searchParams.get("status") ?? ""} onChange={(e) => setParam("status", e.target.value)}>
+          <option value="">Estado: todos</option>
+          <option value="active">Activo</option>
+          <option value="inactive">Inactivo</option>
+          <option value="con_deuda">Con deuda</option>
+          <option value="al_dia">Al día</option>
+        </Select>
+      </div>
 
-      <select
-        defaultValue={searchParams.get("city") ?? ""}
-        onChange={(e) => setParam("city", e.target.value)}
-        className={selectClass}
-      >
-        <option value="">Localidad: todas</option>
-        {cities.map((c) => (
-          <option key={c} value={c}>
-            {c}
-          </option>
-        ))}
-      </select>
+      <div className="w-44">
+        <Select defaultValue={searchParams.get("city") ?? ""} onChange={(e) => setParam("city", e.target.value)}>
+          <option value="">Localidad: todas</option>
+          {cities.map((c) => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
+        </Select>
+      </div>
 
-      <select
-        defaultValue={searchParams.get("sort") ?? ""}
-        onChange={(e) => setParam("sort", e.target.value)}
-        className={selectClass}
-      >
-        <option value="">Ordenar por...</option>
-        <option value="nombre">Nombre (A-Z)</option>
-        <option value="deuda">Deuda (mayor a menor)</option>
-        <option value="ultima_compra">Última compra (más reciente)</option>
-      </select>
+      <div className="w-56">
+        <Select defaultValue={searchParams.get("sort") ?? ""} onChange={(e) => setParam("sort", e.target.value)}>
+          <option value="">Ordenar por...</option>
+          <option value="nombre">Nombre (A-Z)</option>
+          <option value="deuda">Deuda (mayor a menor)</option>
+          <option value="ultima_compra">Última compra (más reciente)</option>
+        </Select>
+      </div>
 
       {hasFilters && (
-        <button
-          onClick={() => router.push(pathname)}
-          className="flex items-center gap-1 rounded-xl px-3 py-2.5 text-sm font-semibold text-mh-ink-muted hover:text-mh-ink"
-        >
-          <X size={14} />
+        <Button variant="ghost" icon={<X size={14} />} onClick={() => router.push(pathname)}>
           Limpiar filtros
-        </button>
+        </Button>
       )}
     </div>
   );

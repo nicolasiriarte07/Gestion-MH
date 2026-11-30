@@ -6,10 +6,11 @@ import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import type { Brand, Supplier } from "@/lib/types";
 import Card from "@/components/ds/Card";
+import Button, { buttonClasses } from "@/components/ds/Button";
 import { createSupplier, updateSupplier, setSupplierBrands, type SupplierInput } from "./actions";
 
 const inputClass =
-  "font-inter w-full rounded-xl border border-mh-border px-3 py-2 text-sm text-mh-ink focus:border-mh-pink focus:outline-none";
+  "font-inter w-full rounded-mh-control border border-mh-border bg-mh-surface px-3 py-2 text-sm text-mh-ink focus:border-mh-pink focus:outline-none";
 
 function Field({
   label,
@@ -488,21 +489,17 @@ export default function SupplierForm({
       <div className="flex justify-end gap-3">
         <Link
           href={mode === "edit" && supplier ? `/proveedores/${supplier.id}` : "/proveedores"}
-          className="rounded-xl border border-mh-border px-4 py-2.5 text-sm font-semibold text-mh-ink hover:bg-slate-50"
+          className={buttonClasses("secondary")}
         >
           Cancelar
         </Link>
-        <button
-          type="submit"
-          disabled={saving}
-          className="rounded-xl bg-mh-pink px-4 py-2.5 text-sm font-semibold text-white hover:bg-mh-pink-dark disabled:opacity-50"
-        >
+        <Button type="submit" disabled={saving}>
           {saving
             ? "Guardando..."
             : mode === "create"
               ? "Crear proveedor"
               : "Guardar cambios"}
-        </button>
+        </Button>
       </div>
     </form>
   );

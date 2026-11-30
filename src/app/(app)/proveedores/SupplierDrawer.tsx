@@ -6,6 +6,7 @@ import { Phone, Mail, MapPin, FileText as FileIcon, ArrowRight } from "lucide-re
 import Drawer from "@/components/ds/Drawer";
 import Badge from "@/components/ds/Badge";
 import Avatar from "@/components/ds/Avatar";
+import Button, { buttonClasses } from "@/components/ds/Button";
 import { formatCurrency } from "@/lib/currency";
 import LedgerEntryModal from "./LedgerEntryModal";
 import { getSupplierQuickView, type SupplierQuickView } from "./queries";
@@ -140,7 +141,7 @@ export default function SupplierDrawer({
               <div className="rounded-2xl border border-mh-border bg-mh-bg p-4">
                 <p className="text-xs font-semibold text-mh-ink-muted">Saldo pendiente</p>
                 <p
-                  className={`text-2xl font-extrabold ${supplier.balance > 0 ? "text-red-600" : "text-mh-ink"}`}
+                  className={`tabular-nums-mh text-2xl font-extrabold ${supplier.balance > 0 ? "text-red-600" : "text-mh-ink"}`}
                 >
                   {formatCurrency(supplier.balance)}
                 </p>
@@ -160,7 +161,7 @@ export default function SupplierDrawer({
                     {currentQuickView.recentPurchases.map((p) => (
                       <li key={p.id} className="flex items-center justify-between gap-2 text-sm">
                         <span className="min-w-0 truncate text-mh-ink">{p.concept}</span>
-                        <span className="shrink-0 font-semibold text-mh-ink">
+                        <span className="tabular-nums-mh shrink-0 font-semibold text-mh-ink">
                           {formatCurrency(p.debit)}
                         </span>
                       </li>
@@ -198,7 +199,7 @@ export default function SupplierDrawer({
                     {currentQuickView.recentPayments.map((p) => (
                       <li key={p.id} className="flex items-center justify-between gap-2 text-sm">
                         <span className="text-mh-ink-muted">{p.entry_date}</span>
-                        <span className="font-semibold text-mh-ink">
+                        <span className="tabular-nums-mh font-semibold text-mh-ink">
                           {formatCurrency(p.credit)}
                         </span>
                       </li>
@@ -219,28 +220,22 @@ export default function SupplierDrawer({
 
             <div className="space-y-2 border-t border-mh-border p-6">
               <div className="grid grid-cols-2 gap-2">
-                <button
-                  onClick={() => setLedgerModal("compra")}
-                  className="rounded-xl border border-mh-border px-4 py-2.5 text-sm font-semibold text-mh-ink hover:bg-slate-50"
-                >
+                <Button variant="secondary" onClick={() => setLedgerModal("compra")}>
                   Nueva compra
-                </button>
-                <button
-                  onClick={() => setLedgerModal("pago")}
-                  className="rounded-xl border border-mh-border px-4 py-2.5 text-sm font-semibold text-mh-ink hover:bg-slate-50"
-                >
+                </Button>
+                <Button variant="secondary" onClick={() => setLedgerModal("pago")}>
                   Registrar pago
-                </button>
+                </Button>
               </div>
               <Link
                 href={`/proveedores/${supplier.id}/editar`}
-                className="block w-full rounded-xl bg-mh-pink px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-mh-pink-dark"
+                className={buttonClasses("primary", "md", "w-full")}
               >
                 Editar proveedor
               </Link>
               <Link
                 href={`/proveedores/${supplier.id}`}
-                className="flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold text-mh-pink hover:bg-mh-pink-light"
+                className={buttonClasses("ghost", "md", "w-full text-mh-pink hover:bg-mh-pink-light")}
               >
                 Ver historial completo <ArrowRight size={14} />
               </Link>

@@ -7,6 +7,8 @@ import type { Product } from "@/lib/types";
 import { formatCurrency } from "@/lib/currency";
 import Modal from "@/components/Modal";
 import Card from "@/components/ds/Card";
+import Input from "@/components/ds/Input";
+import Button from "@/components/ds/Button";
 import { addSupplierProduct, removeSupplierProduct } from "../actions";
 
 export type SupplierProductRow = {
@@ -89,13 +91,9 @@ export default function SupplierProductsTable({
   return (
     <div className="font-inter space-y-4">
       <div className="flex justify-end">
-        <button
-          onClick={() => setShowModal(true)}
-          className="flex items-center gap-1.5 rounded-xl bg-mh-pink px-4 py-2.5 text-sm font-semibold text-white hover:bg-mh-pink-dark"
-        >
-          <Plus size={16} />
+        <Button icon={<Plus size={16} />} onClick={() => setShowModal(true)}>
           Agregar producto existente
-        </button>
+        </Button>
       </div>
 
       <Card padding="none" className="overflow-hidden">
@@ -133,18 +131,18 @@ export default function SupplierProductsTable({
                   </td>
                   <td className="px-3 py-3 text-mh-ink-muted">{row.categoryName}</td>
                   <td className="px-3 py-3 text-mh-ink-muted">{row.brandName}</td>
-                  <td className="px-3 py-3 text-mh-ink-muted">
+                  <td className="tabular-nums-mh px-3 py-3 text-mh-ink-muted">
                     {row.supplier_cost !== null
                       ? formatCurrency(row.supplier_cost)
                       : "—"}
                   </td>
-                  <td className="px-3 py-3 text-mh-ink-muted">
+                  <td className="tabular-nums-mh px-3 py-3 text-mh-ink-muted">
                     {formatCurrency(row.price_web)}
                   </td>
-                  <td className="px-3 py-3 text-mh-ink-muted">
+                  <td className="tabular-nums-mh px-3 py-3 text-mh-ink-muted">
                     {marginPct(row.supplier_cost, row.price_web)}
                   </td>
-                  <td className="px-3 py-3 text-mh-ink-muted">{row.stock}</td>
+                  <td className="tabular-nums-mh px-3 py-3 text-mh-ink-muted">{row.stock}</td>
                   <td className="px-3 py-3 text-mh-ink-muted">
                     {row.last_purchase_date ?? "—"}
                   </td>
@@ -173,14 +171,15 @@ export default function SupplierProductsTable({
 
       {showModal && (
         <Modal title="Agregar producto existente" onClose={() => setShowModal(false)}>
-          <input
-            autoFocus
-            type="text"
-            placeholder="Buscar por código o descripción..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="font-inter mb-3 w-full rounded-xl border border-mh-border px-3 py-2 text-sm focus:border-mh-pink focus:outline-none"
-          />
+          <div className="mb-3">
+            <Input
+              autoFocus
+              type="text"
+              placeholder="Buscar por código o descripción..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
           <div className="max-h-80 space-y-1 overflow-y-auto">
             {filteredProducts.map((p) => (
               <button
@@ -192,7 +191,7 @@ export default function SupplierProductsTable({
                 <span className="min-w-0 truncate text-mh-ink">
                   <span className="text-mh-ink-muted">{p.sku}</span> {p.description}
                 </span>
-                <span className="shrink-0 text-xs text-mh-ink-muted">
+                <span className="tabular-nums-mh shrink-0 text-xs text-mh-ink-muted">
                   {formatCurrency(p.price_web)}
                 </span>
               </button>

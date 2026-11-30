@@ -8,6 +8,9 @@ import { formatCurrency } from "@/lib/currency";
 import { parseFlexibleNumber } from "@/lib/excel";
 import Modal from "@/components/Modal";
 import Card from "@/components/ds/Card";
+import Input from "@/components/ds/Input";
+import Select from "@/components/ds/Select";
+import Button from "@/components/ds/Button";
 import { addLedgerEntry, deleteLedgerEntry } from "../actions";
 
 const KIND_LABELS: Record<LedgerKind, string> = {
@@ -121,18 +124,14 @@ export default function SupplierLedgerTable({
         <div>
           <p className="text-xs font-semibold text-mh-ink-muted">Saldo actual</p>
           <p
-            className={`text-2xl font-extrabold ${currentBalance > 0 ? "text-red-600" : "text-mh-ink"}`}
+            className={`tabular-nums-mh text-2xl font-extrabold ${currentBalance > 0 ? "text-red-600" : "text-mh-ink"}`}
           >
             {formatCurrency(currentBalance)}
           </p>
         </div>
-        <button
-          onClick={() => setShowModal(true)}
-          className="flex items-center gap-1.5 rounded-xl bg-mh-pink px-4 py-2.5 text-sm font-semibold text-white hover:bg-mh-pink-dark"
-        >
-          <Plus size={16} />
+        <Button icon={<Plus size={16} />} onClick={() => setShowModal(true)}>
           Agregar movimiento
-        </button>
+        </Button>
       </div>
 
       <Card padding="none" className="overflow-hidden">
@@ -166,13 +165,13 @@ export default function SupplierLedgerTable({
                       ({KIND_LABELS[row.kind]})
                     </span>
                   </td>
-                  <td className="px-3 py-3 text-mh-ink-muted">
+                  <td className="tabular-nums-mh px-3 py-3 text-mh-ink-muted">
                     {row.debit > 0 ? formatCurrency(row.debit) : "—"}
                   </td>
-                  <td className="px-3 py-3 text-mh-ink-muted">
+                  <td className="tabular-nums-mh px-3 py-3 text-mh-ink-muted">
                     {row.credit > 0 ? formatCurrency(row.credit) : "—"}
                   </td>
-                  <td className="px-3 py-3 font-bold text-mh-ink">
+                  <td className="tabular-nums-mh px-3 py-3 font-bold text-mh-ink">
                     {formatCurrency(row.runningBalance)}
                   </td>
                   <td className="px-3 py-3 text-mh-ink-muted">
@@ -211,8 +210,7 @@ export default function SupplierLedgerTable({
             )}
             <label className="block text-sm">
               <span className="mb-1 block font-semibold text-mh-ink">Tipo</span>
-              <select
-                className="w-full rounded-xl border border-mh-border px-3 py-2 text-sm focus:border-mh-pink focus:outline-none"
+              <Select
                 value={form.kind}
                 onChange={(e) =>
                   setForm((f) => ({ ...f, kind: e.target.value as LedgerKind }))
@@ -225,13 +223,12 @@ export default function SupplierLedgerTable({
                     </option>
                   )
                 )}
-              </select>
+              </Select>
             </label>
             <label className="block text-sm">
               <span className="mb-1 block font-semibold text-mh-ink">Fecha</span>
-              <input
+              <Input
                 type="date"
-                className="w-full rounded-xl border border-mh-border px-3 py-2 text-sm focus:border-mh-pink focus:outline-none"
                 value={form.entry_date}
                 onChange={(e) =>
                   setForm((f) => ({ ...f, entry_date: e.target.value }))
@@ -242,8 +239,7 @@ export default function SupplierLedgerTable({
               <span className="mb-1 block font-semibold text-mh-ink">
                 Concepto
               </span>
-              <input
-                className="w-full rounded-xl border border-mh-border px-3 py-2 text-sm focus:border-mh-pink focus:outline-none"
+              <Input
                 value={form.concept}
                 onChange={(e) =>
                   setForm((f) => ({ ...f, concept: e.target.value }))
@@ -255,8 +251,7 @@ export default function SupplierLedgerTable({
                 <span className="mb-1 block font-semibold text-mh-ink">
                   Debe
                 </span>
-                <input
-                  className="w-full rounded-xl border border-mh-border px-3 py-2 text-sm focus:border-mh-pink focus:outline-none"
+                <Input
                   value={form.debit}
                   onChange={(e) =>
                     setForm((f) => ({ ...f, debit: e.target.value }))
@@ -267,8 +262,7 @@ export default function SupplierLedgerTable({
                 <span className="mb-1 block font-semibold text-mh-ink">
                   Haber
                 </span>
-                <input
-                  className="w-full rounded-xl border border-mh-border px-3 py-2 text-sm focus:border-mh-pink focus:outline-none"
+                <Input
                   value={form.credit}
                   onChange={(e) =>
                     setForm((f) => ({ ...f, credit: e.target.value }))
@@ -280,8 +274,7 @@ export default function SupplierLedgerTable({
               <span className="mb-1 block font-semibold text-mh-ink">
                 Estado
               </span>
-              <input
-                className="w-full rounded-xl border border-mh-border px-3 py-2 text-sm focus:border-mh-pink focus:outline-none"
+              <Input
                 value={form.status}
                 onChange={(e) =>
                   setForm((f) => ({ ...f, status: e.target.value }))
@@ -294,7 +287,7 @@ export default function SupplierLedgerTable({
                 Notas
               </span>
               <textarea
-                className="w-full rounded-xl border border-mh-border px-3 py-2 text-sm focus:border-mh-pink focus:outline-none"
+                className="font-inter w-full rounded-mh-control border border-mh-border bg-mh-surface px-3 py-2 text-sm focus:border-mh-pink focus:outline-none"
                 rows={2}
                 value={form.notes}
                 onChange={(e) =>
@@ -303,13 +296,9 @@ export default function SupplierLedgerTable({
               />
             </label>
             <div className="flex justify-end">
-              <button
-                onClick={handleAdd}
-                disabled={saving}
-                className="rounded-xl bg-mh-pink px-4 py-2.5 text-sm font-semibold text-white hover:bg-mh-pink-dark disabled:opacity-50"
-              >
+              <Button disabled={saving} onClick={handleAdd}>
                 {saving ? "Guardando..." : "Guardar movimiento"}
-              </button>
+              </Button>
             </div>
           </div>
         </Modal>

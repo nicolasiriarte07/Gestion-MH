@@ -63,7 +63,7 @@ export default function ProveedoresBottomDashboard({
                   <span className="min-w-0 truncate font-medium text-mh-ink">
                     {row.trade_name}
                   </span>
-                  <span className="shrink-0 font-bold text-red-600">
+                  <span className="tabular-nums-mh shrink-0 font-bold text-red-600">
                     {formatCurrency(row.balance)}
                   </span>
                 </div>

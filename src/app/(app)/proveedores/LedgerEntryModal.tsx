@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Modal from "@/components/Modal";
+import Input from "@/components/ds/Input";
+import Button from "@/components/ds/Button";
 import { parseFlexibleNumber } from "@/lib/excel";
 import { addLedgerEntry } from "./actions";
 
@@ -95,9 +97,8 @@ export default function LedgerEntryModal({
         )}
         <label className="block">
           <span className={labelClass}>Fecha</span>
-          <input
+          <Input
             type="date"
-            className={inputClass}
             value={form.entry_date}
             onChange={(e) => setForm((f) => ({ ...f, entry_date: e.target.value }))}
           />
@@ -105,8 +106,7 @@ export default function LedgerEntryModal({
         {kind === "compra" && (
           <label className="block">
             <span className={labelClass}>Concepto</span>
-            <input
-              className={inputClass}
+            <Input
               value={form.concept}
               onChange={(e) => setForm((f) => ({ ...f, concept: e.target.value }))}
               placeholder="Ej. Compra de mercadería"
@@ -115,8 +115,7 @@ export default function LedgerEntryModal({
         )}
         <label className="block">
           <span className={labelClass}>Monto</span>
-          <input
-            className={inputClass}
+          <Input
             value={form.amount}
             onChange={(e) => setForm((f) => ({ ...f, amount: e.target.value }))}
           />
@@ -125,8 +124,7 @@ export default function LedgerEntryModal({
           <>
             <label className="block">
               <span className={labelClass}>Medio de pago</span>
-              <input
-                className={inputClass}
+              <Input
                 value={form.payment_method}
                 onChange={(e) => setForm((f) => ({ ...f, payment_method: e.target.value }))}
                 placeholder="Ej. Transferencia, Efectivo, Cheque"
@@ -134,8 +132,7 @@ export default function LedgerEntryModal({
             </label>
             <label className="block">
               <span className={labelClass}>Comprobante</span>
-              <input
-                className={inputClass}
+              <Input
                 value={form.receipt_number}
                 onChange={(e) => setForm((f) => ({ ...f, receipt_number: e.target.value }))}
               />
@@ -152,13 +149,9 @@ export default function LedgerEntryModal({
           />
         </label>
         <div className="flex justify-end pt-1">
-          <button
-            onClick={handleSave}
-            disabled={saving}
-            className="rounded-xl bg-mh-pink px-4 py-2.5 text-sm font-semibold text-white hover:bg-mh-pink-dark disabled:opacity-50"
-          >
+          <Button disabled={saving} onClick={handleSave}>
             {saving ? "Guardando..." : kind === "compra" ? "Guardar compra" : "Registrar pago"}
-          </button>
+          </Button>
         </div>
       </div>
     </Modal>

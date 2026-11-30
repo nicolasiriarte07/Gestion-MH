@@ -3,11 +3,10 @@
 import { useMemo, useState } from "react";
 import { ShoppingBag, CreditCard, Download, Upload, Printer } from "lucide-react";
 import Modal from "@/components/Modal";
+import Input from "@/components/ds/Input";
+import Button from "@/components/ds/Button";
 import LedgerEntryModal from "./LedgerEntryModal";
 import type { SupplierRow } from "./SuppliersTable";
-
-const buttonClass =
-  "flex items-center gap-1.5 rounded-xl border border-mh-border bg-white px-3.5 py-2.5 text-sm font-semibold text-mh-ink shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white";
 
 function toCsvValue(value: string | number | null): string {
   const text = value === null ? "" : String(value);
@@ -75,26 +74,21 @@ export default function ProveedoresToolbar({ rows }: { rows: SupplierRow[] }) {
   return (
     <>
       <div className="flex flex-wrap items-center gap-2">
-        <button className={buttonClass} onClick={() => openPicker("compra")}>
-          <ShoppingBag size={16} />
+        <Button variant="secondary" icon={<ShoppingBag size={16} />} onClick={() => openPicker("compra")}>
           Nueva compra
-        </button>
-        <button className={buttonClass} onClick={() => openPicker("pago")}>
-          <CreditCard size={16} />
+        </Button>
+        <Button variant="secondary" icon={<CreditCard size={16} />} onClick={() => openPicker("pago")}>
           Registrar pago
-        </button>
-        <button className={buttonClass} onClick={() => exportCsv(rows)}>
-          <Download size={16} />
+        </Button>
+        <Button variant="secondary" icon={<Download size={16} />} onClick={() => exportCsv(rows)}>
           Exportar
-        </button>
-        <button className={buttonClass} disabled title="Próximamente">
-          <Upload size={16} />
+        </Button>
+        <Button variant="secondary" icon={<Upload size={16} />} disabled title="Próximamente">
           Importar
-        </button>
-        <button className={buttonClass} onClick={() => window.print()}>
-          <Printer size={16} />
+        </Button>
+        <Button variant="secondary" icon={<Printer size={16} />} onClick={() => window.print()}>
           Imprimir
-        </button>
+        </Button>
       </div>
 
       {pickerKind && !chosen && (
@@ -102,14 +96,15 @@ export default function ProveedoresToolbar({ rows }: { rows: SupplierRow[] }) {
           title={pickerKind === "compra" ? "Nueva compra: elegí un proveedor" : "Registrar pago: elegí un proveedor"}
           onClose={() => setPickerKind(null)}
         >
-          <input
-            autoFocus
-            type="text"
-            placeholder="Buscar proveedor..."
-            value={pickerSearch}
-            onChange={(e) => setPickerSearch(e.target.value)}
-            className="font-inter mb-3 w-full rounded-xl border border-mh-border px-3 py-2 text-sm focus:border-mh-pink focus:outline-none"
-          />
+          <div className="mb-3">
+            <Input
+              autoFocus
+              type="text"
+              placeholder="Buscar proveedor..."
+              value={pickerSearch}
+              onChange={(e) => setPickerSearch(e.target.value)}
+            />
+          </div>
           <div className="max-h-80 space-y-1 overflow-y-auto">
             {filteredSuppliers.map((s) => (
               <button
