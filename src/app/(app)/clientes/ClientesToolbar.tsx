@@ -2,10 +2,8 @@
 
 import Link from "next/link";
 import { Plus, Download, Upload, Printer, Megaphone } from "lucide-react";
+import Button, { buttonClasses } from "@/components/ds/Button";
 import type { ClienteTableRow } from "./ClientesTable";
-
-const buttonClass =
-  "flex items-center gap-1.5 rounded-xl border border-mh-border bg-white px-3.5 py-2.5 text-sm font-semibold text-mh-ink shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white";
 
 function toCsvValue(value: string | number): string {
   const text = String(value);
@@ -61,29 +59,31 @@ export default function ClientesToolbar({
 }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <button className={buttonClass} disabled title="Próximamente: no existe una carga manual de una venta puntual">
-        <Plus size={16} />
+      <Button
+        variant="secondary"
+        icon={<Plus size={16} />}
+        disabled
+        title="Próximamente: no existe una carga manual de una venta puntual"
+      >
         Nueva venta
-      </button>
-      <button
-        className={buttonClass}
+      </Button>
+      <Button
+        variant="secondary"
+        icon={<Download size={16} />}
         onClick={() => exportCsv(selectedRows.length > 0 ? selectedRows : allRows)}
       >
-        <Download size={16} />
         Exportar{selectedRows.length > 0 ? ` (${selectedRows.length})` : ""}
-      </button>
-      <Link href="/ventas/import" className={buttonClass}>
+      </Button>
+      <Link href="/ventas/import" className={buttonClasses("secondary")}>
         <Upload size={16} />
         Importar
       </Link>
-      <button className={buttonClass} onClick={() => window.print()}>
-        <Printer size={16} />
+      <Button variant="secondary" icon={<Printer size={16} />} onClick={() => window.print()}>
         Imprimir
-      </button>
-      <button className={buttonClass} disabled title="Próximamente">
-        <Megaphone size={16} />
+      </Button>
+      <Button variant="secondary" icon={<Megaphone size={16} />} disabled title="Próximamente">
         Enviar campaña
-      </button>
+      </Button>
     </div>
   );
 }

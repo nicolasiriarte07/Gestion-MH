@@ -88,13 +88,13 @@ export default function ClientesTable({
                 <td className="overflow-hidden px-3 py-3 text-mh-ink-muted">
                   <p className="truncate">{row.last_sale_date}</p>
                 </td>
-                <td className="overflow-hidden px-3 py-3 text-mh-ink">
+                <td className="tabular-nums-mh overflow-hidden px-3 py-3 text-mh-ink">
                   <p className="truncate">{row.visit_count}</p>
                 </td>
-                <td className="overflow-hidden px-3 py-3 font-bold text-mh-ink">
+                <td className="tabular-nums-mh overflow-hidden px-3 py-3 font-bold text-mh-ink">
                   <p className="truncate">{formatCurrency(row.total_ars)}</p>
                 </td>
-                <td className="overflow-hidden px-3 py-3 text-mh-ink-muted">
+                <td className="tabular-nums-mh overflow-hidden px-3 py-3 text-mh-ink-muted">
                   <p className="truncate">
                     {formatCurrency(row.line_count > 0 ? row.total_ars / row.line_count : 0)}
                   </p>

@@ -6,16 +6,25 @@ import { ArrowRight, MessageCircle, Mail, Plus, Pencil } from "lucide-react";
 import Drawer from "@/components/ds/Drawer";
 import Badge from "@/components/ds/Badge";
 import Avatar from "@/components/ds/Avatar";
+import Button, { buttonClasses } from "@/components/ds/Button";
 import { formatCurrency } from "@/lib/currency";
 import { clienteStatusLabel, clienteStatusTone } from "./clienteStatus";
 import { getClienteQuickView, type ClienteQuickView } from "./queries";
 import type { ClienteTableRow } from "./ClientesTable";
 
-function Field({ label, value }: { label: string; value: string }) {
+function Field({
+  label,
+  value,
+  tabular = false,
+}: {
+  label: string;
+  value: string;
+  tabular?: boolean;
+}) {
   return (
     <div>
       <p className="text-xs font-semibold text-mh-ink-muted">{label}</p>
-      <p className="text-sm font-medium text-mh-ink">{value}</p>
+      <p className={`text-sm font-medium text-mh-ink ${tabular ? "tabular-nums-mh" : ""}`}>{value}</p>
     </div>
   );
 }
@@ -28,14 +37,14 @@ function DisabledAction({
   label: string;
 }) {
   return (
-    <button
+    <Button
+      variant="secondary"
+      icon={<Icon size={16} />}
       disabled
       title="Próximamente: requiere datos que hoy no existen en el sistema"
-      className="flex items-center justify-center gap-1.5 rounded-xl border border-mh-border px-4 py-2.5 text-sm font-semibold text-mh-ink-muted opacity-50"
     >
-      <Icon size={16} />
       {label}
-    </button>
+    </Button>
   );
 }
 
@@ -91,11 +100,15 @@ export default function ClienteDrawer({
           <div className="flex-1 space-y-6 p-6">
             <div className="grid grid-cols-2 gap-4">
               <Field label="Última compra" value={cliente.last_sale_date} />
-              <Field label="Cantidad de compras" value={String(cliente.visit_count)} />
-              <Field label="Facturación total (ARS)" value={formatCurrency(cliente.total_ars)} />
-              <Field label="Facturación total (USD)" value={formatCurrency(cliente.total_usd, "usd")} />
-              <Field label="Ticket promedio" value={formatCurrency(avgTicket)} />
-              <Field label="Líneas de venta" value={String(cliente.line_count)} />
+              <Field label="Cantidad de compras" value={String(cliente.visit_count)} tabular />
+              <Field label="Facturación total (ARS)" value={formatCurrency(cliente.total_ars)} tabular />
+              <Field
+                label="Facturación total (USD)"
+                value={formatCurrency(cliente.total_usd, "usd")}
+                tabular
+              />
+              <Field label="Ticket promedio" value={formatCurrency(avgTicket)} tabular />
+              <Field label="Líneas de venta" value={String(cliente.line_count)} tabular />
             </div>
 
             <div className="border-t border-mh-border pt-4">
@@ -111,7 +124,7 @@ export default function ClienteDrawer({
                       <span className="min-w-0 truncate text-mh-ink">
                         {s.product_description_raw}
                       </span>
-                      <span className="shrink-0 font-semibold text-mh-ink">
+                      <span className="tabular-nums-mh shrink-0 font-semibold text-mh-ink">
                         {formatCurrency(s.subtotal_with_iva)}
                       </span>
                     </li>
@@ -131,7 +144,7 @@ export default function ClienteDrawer({
                   {currentQuickView.topProducts.map((p) => (
                     <li key={p.description} className="min-w-0 text-sm">
                       <p className="truncate font-medium text-mh-ink">{p.description}</p>
-                      <p className="text-xs text-mh-ink-muted">
+                      <p className="tabular-nums-mh text-xs text-mh-ink-muted">
                         {p.quantity} unidad(es) · {formatCurrency(p.total_ars)}
                       </p>
                     </li>
@@ -150,7 +163,7 @@ export default function ClienteDrawer({
             </div>
             <Link
               href={`/clientes?customer=${encodeURIComponent(cliente.customer_name)}`}
-              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-mh-pink px-4 py-2.5 text-sm font-semibold text-white hover:bg-mh-pink-dark"
+              className={buttonClasses("primary", "md", "w-full")}
             >
               Ver historial completo <ArrowRight size={14} />
             </Link>

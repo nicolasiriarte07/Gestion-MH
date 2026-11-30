@@ -1,6 +1,7 @@
 import { MapPin } from "lucide-react";
 import Card from "@/components/ds/Card";
 import BarList from "@/components/ds/BarList";
+import EmptyState from "@/components/ds/EmptyState";
 import { formatCurrency } from "@/lib/currency";
 
 export type InactiveClienteRow = {
@@ -52,13 +53,11 @@ export default function ClientesBottomDashboard({
 
       <Card padding="sm">
         <p className="mb-4 text-sm font-bold text-mh-ink">Clientes por localidad</p>
-        <div className="flex flex-col items-center gap-2 py-6 text-center">
-          <MapPin size={24} className="text-slate-300" />
-          <p className="max-w-[26ch] text-sm text-mh-ink-muted">
-            No hay datos de localidad cargados: las ventas importadas no traen la ciudad del
-            cliente.
-          </p>
-        </div>
+        <EmptyState
+          icon={MapPin}
+          title="Sin datos de localidad"
+          description="Las ventas importadas no traen la ciudad del cliente."
+        />
       </Card>
 
       <Card padding="sm">
@@ -76,7 +75,7 @@ export default function ClientesBottomDashboard({
                   <span className="min-w-0 truncate font-medium text-mh-ink">
                     {row.customer_name}
                   </span>
-                  <span className="shrink-0 font-bold text-mh-ink">
+                  <span className="tabular-nums-mh shrink-0 font-bold text-mh-ink">
                     {formatCurrency(row.total_ars)}
                   </span>
                 </div>

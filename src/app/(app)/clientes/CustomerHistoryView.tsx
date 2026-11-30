@@ -88,7 +88,7 @@ export default function CustomerHistoryView({
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
         <Card padding="sm">
-          <p className="text-2xl font-extrabold text-mh-ink">
+          <p className="tabular-nums-mh text-2xl font-extrabold text-mh-ink">
             {formatCurrency(totals.ars, "ars")}
           </p>
           <p className="text-sm font-medium text-mh-ink-muted">
@@ -96,7 +96,7 @@ export default function CustomerHistoryView({
           </p>
         </Card>
         <Card padding="sm">
-          <p className="text-2xl font-extrabold text-mh-ink">
+          <p className="tabular-nums-mh text-2xl font-extrabold text-mh-ink">
             {formatCurrency(totals.usd, "usd")}
           </p>
           <p className="text-sm font-medium text-mh-ink-muted">
@@ -104,13 +104,13 @@ export default function CustomerHistoryView({
           </p>
         </Card>
         <Card padding="sm">
-          <p className="text-2xl font-extrabold text-mh-ink">
+          <p className="tabular-nums-mh text-2xl font-extrabold text-mh-ink">
             {history.length}
           </p>
           <p className="text-sm font-medium text-mh-ink-muted">Líneas de venta</p>
         </Card>
         <Card padding="sm">
-          <p className="text-2xl font-extrabold text-mh-ink">
+          <p className="tabular-nums-mh text-2xl font-extrabold text-mh-ink">
             {formatCurrency(
               history.length ? totals.ars / history.length : 0,
               "ars"
@@ -121,7 +121,7 @@ export default function CustomerHistoryView({
           </p>
         </Card>
         <Card padding="sm">
-          <p className="text-2xl font-extrabold text-mh-ink">
+          <p className="tabular-nums-mh text-2xl font-extrabold text-mh-ink">
             {formatCurrency(
               history.length ? totals.usd / history.length : 0,
               "usd"
@@ -132,7 +132,7 @@ export default function CustomerHistoryView({
           </p>
         </Card>
         <Card padding="sm">
-          <p className="text-2xl font-extrabold text-mh-ink">
+          <p className="tabular-nums-mh text-2xl font-extrabold text-mh-ink">
             {avgRecencyDays === null
               ? "—"
               : `${avgRecencyDays.toFixed(0)} día(s)`}
@@ -173,11 +173,11 @@ export default function CustomerHistoryView({
                   <td className="px-3 py-3 text-mh-ink-muted">
                     {businessUnitName(row.business_unit_id) || "Sin asignar"}
                   </td>
-                  <td className="px-3 py-3 text-mh-ink-muted">{row.quantity}</td>
-                  <td className="px-3 py-3 whitespace-nowrap font-medium text-mh-ink">
+                  <td className="tabular-nums-mh px-3 py-3 text-mh-ink-muted">{row.quantity}</td>
+                  <td className="tabular-nums-mh px-3 py-3 whitespace-nowrap font-medium text-mh-ink">
                     {formatCurrency(row.subtotal_with_iva, "ars")}
                   </td>
-                  <td className="px-3 py-3 whitespace-nowrap text-mh-ink-muted">
+                  <td className="tabular-nums-mh px-3 py-3 whitespace-nowrap text-mh-ink-muted">
                     {formatCurrency(row.amount_usd ?? 0, "usd")}
                   </td>
                   <td className="px-3 py-3 text-mh-ink-muted">

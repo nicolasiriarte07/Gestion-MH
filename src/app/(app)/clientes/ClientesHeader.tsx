@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import NotificationsBell from "@/components/ds/NotificationsBell";
+import { buttonClasses } from "@/components/ds/Button";
 
 export default function ClientesHeader({ subtitle }: { subtitle: string }) {
   return (
@@ -16,7 +17,7 @@ export default function ClientesHeader({ subtitle }: { subtitle: string }) {
         <Link
           href="/ventas/import"
           title="Un cliente nuevo se da de alta importando su primera venta"
-          className="flex items-center gap-1.5 rounded-xl bg-mh-pink px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:bg-mh-pink-dark"
+          className={buttonClasses("primary")}
         >
           <Plus size={16} />
           Nuevo cliente

@@ -29,7 +29,7 @@ export default function RecencyByVisitCard({
           const row = byVisitNumber.get(visitNumber);
           return (
             <div key={visitNumber} className="rounded-xl bg-mh-bg p-3">
-              <p className="text-lg font-extrabold text-mh-ink">
+              <p className="tabular-nums-mh text-lg font-extrabold text-mh-ink">
                 {row ? `${row.avg_days.toFixed(0)} día(s)` : "—"}
               </p>
               <p className="text-xs font-medium text-mh-ink-muted">

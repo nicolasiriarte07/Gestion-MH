@@ -49,7 +49,7 @@ export default function CustomerResultsList({
                 {m.last_sale_date}
               </p>
             </div>
-            <p className="shrink-0 text-sm font-bold text-mh-ink">
+            <p className="tabular-nums-mh shrink-0 text-sm font-bold text-mh-ink">
               {formatCurrency(m.total_ars, "ars")}
             </p>
           </Link>

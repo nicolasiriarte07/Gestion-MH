@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import { Users, UserPlus, UserCheck, Wallet, Receipt } from "lucide-react";
 import KpiCard from "@/components/ds/KpiCard";
 import { formatCurrency } from "@/lib/currency";
@@ -12,6 +13,9 @@ import ClientesBottomDashboard, {
   type MovementRow,
 } from "./ClientesBottomDashboard";
 import type { ClienteStatus } from "./aggregate";
+
+const container = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } };
+const item = { hidden: { opacity: 0, y: 6 }, show: { opacity: 1, y: 0, transition: { duration: 0.16 } } };
 
 export default function ClientesView({
   rows,
@@ -82,19 +86,34 @@ export default function ClientesView({
 
   return (
     <div className="font-inter space-y-8">
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
-        <KpiCard icon={Users} tone="pink" label="Clientes totales" value={String(totalCount)} />
-        <KpiCard icon={UserPlus} tone="blue" label="Clientes nuevos este mes" value={String(newThisMonth)} />
-        <KpiCard icon={UserCheck} tone="blue-light" label="Clientes activos" value={String(activeCount)} />
-        <KpiCard
-          icon={Wallet}
-          tone="pink"
-          label="Facturación por clientes"
-          value={formatCurrency(revenueThisMonth)}
-          sublabel="este mes"
-        />
-        <KpiCard icon={Receipt} tone="gray" label="Ticket promedio" value={formatCurrency(avgTicket)} />
-      </div>
+      <motion.div
+        variants={container}
+        initial="hidden"
+        animate="show"
+        className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5"
+      >
+        <motion.div variants={item}>
+          <KpiCard icon={Users} tone="pink" label="Clientes totales" value={String(totalCount)} />
+        </motion.div>
+        <motion.div variants={item}>
+          <KpiCard icon={UserPlus} tone="blue" label="Clientes nuevos este mes" value={String(newThisMonth)} />
+        </motion.div>
+        <motion.div variants={item}>
+          <KpiCard icon={UserCheck} tone="blue-light" label="Clientes activos" value={String(activeCount)} />
+        </motion.div>
+        <motion.div variants={item}>
+          <KpiCard
+            icon={Wallet}
+            tone="pink"
+            label="Facturación por clientes"
+            value={formatCurrency(revenueThisMonth)}
+            sublabel="este mes"
+          />
+        </motion.div>
+        <motion.div variants={item}>
+          <KpiCard icon={Receipt} tone="gray" label="Ticket promedio" value={formatCurrency(avgTicket)} />
+        </motion.div>
+      </motion.div>
 
       <ClientesToolbar selectedRows={selectedRows} allRows={rows} />
 

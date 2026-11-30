@@ -16,11 +16,11 @@ export default function ClientesSummaryMetrics({
   return (
     <div className="font-inter grid grid-cols-1 gap-4 sm:grid-cols-3">
       <Card padding="sm">
-        <p className="text-2xl font-extrabold text-mh-ink">{uniqueCustomers}</p>
+        <p className="tabular-nums-mh text-2xl font-extrabold text-mh-ink">{uniqueCustomers}</p>
         <p className="text-sm font-medium text-mh-ink-muted">Clientes únicos</p>
       </Card>
       <Card padding="sm">
-        <p className="text-2xl font-extrabold text-mh-ink">
+        <p className="tabular-nums-mh text-2xl font-extrabold text-mh-ink">
           {repeatPurchasePct.toFixed(1).replace(".", ",")}%
         </p>
         <p className="text-sm font-medium text-mh-ink-muted">
@@ -28,7 +28,7 @@ export default function ClientesSummaryMetrics({
         </p>
       </Card>
       <Card padding="sm">
-        <p className="text-2xl font-extrabold text-mh-ink">{formatDays(avgRecencyDays)}</p>
+        <p className="tabular-nums-mh text-2xl font-extrabold text-mh-ink">{formatDays(avgRecencyDays)}</p>
         <p className="text-sm font-medium text-mh-ink-muted">
           Recencia media entre compras
         </p>

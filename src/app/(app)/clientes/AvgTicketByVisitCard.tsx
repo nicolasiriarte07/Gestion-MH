@@ -30,7 +30,7 @@ export default function AvgTicketByVisitCard({
           const row = byVisitNumber.get(visitNumber);
           return (
             <div key={visitNumber} className="rounded-xl bg-mh-bg p-3">
-              <p className="text-lg font-extrabold text-mh-ink">
+              <p className="tabular-nums-mh text-lg font-extrabold text-mh-ink">
                 {row ? formatCurrency(row.avg_ticket_usd, "usd") : "—"}
               </p>
               <p className="text-xs font-medium text-mh-ink-muted">
