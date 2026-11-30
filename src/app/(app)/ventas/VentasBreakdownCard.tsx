@@ -65,7 +65,7 @@ export function VentasBreakdownCard({
                   <span className="truncate font-medium text-mh-ink">
                     {row.label}
                   </span>
-                  <span className="shrink-0 whitespace-nowrap text-mh-ink-muted">
+                  <span className="tabular-nums-mh shrink-0 whitespace-nowrap text-mh-ink-muted">
                     {formatValue(value, metric, currency)} · {pct.toFixed(0)}%
                   </span>
                 </div>

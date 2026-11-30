@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { motion } from "framer-motion";
 import {
   ArrowUp,
   ArrowDown,
@@ -14,6 +15,7 @@ import {
 import { formatCurrency } from "@/lib/currency";
 import { BUSINESS_UNIT_COLORS } from "@/lib/businessUnitColors";
 import IconTile, { type IconTone } from "@/components/ds/IconTile";
+import { buttonClasses } from "@/components/ds/Button";
 import PeriodFilter from "./PeriodFilter";
 import MetricControls, { type Metric, type Currency } from "./MetricControls";
 import CompareControls, { type CompareMode } from "./CompareControls";
@@ -24,6 +26,9 @@ import { TimeSeriesChart, type TimeSeriesRow } from "./TimeSeriesChart";
 import YearComparisonChart, { type YearSeries } from "./YearComparisonChart";
 import { TopCustomersCard } from "./TopCustomersCard";
 import type { BreakdownRow } from "./BreakdownCard";
+
+const container = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } };
+const item = { hidden: { opacity: 0, y: 6 }, show: { opacity: 1, y: 0, transition: { duration: 0.16 } } };
 
 export type Bucket = "day" | "week" | "month";
 
@@ -85,7 +90,7 @@ function StatTile({
         <IconTile icon={icon} tone={tone} />
         <p className="text-sm font-medium text-mh-ink-muted">{label}</p>
       </div>
-      <p className="mt-4 text-[2rem] leading-none font-extrabold tracking-tight text-mh-ink">
+      <p className="tabular-nums-mh mt-4 text-[2rem] leading-none font-extrabold tracking-tight text-mh-ink">
         {value}
       </p>
       {(delta ?? null) !== null && delta !== undefined && (
@@ -185,17 +190,11 @@ export default function VentasDashboard({
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <Link
-            href="/ventas/revisar"
-            className="flex items-center gap-1.5 rounded-xl border border-mh-border bg-white px-4 py-2.5 text-sm font-semibold text-mh-ink shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:bg-slate-50"
-          >
+          <Link href="/ventas/revisar" className={buttonClasses("secondary")}>
             <ListChecks size={16} />
             Revisar coincidencias
           </Link>
-          <Link
-            href="/ventas/import"
-            className="flex items-center gap-1.5 rounded-xl bg-mh-pink px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:bg-mh-pink-dark"
-          >
+          <Link href="/ventas/import" className={buttonClasses("primary")}>
             <Upload size={16} />
             Importar ventas
           </Link>
@@ -222,43 +221,58 @@ export default function VentasDashboard({
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
-            <StatTile
-              icon={Wallet}
-              tone="pink"
-              label="Total vendido"
-              value={formatCurrency(total, currency)}
-              delta={deltas?.total}
-            />
-            <StatTile
-              icon={ShoppingBag}
-              tone="blue"
-              label="Cantidad de ventas"
-              value={String(summary.line_count)}
-              delta={deltas?.lineCount}
-            />
-            <StatTile
-              icon={Receipt}
-              tone="blue-light"
-              label="Ticket promedio"
-              value={formatCurrency(avgTicket, currency)}
-              delta={deltas?.avgTicket}
-            />
-            <StatTile
-              icon={Package}
-              tone="gray"
-              label="Unidades vendidas"
-              value={String(Math.round(summary.unit_count))}
-              delta={deltas?.unitCount}
-            />
-            <StatTile
-              icon={Users}
-              tone="pink"
-              label="Clientes únicos"
-              value={String(summary.unique_customers)}
-              delta={deltas?.uniqueCustomers}
-            />
-          </div>
+          <motion.div
+            variants={container}
+            initial="hidden"
+            animate="show"
+            className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5"
+          >
+            <motion.div variants={item}>
+              <StatTile
+                icon={Wallet}
+                tone="pink"
+                label="Total vendido"
+                value={formatCurrency(total, currency)}
+                delta={deltas?.total}
+              />
+            </motion.div>
+            <motion.div variants={item}>
+              <StatTile
+                icon={ShoppingBag}
+                tone="blue"
+                label="Cantidad de ventas"
+                value={String(summary.line_count)}
+                delta={deltas?.lineCount}
+              />
+            </motion.div>
+            <motion.div variants={item}>
+              <StatTile
+                icon={Receipt}
+                tone="blue-light"
+                label="Ticket promedio"
+                value={formatCurrency(avgTicket, currency)}
+                delta={deltas?.avgTicket}
+              />
+            </motion.div>
+            <motion.div variants={item}>
+              <StatTile
+                icon={Package}
+                tone="gray"
+                label="Unidades vendidas"
+                value={String(Math.round(summary.unit_count))}
+                delta={deltas?.unitCount}
+              />
+            </motion.div>
+            <motion.div variants={item}>
+              <StatTile
+                icon={Users}
+                tone="pink"
+                label="Clientes únicos"
+                value={String(summary.unique_customers)}
+                delta={deltas?.uniqueCustomers}
+              />
+            </motion.div>
+          </motion.div>
 
           <TimeSeriesChart
             rows={timeseries}

@@ -109,7 +109,7 @@ export function PieChart({
                     {s.label}
                   </span>
                 </span>
-                <span className="shrink-0 whitespace-nowrap text-mh-ink-muted">
+                <span className="tabular-nums-mh shrink-0 whitespace-nowrap text-mh-ink-muted">
                   {formatValue(s.value, metric, currency)} · {s.pct.toFixed(0)}%
                 </span>
               </div>

@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
+import Input from "@/components/ds/Input";
+import Button from "@/components/ds/Button";
 
 const PRESETS = [
   { key: "today", label: "Hoy" },
@@ -118,31 +120,22 @@ export default function PeriodFilter({
       </div>
 
       {showCustom && (
-        <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-mh-border pt-4">
+        <div className="mt-4 flex flex-wrap items-end gap-3 border-t border-mh-border pt-4">
           <label className="text-xs font-semibold text-mh-ink-muted">
             Desde
-            <input
-              type="date"
-              value={customFrom}
-              onChange={(e) => setCustomFrom(e.target.value)}
-              className="ml-2 rounded-lg border border-mh-border px-2.5 py-1.5 text-sm font-medium text-mh-ink focus:border-mh-pink focus:outline-none"
-            />
+            <div className="mt-1 w-40">
+              <Input type="date" value={customFrom} onChange={(e) => setCustomFrom(e.target.value)} />
+            </div>
           </label>
           <label className="text-xs font-semibold text-mh-ink-muted">
             Hasta
-            <input
-              type="date"
-              value={customTo}
-              onChange={(e) => setCustomTo(e.target.value)}
-              className="ml-2 rounded-lg border border-mh-border px-2.5 py-1.5 text-sm font-medium text-mh-ink focus:border-mh-pink focus:outline-none"
-            />
+            <div className="mt-1 w-40">
+              <Input type="date" value={customTo} onChange={(e) => setCustomTo(e.target.value)} />
+            </div>
           </label>
-          <button
-            onClick={() => pushRange({ from: customFrom, to: customTo })}
-            className="rounded-lg bg-mh-pink px-3 py-2 text-xs font-semibold text-white hover:bg-mh-pink-dark"
-          >
+          <Button size="sm" onClick={() => pushRange({ from: customFrom, to: customTo })}>
             Aplicar
-          </button>
+          </Button>
         </div>
       )}
     </div>

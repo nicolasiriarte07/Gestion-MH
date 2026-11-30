@@ -42,7 +42,7 @@ export function TopCustomersCard({
                     </span>
                     <span className="truncate">{row.label}</span>
                   </span>
-                  <span className="shrink-0 whitespace-nowrap text-mh-ink-muted">
+                  <span className="tabular-nums-mh shrink-0 whitespace-nowrap text-mh-ink-muted">
                     {formatValue(value, metric, currency)}
                   </span>
                 </div>
