@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Modal from "@/components/Modal";
-import { CONTACT_CATEGORIES, type EquipamientoContact } from "@/lib/types";
+import { CONTACT_CATEGORIES, CONTACT_STAGES, type EquipamientoContact } from "@/lib/types";
+import { STAGE_LABELS } from "./contactStages";
 import { createContact, type ContactInput } from "./actions";
 
 const inputClass =
@@ -24,8 +25,6 @@ function emptyInput(initialName: string): ContactInput {
   };
 }
 
-// Solo crea contactos nuevos (arrancan en etapa "lead"); editar un
-// contacto existente —incluyendo la etapa— se hace desde ContactDrawer.
 export default function ContactFormModal({
   initialName,
   onClose,
@@ -129,6 +128,52 @@ export default function ContactFormModal({
               onChange={(e) => patch({ last_contact_date: e.target.value || null })}
             />
           </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className={labelClass}>Etapa</label>
+            <select
+              className={inputClass}
+              value={form.etapa}
+              onChange={(e) => patch({ etapa: e.target.value as ContactInput["etapa"] })}
+            >
+              {CONTACT_STAGES.map((s) => (
+                <option key={s} value={s}>
+                  {STAGE_LABELS[s]}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className={labelClass}>Próximo seguimiento</label>
+            <input
+              type="date"
+              className={inputClass}
+              value={form.proximo_seguimiento ?? ""}
+              onChange={(e) => patch({ proximo_seguimiento: e.target.value || null })}
+            />
+          </div>
+        </div>
+
+        <div>
+          <label className={labelClass}>Equipo de interés</label>
+          <input
+            className={inputClass}
+            value={form.equipo_interes ?? ""}
+            onChange={(e) => patch({ equipo_interes: e.target.value || null })}
+            placeholder="Ej: Heladera exhibidora 2 puertas"
+          />
+        </div>
+
+        <div>
+          <label className={labelClass}>Notas de seguimiento</label>
+          <textarea
+            rows={2}
+            className={inputClass}
+            value={form.notas_seguimiento ?? ""}
+            onChange={(e) => patch({ notas_seguimiento: e.target.value || null })}
+          />
         </div>
 
         {error && <p className="text-sm text-red-600">{error}</p>}
