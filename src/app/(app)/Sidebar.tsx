@@ -15,6 +15,7 @@ import {
   Percent,
   Contact,
   Receipt,
+  Briefcase,
   ChevronLeft,
   ChevronRight,
   CircleHelp,
@@ -37,6 +38,7 @@ const NAV_LINKS: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/ventas-equipamientos", label: "Ventas Equipamientos", icon: Receipt },
   { href: "/simulador-web", label: "Simulador Web", icon: Calculator },
   { href: "/descuentos", label: "Descuentos", icon: Percent },
+  { href: "/equipo", label: "Equipo", icon: Briefcase },
 ];
 
 const COLLAPSED_STORAGE_KEY = "sidebar-collapsed";

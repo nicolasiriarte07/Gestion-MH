@@ -320,6 +320,55 @@ export type PurchaseOrderItem = {
   created_at: string;
 };
 
+export type Employee = {
+  id: string;
+  name: string;
+  role: string | null;
+  start_date: string | null;
+  base_salary: number;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+};
+
+export const TASK_STATUSES = ["por_hacer", "en_progreso", "hecho"] as const;
+export type TaskStatus = (typeof TASK_STATUSES)[number];
+
+export type EquipoTask = {
+  id: string;
+  title: string;
+  description: string | null;
+  assignee_id: string | null;
+  status: TaskStatus;
+  due_date: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export const VACATION_STATUSES = ["pendiente", "aprobada", "rechazada"] as const;
+export type VacationStatus = (typeof VACATION_STATUSES)[number];
+
+export type VacationRequest = {
+  id: string;
+  employee_id: string;
+  start_date: string;
+  end_date: string;
+  status: VacationStatus;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type SalaryPayment = {
+  id: string;
+  employee_id: string;
+  payment_date: string;
+  amount: number;
+  period: string | null;
+  notes: string | null;
+  created_at: string;
+};
+
 export const TN_SYNC_ESTADOS = ["critico", "desincronizado", "stock_bajo"] as const;
 export type TnSyncEstado = (typeof TN_SYNC_ESTADOS)[number];
 
