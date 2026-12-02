@@ -34,11 +34,11 @@ const NAV_LINKS: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/proveedores", label: "Proveedores", icon: Truck },
   { href: "/compras", label: "Compras", icon: PackagePlus },
   { href: "/marketing", label: "Marketing", icon: Megaphone },
+  { href: "/equipo", label: "Equipo", icon: Briefcase },
   { href: "/crm-equipamientos", label: "CRM Equipamientos", icon: Contact },
   { href: "/ventas-equipamientos", label: "Ventas Equipamientos", icon: Receipt },
   { href: "/simulador-web", label: "Simulador Web", icon: Calculator },
   { href: "/descuentos", label: "Descuentos", icon: Percent },
-  { href: "/equipo", label: "Equipo", icon: Briefcase },
 ];
 
 const COLLAPSED_STORAGE_KEY = "sidebar-collapsed";
