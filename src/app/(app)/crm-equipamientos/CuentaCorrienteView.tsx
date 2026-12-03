@@ -77,6 +77,10 @@ export default function CuentaCorrienteView({
     setInstallments((prev) => prev.filter((i) => i.sale_id !== saleId));
   }
 
+  function handleSaleUpdated(updated: CrmInstallmentSale) {
+    setSales((prev) => prev.map((s) => (s.id === updated.id ? updated : s)));
+  }
+
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -120,6 +124,7 @@ export default function CuentaCorrienteView({
         onClose={() => setSelectedSaleId(null)}
         onInstallmentToggled={handleInstallmentToggled}
         onSaleDeleted={handleSaleDeleted}
+        onSaleUpdated={handleSaleUpdated}
       />
     </div>
   );

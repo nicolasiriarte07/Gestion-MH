@@ -133,6 +133,31 @@ export async function createInstallmentSale(input: InstallmentSaleInput) {
   };
 }
 
+export type InstallmentSaleUpdateInput = {
+  client_name: string;
+  product: string;
+  sale_date: string;
+  down_payment: number;
+  installment_frequency: InstallmentFrequency;
+  installment_amount: number;
+  notes: string | null;
+};
+
+export async function updateInstallmentSale(id: string, input: InstallmentSaleUpdateInput) {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("crm_installment_sales")
+    .update(input)
+    .eq("id", id)
+    .select("*")
+    .single();
+
+  if (error) return { error: error.message };
+
+  revalidatePath("/crm-equipamientos");
+  return { data: data as CrmInstallmentSale };
+}
+
 export async function toggleInstallmentPaid(id: string, paid: boolean) {
   const supabase = await createClient();
   const { data, error } = await supabase

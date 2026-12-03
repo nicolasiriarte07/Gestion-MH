@@ -4,7 +4,7 @@ import { useState } from "react";
 import Modal from "@/components/Modal";
 
 const inputClass =
-  "w-full rounded-xl border border-mh-border px-3 py-2 text-sm focus:border-mh-pink focus:outline-none";
+  "w-full rounded-xl border border-mh-border px-3 py-2 text-sm text-mh-ink focus:border-mh-pink focus:outline-none";
 
 export default function LostReasonModal({
   contactName,

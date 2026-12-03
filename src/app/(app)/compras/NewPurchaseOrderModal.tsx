@@ -12,7 +12,7 @@ import type { PurchaseOrderRow } from "./purchaseOrderRow";
 import { createPurchaseOrder, updatePurchaseOrderFull } from "./actions";
 
 const inputClass =
-  "w-full rounded-xl border border-mh-border px-3 py-2 text-sm focus:border-mh-pink focus:outline-none";
+  "w-full rounded-xl border border-mh-border px-3 py-2 text-sm text-mh-ink focus:border-mh-pink focus:outline-none";
 const labelClass = "mb-1 block text-xs font-semibold text-mh-ink-muted";
 
 const PAYMENT_TYPE_OPTIONS = [

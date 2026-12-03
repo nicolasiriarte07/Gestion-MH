@@ -51,7 +51,7 @@ export default function ContactPicker({
     <div className="relative">
       <input
         autoFocus={autoFocus}
-        className="w-full rounded-xl border border-mh-border px-3 py-2 text-sm focus:border-mh-pink focus:outline-none"
+        className="w-full rounded-xl border border-mh-border px-3 py-2 text-sm text-mh-ink focus:border-mh-pink focus:outline-none"
         placeholder="Buscar por nombre, comercio o teléfono..."
         value={displayName}
         onChange={(e) => onChangeDisplayName(e.target.value)}

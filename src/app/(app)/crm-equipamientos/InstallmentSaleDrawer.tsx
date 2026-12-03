@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Circle, Trash2 } from "lucide-react";
+import { CheckCircle2, Circle, Pencil, Trash2 } from "lucide-react";
 import Drawer from "@/components/ds/Drawer";
 import Badge from "@/components/ds/Badge";
 import Button from "@/components/ds/Button";
 import { formatCurrency } from "@/lib/currency";
 import type { CrmInstallment, CrmInstallmentSale, InstallmentFrequency } from "@/lib/types";
 import { deleteInstallmentSale, toggleInstallmentPaid } from "./actions";
+import EditInstallmentSaleModal from "./EditInstallmentSaleModal";
 
 const FREQUENCY_LABELS: Record<InstallmentFrequency, string> = {
   diaria: "Diaria",
@@ -21,15 +22,18 @@ export default function InstallmentSaleDrawer({
   onClose,
   onInstallmentToggled,
   onSaleDeleted,
+  onSaleUpdated,
 }: {
   sale: CrmInstallmentSale | null;
   installments: CrmInstallment[];
   onClose: () => void;
   onInstallmentToggled: (installment: CrmInstallment) => void;
   onSaleDeleted: (saleId: string) => void;
+  onSaleUpdated: (sale: CrmInstallmentSale) => void;
 }) {
   const [togglingId, setTogglingId] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [editing, setEditing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function handleToggle(inst: CrmInstallment) {
@@ -141,18 +145,37 @@ export default function InstallmentSaleDrawer({
             </div>
           </div>
 
-          <div className="border-t border-mh-border p-6">
+          <div className="flex gap-2 border-t border-mh-border p-6">
+            <Button
+              variant="secondary"
+              className="flex-1"
+              icon={<Pencil size={16} />}
+              onClick={() => setEditing(true)}
+            >
+              Editar venta
+            </Button>
             <Button
               variant="ghost"
-              className="w-full text-red-600 hover:bg-red-50"
+              className="flex-1 text-red-600 hover:bg-red-50"
               icon={<Trash2 size={16} />}
               disabled={deleting}
               onClick={handleDelete}
             >
-              Eliminar venta
+              Eliminar
             </Button>
           </div>
         </>
+      )}
+
+      {sale && editing && (
+        <EditInstallmentSaleModal
+          sale={sale}
+          onClose={() => setEditing(false)}
+          onSaved={(updated) => {
+            setEditing(false);
+            onSaleUpdated(updated);
+          }}
+        />
       )}
     </Drawer>
   );
