@@ -143,8 +143,8 @@ export default function ReceivablesCalendarGrid({
                   <button
                     key={inst.id}
                     onClick={() => onSelectInstallment(inst)}
-                    title={`${inst.client_name} · ${inst.product} · ${formatCurrency(inst.amount)}`}
-                    className={`flex w-full flex-col truncate rounded-lg px-2 py-1 text-left text-xs font-semibold ${CHIP_CLASSES[chipTone(inst, today)]}`}
+                    title={`${inst.client_name} · ${inst.product} · ${formatCurrency(inst.amount)}${inst.paid ? " · Pagada" : ""}`}
+                    className={`flex w-full flex-col truncate rounded-lg px-2 py-1 text-left text-xs font-semibold ${CHIP_CLASSES[chipTone(inst, today)]} ${inst.paid ? "line-through decoration-2 opacity-70" : ""}`}
                   >
                     <span className="truncate">{inst.client_name}</span>
                     <span className="truncate font-normal">{formatCurrency(inst.amount)}</span>
