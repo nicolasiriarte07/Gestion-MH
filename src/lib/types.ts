@@ -217,6 +217,7 @@ export type EquipamientoContact = {
   category: ContactCategory;
   last_contact_date: string | null;
   etapa: ContactStage;
+  es_cliente: boolean;
   equipo_interes: string | null;
   proximo_seguimiento: string | null;
   notas_seguimiento: string | null;

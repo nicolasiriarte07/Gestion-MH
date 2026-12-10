@@ -13,7 +13,7 @@ import { updateContact } from "./actions";
 import LostReasonModal from "./LostReasonModal";
 
 const fieldClass =
-  "w-full rounded-lg border border-transparent bg-transparent px-1.5 py-1 text-xs hover:border-mh-border focus:border-mh-pink focus:bg-white focus:outline-none";
+  "w-full rounded-lg border border-transparent bg-transparent px-1.5 py-1 text-xs text-mh-ink hover:border-mh-border focus:border-mh-pink focus:bg-mh-surface focus:outline-none";
 
 export default function LeadCard({
   contact,
@@ -66,7 +66,17 @@ export default function LeadCard({
       <div className="flex items-center gap-2">
         <Avatar name={contact.name || contact.business_name || "?"} size={28} />
         <div className="min-w-0">
-          <p className="truncate text-sm font-bold text-mh-ink">{contact.name}</p>
+          <div className="flex items-center gap-1.5">
+            <p className="truncate text-sm font-bold text-mh-ink">{contact.name}</p>
+            {contact.es_cliente && (
+              <span
+                title="Ya es cliente: está volviendo a comprar"
+                className="shrink-0 rounded-full bg-mh-blue-light px-1.5 py-0.5 text-[10px] font-semibold text-mh-blue"
+              >
+                Cliente
+              </span>
+            )}
+          </div>
           {contact.city && (
             <p className="flex items-center gap-1 truncate text-xs text-mh-ink-muted">
               <MapPin size={11} />

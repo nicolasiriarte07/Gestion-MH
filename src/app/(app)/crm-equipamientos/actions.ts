@@ -27,7 +27,9 @@ export async function createContact(input: ContactInput) {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("equipamientos_contacts")
-    .insert(input)
+    // es_cliente arranca prendido si el alta ya se hace directo en etapa
+    // "cliente" (ver updateContact para el mismo criterio al editar).
+    .insert({ ...input, es_cliente: input.etapa === "cliente" })
     .select("*")
     .single();
 
@@ -39,9 +41,16 @@ export async function createContact(input: ContactInput) {
 
 export async function updateContact(id: string, patch: Partial<ContactInput>) {
   const supabase = await createClient();
+  // es_cliente es un trinquete: una vez que el contacto pasa por etapa
+  // "cliente" queda marcado como cliente para siempre, aunque después
+  // vuelva a "contactado"/"cotizado" por una venta nueva (así no
+  // desaparece de la pestaña Clientes mientras se lo vuelve a trabajar
+  // en el kanban de leads).
+  const finalPatch = patch.etapa === "cliente" ? { ...patch, es_cliente: true } : patch;
+
   const { data, error } = await supabase
     .from("equipamientos_contacts")
-    .update(patch)
+    .update(finalPatch)
     .eq("id", id)
     .select("*")
     .single();

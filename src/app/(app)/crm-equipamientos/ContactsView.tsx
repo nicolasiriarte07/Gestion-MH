@@ -61,7 +61,10 @@ export default function ContactsView({
     [filteredRows]
   );
   const lostRows = useMemo(() => filteredRows.filter((c) => c.etapa === "perdido"), [filteredRows]);
-  const clientRows = useMemo(() => filteredRows.filter((c) => c.etapa === "cliente"), [filteredRows]);
+  // Por es_cliente, no por etapa: un cliente que vuelve a comprar sigue
+  // apareciendo acá aunque su etapa actual esté en el kanban de leads
+  // (ver nota en actions.ts).
+  const clientRows = useMemo(() => filteredRows.filter((c) => c.es_cliente), [filteredRows]);
 
   const viewingContact = rows.find((r) => r.id === viewingContactId) ?? null;
 

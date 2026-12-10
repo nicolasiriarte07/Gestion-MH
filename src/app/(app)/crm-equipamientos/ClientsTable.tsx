@@ -20,7 +20,7 @@ import { formatCurrency } from "@/lib/currency";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import type { ContactCategory, EquipamientoContact } from "@/lib/types";
 import { deleteContact, updateContact } from "./actions";
-import { formatDateDMY, suggestedWhatsAppMessage } from "./contactStages";
+import { STAGE_LABELS, STAGE_TONE_CLASSES, formatDateDMY, suggestedWhatsAppMessage } from "./contactStages";
 import { daysBetweenISO, isOverdue, todayISO } from "./followUp";
 import type { ContactRow } from "./contactRow";
 
@@ -37,7 +37,7 @@ const CATEGORY_TONE: Record<ContactCategory, BadgeTone> = {
 };
 
 const fieldClass =
-  "w-full rounded border border-transparent px-1.5 py-1.5 text-xs hover:border-mh-border focus:border-mh-pink focus:outline-none";
+  "w-full rounded border border-transparent px-1.5 py-1.5 text-xs text-mh-ink hover:border-mh-border focus:border-mh-pink focus:outline-none";
 
 export default function ClientsTable({
   rows,
@@ -147,7 +147,17 @@ export default function ClientsTable({
                   <td className="overflow-hidden px-4 py-3">
                     <div className="flex items-center gap-2">
                       <Avatar name={row.name || row.business_name || "?"} size={28} />
-                      <p className="truncate font-bold text-mh-ink">{row.name}</p>
+                      <div className="min-w-0">
+                        <p className="truncate font-bold text-mh-ink">{row.name}</p>
+                        {row.etapa !== "cliente" && (
+                          <span
+                            title="Está siendo trabajado de nuevo en el kanban de leads"
+                            className={`inline-flex items-center rounded-full px-1.5 py-0.5 text-[10px] font-semibold whitespace-nowrap ${STAGE_TONE_CLASSES[row.etapa]}`}
+                          >
+                            {STAGE_LABELS[row.etapa]}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </td>
                   <td className="overflow-hidden px-3 py-3 text-mh-ink-muted">

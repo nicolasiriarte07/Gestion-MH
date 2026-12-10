@@ -271,7 +271,7 @@ export default function ContactDrawer({
             <div>
               <div className="mb-2 flex items-center justify-between">
                 <p className="text-sm font-bold text-mh-ink">Compras</p>
-                {contact.etapa === "cliente" &&
+                {contact.es_cliente &&
                   (() => {
                     const daysSince = sales[0]?.fecha
                       ? daysBetweenISO(sales[0].fecha, today)
