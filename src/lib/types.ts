@@ -58,6 +58,56 @@ export type MarketingPost = {
   updated_at: string;
 };
 
+export const COMPETITOR_AD_FORMATS = ["image", "video", "carousel"] as const;
+export type CompetitorAdFormat = (typeof COMPETITOR_AD_FORMATS)[number];
+
+// Monitoreo semanal de la competencia (Meta Ads), cargado desde afuera
+// de la app: acá solo se lee, nunca se crea/edita/borra.
+export type Competitor = {
+  id: string;
+  name: string;
+  business_unit_id: string;
+  facebook_page_name: string | null;
+  ad_library_url: string | null;
+  active_ads_count: number;
+  previous_ads_count: number | null;
+  previous_checked_at: string | null;
+  change_summary: string | null;
+  main_offers: string[] | null;
+  last_checked_at: string;
+  is_active: boolean;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type CompetitorAd = {
+  id: string;
+  competitor_id: string;
+  meta_ad_id: string | null;
+  ad_text: string | null;
+  headline: string | null;
+  format: CompetitorAdFormat;
+  platforms: string[] | null;
+  cta: string | null;
+  offer_tags: string[] | null;
+  started_at: string;
+  ad_library_url: string | null;
+  image_url: string | null;
+  is_active: boolean;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type CompetitorSnapshot = {
+  id: string;
+  competitor_id: string;
+  checked_at: string;
+  active_ads_count: number;
+  created_at: string;
+};
+
 export type AdCampaign = {
   id: string;
   campaign_name: string;

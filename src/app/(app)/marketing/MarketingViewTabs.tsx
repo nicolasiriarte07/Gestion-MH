@@ -1,14 +1,17 @@
-import { CalendarDays, List, Kanban, ListTodo } from "lucide-react";
+import { CalendarDays, List, Kanban, ListTodo, Radar } from "lucide-react";
 
-export type MarketingView = "calendario" | "agenda" | "kanban" | "lista";
+export type MarketingView = "calendario" | "agenda" | "kanban" | "lista" | "competencia";
 
 // Calendario y Lista van primero: son las vistas principales para el
-// manejo del día a día de publicidad y comunicación.
+// manejo del día a día de publicidad y comunicación. Competencia va al
+// final: es de solo lectura (Meta Ads de la competencia), no se maneja
+// desde acá la comunicación propia.
 const VIEWS: { key: MarketingView; label: string; icon: typeof CalendarDays }[] = [
   { key: "calendario", label: "Calendario", icon: CalendarDays },
   { key: "lista", label: "Lista", icon: List },
   { key: "agenda", label: "Agenda", icon: ListTodo },
   { key: "kanban", label: "Kanban", icon: Kanban },
+  { key: "competencia", label: "Competencia", icon: Radar },
 ];
 
 // Las 4 vistas leen exactamente los mismos posts/campañas (ver

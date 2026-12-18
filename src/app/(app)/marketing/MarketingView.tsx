@@ -2,7 +2,14 @@
 
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import type { AdCampaign, BusinessUnit, MarketingPost } from "@/lib/types";
+import type {
+  AdCampaign,
+  BusinessUnit,
+  Competitor,
+  CompetitorAd,
+  CompetitorSnapshot,
+  MarketingPost,
+} from "@/lib/types";
 import {
   itemStartDate,
   itemStatus,
@@ -19,6 +26,7 @@ import MarketingKanbanView from "./MarketingKanbanView";
 import MarketingListView from "./MarketingListView";
 import MarketingItemDrawer from "./MarketingItemDrawer";
 import MarketingBottomDashboard, { type MonthlyPerformanceRow } from "./MarketingBottomDashboard";
+import CompetenciaView from "./CompetenciaView";
 
 const SHORT_MONTH_NAMES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
 
@@ -37,10 +45,16 @@ export default function MarketingView({
   posts,
   campaigns,
   businessUnits,
+  competitors,
+  competitorAds,
+  competitorSnapshots,
 }: {
   posts: MarketingPost[];
   campaigns: AdCampaign[];
   businessUnits: BusinessUnit[];
+  competitors: Competitor[];
+  competitorAds: CompetitorAd[];
+  competitorSnapshots: CompetitorSnapshot[];
 }) {
   const [view, setView] = useState<ViewKey>("calendario");
   const [selectedItem, setSelectedItem] = useState<MarketingItem | null>(null);
@@ -97,7 +111,7 @@ export default function MarketingView({
         />
       </motion.div>
 
-      <MarketingToolbar items={items} businessUnits={businessUnits} />
+      {view !== "competencia" && <MarketingToolbar items={items} businessUnits={businessUnits} />}
 
       <div className="min-w-0 space-y-4">
         <MarketingViewTabs active={view} onSelect={setView} />
@@ -113,19 +127,28 @@ export default function MarketingView({
         {view === "kanban" && (
           <MarketingKanbanView items={items} onSelectItem={setSelectedItem} />
         )}
+        {view === "competencia" && (
+          <CompetenciaView
+            competitors={competitors}
+            ads={competitorAds}
+            snapshots={competitorSnapshots}
+          />
+        )}
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.18 }}
-      >
-        <MarketingBottomDashboard
-          campaignStatusRows={campaignStatusRows}
-          upcomingActions={upcomingActions}
-          monthlyPerformance={monthlyPerformance}
-        />
-      </motion.div>
+      {view !== "competencia" && (
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.18 }}
+        >
+          <MarketingBottomDashboard
+            campaignStatusRows={campaignStatusRows}
+            upcomingActions={upcomingActions}
+            monthlyPerformance={monthlyPerformance}
+          />
+        </motion.div>
+      )}
 
       <MarketingItemDrawer
         item={selectedItem}
