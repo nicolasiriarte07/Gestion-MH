@@ -8,7 +8,7 @@ import Select from "@/components/ds/Select";
 import Input from "@/components/ds/Input";
 import Button from "@/components/ds/Button";
 import EmptyState from "@/components/ds/EmptyState";
-import type { Competitor, CompetitorFinancing } from "@/lib/types";
+import type { Competitor, CompetitorFinancing, CompetitorProductPrice } from "@/lib/types";
 import {
   formatDateAR,
   formatPercentOrDash,
@@ -17,6 +17,7 @@ import {
 } from "./competitorHelpers";
 import CompetitorFinancingTable, { type FinancingRow } from "./CompetitorFinancingTable";
 import CompetitorFinancingDetail from "./CompetitorFinancingDetail";
+import CompetitorProductPricesBlock from "./CompetitorProductPricesBlock";
 
 function HighlightCard({
   icon: Icon,
@@ -43,10 +44,12 @@ function HighlightCard({
 export default function CompetenciaFinancingTab({
   competitors,
   financing,
+  productPrices,
   businessUnitFilter,
 }: {
   competitors: Competitor[];
   financing: CompetitorFinancing[];
+  productPrices: CompetitorProductPrice[];
   businessUnitFilter: string;
 }) {
   const [methodFilter, setMethodFilter] = useState("");
@@ -185,6 +188,12 @@ export default function CompetenciaFinancingTab({
               </p>
             </HighlightCard>
           </div>
+
+          <CompetitorProductPricesBlock
+            products={productPrices}
+            competitors={competitors}
+            businessUnitFilter={businessUnitFilter}
+          />
 
           <div className="font-inter flex flex-wrap items-center gap-3 rounded-2xl border border-mh-border bg-mh-surface p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
             <div className="min-w-[220px] flex-1">

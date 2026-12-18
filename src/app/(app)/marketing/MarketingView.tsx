@@ -7,8 +7,10 @@ import type {
   BusinessUnit,
   Competitor,
   CompetitorAd,
+  CompetitorAlert,
   CompetitorFinancing,
   CompetitorOrganicPost,
+  CompetitorProductPrice,
   CompetitorSnapshot,
   CompetitorSocialProfile,
   MarketingPost,
@@ -54,6 +56,8 @@ export default function MarketingView({
   competitorSocialProfiles,
   competitorOrganicPosts,
   competitorFinancing,
+  competitorProductPrices,
+  competitorAlerts,
 }: {
   posts: MarketingPost[];
   campaigns: AdCampaign[];
@@ -64,6 +68,8 @@ export default function MarketingView({
   competitorSocialProfiles: CompetitorSocialProfile[];
   competitorOrganicPosts: CompetitorOrganicPost[];
   competitorFinancing: CompetitorFinancing[];
+  competitorProductPrices: CompetitorProductPrice[];
+  competitorAlerts: CompetitorAlert[];
 }) {
   const [view, setView] = useState<ViewKey>("calendario");
   const [selectedItem, setSelectedItem] = useState<MarketingItem | null>(null);
@@ -144,6 +150,8 @@ export default function MarketingView({
             socialProfiles={competitorSocialProfiles}
             organicPosts={competitorOrganicPosts}
             financing={competitorFinancing}
+            productPrices={competitorProductPrices}
+            alerts={competitorAlerts}
             marketingPosts={posts}
             onGoToCalendar={() => setView("calendario")}
           />

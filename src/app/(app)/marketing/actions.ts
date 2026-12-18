@@ -62,3 +62,20 @@ export async function deleteMarketingPost(id: string) {
   revalidatePath("/marketing");
   return { data: true };
 }
+
+// Única escritura permitida sobre competitor_alerts: marcar una alerta
+// como leída o no leída. El resto de Competencia es de solo lectura.
+export async function setCompetitorAlertRead(id: string, isRead: boolean) {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("competitor_alerts")
+    .update({ is_read: isRead })
+    .eq("id", id)
+    .select("*")
+    .single();
+
+  if (error) return { error: error.message };
+
+  revalidatePath("/marketing");
+  return { data };
+}

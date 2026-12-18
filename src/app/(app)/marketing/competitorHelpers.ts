@@ -1,4 +1,4 @@
-import type { ContentType, MarketingFormat } from "@/lib/types";
+import type { CompetitorAlertType, ContentType, MarketingFormat } from "@/lib/types";
 
 // IDs fijos de unidad de negocio (dados por el relevamiento, mismos
 // valores que usa business_units en el resto de la app).
@@ -258,6 +258,59 @@ export const BUSINESS_RULES_REMINDER: Record<string, string> = {
   [MUNDO_HOGAR_ID]:
     "Reglas Mundo Hogar: destacar 3 cuotas sin interés, retiro en local y envío en Carhué y la zona; no prometer stock si quedan 2 unidades o menos; no publicar domingos.",
 };
+
+export const ALERT_TYPE_LABELS: Record<CompetitorAlertType, string> = {
+  promo_agresiva: "Promo agresiva",
+  pico_anuncios: "Pico de anuncios",
+  competidor_nuevo: "Competidor nuevo",
+  baja_precio: "Baja de precio",
+  organico_viral: "Orgánico destacado",
+};
+
+const dateTimeFormatterAR = new Intl.DateTimeFormat("es-AR", {
+  timeZone: "America/Argentina/Buenos_Aires",
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+});
+
+// Igual que formatDateAR, nombre más explícito para detected_at (que
+// siempre es timestamptz) en el panel de alertas.
+export function formatDateTimeAR(isoTimestamp: string): string {
+  return dateTimeFormatterAR.format(new Date(isoTimestamp));
+}
+
+const arsFormatterInteger = new Intl.NumberFormat("es-AR", {
+  style: "currency",
+  currency: "ARS",
+  maximumFractionDigits: 0,
+});
+
+export function formatArsOrDash(value: number | null): string {
+  return value === null ? "—" : arsFormatterInteger.format(value);
+}
+
+const percentFormatterOneDecimal = new Intl.NumberFormat("es-AR", {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+  signDisplay: "always",
+});
+
+// price_diff_pct con signo y un decimal, por ejemplo "+20,1%"/"-8,9%".
+export function formatPriceDiffPct(value: number | null): string {
+  return value === null ? "—" : `${percentFormatterOneDecimal.format(value)}%`;
+}
+
+// "we_cheaper": el competidor es más caro, nosotros estamos más baratos
+// (price_diff_pct positivo) -> verde. "competitor_cheaper": el
+// competidor es más barato (negativo) -> rojo. |valor| < 1% -> neutro.
+export type PriceDiffTone = "we_cheaper" | "competitor_cheaper" | "neutral" | "unknown";
+
+export function priceDiffTone(value: number | null): PriceDiffTone {
+  if (value === null) return "unknown";
+  if (Math.abs(value) < 1) return "neutral";
+  return value > 0 ? "we_cheaper" : "competitor_cheaper";
+}
 
 export const OPPORTUNITIES: Record<"equipamientos" | "mundoHogar", string[]> = {
   equipamientos: [

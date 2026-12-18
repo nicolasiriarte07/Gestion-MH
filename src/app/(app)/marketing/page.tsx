@@ -4,8 +4,10 @@ import type {
   BusinessUnit,
   Competitor,
   CompetitorAd,
+  CompetitorAlert,
   CompetitorFinancing,
   CompetitorOrganicPost,
+  CompetitorProductPrice,
   CompetitorSnapshot,
   CompetitorSocialProfile,
   MarketingPost,
@@ -25,6 +27,8 @@ export default async function MarketingPage() {
     { data: socialProfiles, error: socialProfilesError },
     { data: organicPosts, error: organicPostsError },
     { data: financing, error: financingError },
+    { data: productPrices, error: productPricesError },
+    { data: alerts, error: alertsError },
   ] = await Promise.all([
     supabase
       .from("marketing_posts")
@@ -47,10 +51,21 @@ export default async function MarketingPage() {
       .select("*")
       .order("posted_at", { ascending: false }),
     supabase.from("competitor_financing").select("*"),
+    supabase.from("competitor_product_prices").select("*"),
+    supabase
+      .from("competitor_alerts")
+      .select("*")
+      .order("detected_at", { ascending: false }),
   ]);
 
   const competenciaError =
-    competitorsError ?? competitorAdsError ?? socialProfilesError ?? organicPostsError ?? financingError;
+    competitorsError ??
+    competitorAdsError ??
+    socialProfilesError ??
+    organicPostsError ??
+    financingError ??
+    productPricesError ??
+    alertsError;
 
   return (
     <div className="font-inter space-y-4">
@@ -79,6 +94,8 @@ export default async function MarketingPage() {
         competitorSocialProfiles={(socialProfiles ?? []) as CompetitorSocialProfile[]}
         competitorOrganicPosts={(organicPosts ?? []) as CompetitorOrganicPost[]}
         competitorFinancing={(financing ?? []) as CompetitorFinancing[]}
+        competitorProductPrices={(productPrices ?? []) as CompetitorProductPrice[]}
+        competitorAlerts={(alerts ?? []) as CompetitorAlert[]}
       />
     </div>
   );

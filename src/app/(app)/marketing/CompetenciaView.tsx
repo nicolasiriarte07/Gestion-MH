@@ -5,8 +5,10 @@ import Select from "@/components/ds/Select";
 import type {
   Competitor,
   CompetitorAd,
+  CompetitorAlert,
   CompetitorFinancing,
   CompetitorOrganicPost,
+  CompetitorProductPrice,
   CompetitorSnapshot,
   CompetitorSocialProfile,
   MarketingPost,
@@ -16,6 +18,7 @@ import CompetenciaTabs, { type CompetenciaTab } from "./CompetenciaTabs";
 import CompetenciaAdsTab from "./CompetenciaAdsTab";
 import CompetenciaOrganicTab from "./CompetenciaOrganicTab";
 import CompetenciaFinancingTab from "./CompetenciaFinancingTab";
+import CompetitorAlertsPanel from "./CompetitorAlertsPanel";
 
 // Sección "Competencia" del módulo Marketing: 3 sub-pestañas de solo
 // lectura (Ads, Orgánico, Financiación y precios) que comparten el
@@ -29,6 +32,8 @@ export default function CompetenciaView({
   socialProfiles,
   organicPosts,
   financing,
+  productPrices,
+  alerts,
   marketingPosts,
   onGoToCalendar,
 }: {
@@ -38,6 +43,8 @@ export default function CompetenciaView({
   socialProfiles: CompetitorSocialProfile[];
   organicPosts: CompetitorOrganicPost[];
   financing: CompetitorFinancing[];
+  productPrices: CompetitorProductPrice[];
+  alerts: CompetitorAlert[];
   marketingPosts: MarketingPost[];
   onGoToCalendar: () => void;
 }) {
@@ -56,6 +63,8 @@ export default function CompetenciaView({
           </Select>
         </div>
       </div>
+
+      <CompetitorAlertsPanel alerts={alerts} competitors={competitors} businessUnitFilter={businessUnitFilter} />
 
       {tab === "ads" && (
         <CompetenciaAdsTab
@@ -81,6 +90,7 @@ export default function CompetenciaView({
         <CompetenciaFinancingTab
           competitors={competitors}
           financing={financing}
+          productPrices={productPrices}
           businessUnitFilter={businessUnitFilter}
         />
       )}

@@ -164,6 +164,53 @@ export type CompetitorFinancing = {
   updated_at: string;
 };
 
+export const COMPETITOR_ALERT_TYPES = [
+  "promo_agresiva",
+  "pico_anuncios",
+  "competidor_nuevo",
+  "baja_precio",
+  "organico_viral",
+] as const;
+export type CompetitorAlertType = (typeof COMPETITOR_ALERT_TYPES)[number];
+
+export type CompetitorAlertSeverity = "alta" | "media";
+
+export type CompetitorAlert = {
+  id: string;
+  competitor_id: string | null;
+  business_unit_id: string;
+  alert_type: CompetitorAlertType;
+  severity: CompetitorAlertSeverity;
+  title: string;
+  detail: string | null;
+  source_url: string | null;
+  detected_at: string;
+  is_read: boolean;
+  created_at: string;
+  updated_at: string;
+};
+
+export type CompetitorProductPrice = {
+  id: string;
+  business_unit_id: string;
+  product_id: string | null;
+  product_name: string;
+  category: string | null;
+  our_price_ars: number | null;
+  our_financing: string | null;
+  competitor_id: string;
+  competitor_product_name: string | null;
+  competitor_price_ars: number | null;
+  competitor_financing: string | null;
+  competitor_url: string | null;
+  price_diff_pct: number | null;
+  is_watched: boolean;
+  source: string | null;
+  last_checked_at: string;
+  created_at: string;
+  updated_at: string;
+};
+
 export type AdCampaign = {
   id: string;
   campaign_name: string;
