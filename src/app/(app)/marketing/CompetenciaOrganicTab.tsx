@@ -8,7 +8,13 @@ import KpiCard from "@/components/ds/KpiCard";
 import Button from "@/components/ds/Button";
 import EmptyState from "@/components/ds/EmptyState";
 import BarList from "@/components/ds/BarList";
-import type { Competitor, CompetitorOrganicPost, CompetitorSocialProfile, OrganicPostFormat } from "@/lib/types";
+import type {
+  Competitor,
+  CompetitorOrganicPost,
+  CompetitorSocialProfile,
+  MarketingPost,
+  OrganicPostFormat,
+} from "@/lib/types";
 import {
   compareNullableNumeric,
   formatDateAR,
@@ -26,11 +32,15 @@ export default function CompetenciaOrganicTab({
   profiles,
   posts,
   businessUnitFilter,
+  marketingPosts,
+  onGoToCalendar,
 }: {
   competitors: Competitor[];
   profiles: CompetitorSocialProfile[];
   posts: CompetitorOrganicPost[];
   businessUnitFilter: string;
+  marketingPosts: MarketingPost[];
+  onGoToCalendar: () => void;
 }) {
   const [competitorId, setCompetitorId] = useState("");
   const [format, setFormat] = useState<OrganicPostFormat | "">("");
@@ -245,7 +255,13 @@ export default function CompetenciaOrganicTab({
               ) : (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                   {visiblePosts.map((post) => (
-                    <CompetitorOrganicPostCard key={post.id} post={post} competitor={competitorById.get(post.competitor_id)!} />
+                    <CompetitorOrganicPostCard
+                      key={post.id}
+                      post={post}
+                      competitor={competitorById.get(post.competitor_id)!}
+                      marketingPosts={marketingPosts}
+                      onGoToCalendar={onGoToCalendar}
+                    />
                   ))}
                 </div>
               )}

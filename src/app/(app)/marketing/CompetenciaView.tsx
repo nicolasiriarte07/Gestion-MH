@@ -9,6 +9,7 @@ import type {
   CompetitorOrganicPost,
   CompetitorSnapshot,
   CompetitorSocialProfile,
+  MarketingPost,
 } from "@/lib/types";
 import { EQUIPAMIENTOS_MH_ID, MUNDO_HOGAR_ID } from "./competitorHelpers";
 import CompetenciaTabs, { type CompetenciaTab } from "./CompetenciaTabs";
@@ -28,6 +29,8 @@ export default function CompetenciaView({
   socialProfiles,
   organicPosts,
   financing,
+  marketingPosts,
+  onGoToCalendar,
 }: {
   competitors: Competitor[];
   ads: CompetitorAd[];
@@ -35,6 +38,8 @@ export default function CompetenciaView({
   socialProfiles: CompetitorSocialProfile[];
   organicPosts: CompetitorOrganicPost[];
   financing: CompetitorFinancing[];
+  marketingPosts: MarketingPost[];
+  onGoToCalendar: () => void;
 }) {
   const [tab, setTab] = useState<CompetenciaTab>("ads");
   const [businessUnitFilter, setBusinessUnitFilter] = useState("");
@@ -58,6 +63,8 @@ export default function CompetenciaView({
           ads={ads}
           snapshots={snapshots}
           businessUnitFilter={businessUnitFilter}
+          marketingPosts={marketingPosts}
+          onGoToCalendar={onGoToCalendar}
         />
       )}
       {tab === "organico" && (
@@ -66,6 +73,8 @@ export default function CompetenciaView({
           profiles={socialProfiles}
           posts={organicPosts}
           businessUnitFilter={businessUnitFilter}
+          marketingPosts={marketingPosts}
+          onGoToCalendar={onGoToCalendar}
         />
       )}
       {tab === "financiacion" && (

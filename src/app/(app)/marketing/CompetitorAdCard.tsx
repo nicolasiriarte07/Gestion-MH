@@ -1,12 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { ExternalLink, Image as ImageIcon, Layers3, Video } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Bookmark, BookmarkCheck, ExternalLink, Image as ImageIcon, Layers3, Video } from "lucide-react";
 import Card from "@/components/ds/Card";
 import Badge from "@/components/ds/Badge";
-import type { Competitor, CompetitorAd, CompetitorAdFormat } from "@/lib/types";
+import Button from "@/components/ds/Button";
+import { useToast } from "@/components/ds/Toast";
+import type { Competitor, CompetitorAd, CompetitorAdFormat, MarketingPost } from "@/lib/types";
 import { EQUIPAMIENTOS_MH_ID, businessUnitLabel, formatDateDMY } from "./competitorHelpers";
 import CompetitorAdLightbox from "./CompetitorAdLightbox";
+import SaveIdeaModal from "./SaveIdeaModal";
 
 const FORMAT_LABELS: Record<CompetitorAdFormat, string> = {
   image: "Imagen",
@@ -23,14 +27,33 @@ const FORMAT_ICONS: Record<CompetitorAdFormat, typeof ImageIcon> = {
 export default function CompetitorAdCard({
   ad,
   competitor,
+  marketingPosts,
+  onGoToCalendar,
 }: {
   ad: CompetitorAd;
   competitor: Competitor;
+  marketingPosts: MarketingPost[];
+  onGoToCalendar: () => void;
 }) {
+  const router = useRouter();
+  const showToast = useToast();
   const [expanded, setExpanded] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [ideaModalOpen, setIdeaModalOpen] = useState(false);
   const FormatIcon = FORMAT_ICONS[ad.format];
   const adLibraryUrl = ad.ad_library_url ?? competitor.ad_library_url;
+  const alreadySaved = !!adLibraryUrl && marketingPosts.some((p) => p.piece_url === adLibraryUrl);
+
+  function handleIdeaSaved() {
+    setIdeaModalOpen(false);
+    router.refresh();
+    showToast({
+      message: "Idea guardada como borrador en el calendario.",
+      tone: "success",
+      actionLabel: "Ir al calendario",
+      onAction: onGoToCalendar,
+    });
+  }
 
   return (
     <Card padding="none" className={`font-inter overflow-hidden ${!ad.is_active ? "opacity-70" : ""}`}>
@@ -119,6 +142,18 @@ export default function CompetitorAdCard({
             </a>
           )}
         </div>
+
+        <div className="flex items-center justify-between gap-2">
+          <Button variant="secondary" size="sm" icon={<Bookmark size={13} />} onClick={() => setIdeaModalOpen(true)}>
+            Guardar como idea
+          </Button>
+          {alreadySaved && (
+            <span className="flex items-center gap-1 text-[11px] font-semibold text-mh-ink-muted">
+              <BookmarkCheck size={13} />
+              Ya guardada como idea
+            </span>
+          )}
+        </div>
       </div>
 
       {lightboxOpen && ad.image_url && (
@@ -126,6 +161,22 @@ export default function CompetitorAdCard({
           imageUrl={ad.image_url}
           alt={ad.headline ?? competitor.name}
           onClose={() => setLightboxOpen(false)}
+        />
+      )}
+
+      {ideaModalOpen && (
+        <SaveIdeaModal
+          source={{
+            competitorName: competitor.name,
+            businessUnitId: competitor.business_unit_id,
+            headline: ad.headline,
+            bodyText: ad.ad_text,
+            tags: ad.offer_tags,
+            sourceFormat: ad.format,
+            referenceUrl: adLibraryUrl,
+          }}
+          onClose={() => setIdeaModalOpen(false)}
+          onSaved={handleIdeaSaved}
         />
       )}
     </Card>

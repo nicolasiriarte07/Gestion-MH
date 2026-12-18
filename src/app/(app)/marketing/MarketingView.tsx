@@ -144,6 +144,8 @@ export default function MarketingView({
             socialProfiles={competitorSocialProfiles}
             organicPosts={competitorOrganicPosts}
             financing={competitorFinancing}
+            marketingPosts={posts}
+            onGoToCalendar={() => setView("calendario")}
           />
         )}
       </div>

@@ -1,10 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Camera, ExternalLink, Heart, MessageCircle } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Bookmark, BookmarkCheck, Camera, ExternalLink, Heart, MessageCircle } from "lucide-react";
 import Card from "@/components/ds/Card";
 import Badge from "@/components/ds/Badge";
-import type { Competitor, CompetitorOrganicPost } from "@/lib/types";
+import Button from "@/components/ds/Button";
+import { useToast } from "@/components/ds/Toast";
+import type { Competitor, CompetitorOrganicPost, MarketingPost } from "@/lib/types";
 import {
   EQUIPAMIENTOS_MH_ID,
   ORGANIC_FORMAT_LABELS,
@@ -14,16 +17,36 @@ import {
   formatLikesOrHidden,
 } from "./competitorHelpers";
 import CompetitorAdLightbox from "./CompetitorAdLightbox";
+import SaveIdeaModal from "./SaveIdeaModal";
 
 export default function CompetitorOrganicPostCard({
   post,
   competitor,
+  marketingPosts,
+  onGoToCalendar,
 }: {
   post: CompetitorOrganicPost;
   competitor: Competitor;
+  marketingPosts: MarketingPost[];
+  onGoToCalendar: () => void;
 }) {
+  const router = useRouter();
+  const showToast = useToast();
   const [expanded, setExpanded] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [ideaModalOpen, setIdeaModalOpen] = useState(false);
+  const alreadySaved = marketingPosts.some((p) => p.piece_url === post.post_url);
+
+  function handleIdeaSaved() {
+    setIdeaModalOpen(false);
+    router.refresh();
+    showToast({
+      message: "Idea guardada como borrador en el calendario.",
+      tone: "success",
+      actionLabel: "Ir al calendario",
+      onAction: onGoToCalendar,
+    });
+  }
 
   return (
     <Card padding="none" className="font-inter overflow-hidden">
@@ -110,6 +133,18 @@ export default function CompetitorOrganicPostCard({
             Ver en Instagram
           </a>
         </div>
+
+        <div className="flex items-center justify-between gap-2">
+          <Button variant="secondary" size="sm" icon={<Bookmark size={13} />} onClick={() => setIdeaModalOpen(true)}>
+            Guardar como idea
+          </Button>
+          {alreadySaved && (
+            <span className="flex items-center gap-1 text-[11px] font-semibold text-mh-ink-muted">
+              <BookmarkCheck size={13} />
+              Ya guardada como idea
+            </span>
+          )}
+        </div>
       </div>
 
       {lightboxOpen && post.image_url && (
@@ -117,6 +152,22 @@ export default function CompetitorOrganicPostCard({
           imageUrl={post.image_url}
           alt={post.hook ?? competitor.name}
           onClose={() => setLightboxOpen(false)}
+        />
+      )}
+
+      {ideaModalOpen && (
+        <SaveIdeaModal
+          source={{
+            competitorName: competitor.name,
+            businessUnitId: competitor.business_unit_id,
+            headline: post.hook,
+            bodyText: post.caption,
+            tags: post.theme_tags,
+            sourceFormat: post.format,
+            referenceUrl: post.post_url,
+          }}
+          onClose={() => setIdeaModalOpen(false)}
+          onSaved={handleIdeaSaved}
         />
       )}
     </Card>

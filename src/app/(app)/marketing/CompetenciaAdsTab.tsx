@@ -7,7 +7,7 @@ import Card from "@/components/ds/Card";
 import KpiCard from "@/components/ds/KpiCard";
 import Button from "@/components/ds/Button";
 import EmptyState from "@/components/ds/EmptyState";
-import type { Competitor, CompetitorAd, CompetitorSnapshot } from "@/lib/types";
+import type { Competitor, CompetitorAd, CompetitorSnapshot, MarketingPost } from "@/lib/types";
 import {
   EQUIPAMIENTOS_MH_ID,
   MUNDO_HOGAR_ID,
@@ -35,11 +35,15 @@ export default function CompetenciaAdsTab({
   ads,
   snapshots,
   businessUnitFilter,
+  marketingPosts,
+  onGoToCalendar,
 }: {
   competitors: Competitor[];
   ads: CompetitorAd[];
   snapshots: CompetitorSnapshot[];
   businessUnitFilter: string;
+  marketingPosts: MarketingPost[];
+  onGoToCalendar: () => void;
 }) {
   const [competitorId, setCompetitorId] = useState("");
   const [offerFamily, setOfferFamily] = useState<OfferTagFamily | "">("");
@@ -210,7 +214,13 @@ export default function CompetenciaAdsTab({
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {visibleAds.map((ad) => (
-                <CompetitorAdCard key={ad.id} ad={ad} competitor={competitorById.get(ad.competitor_id)!} />
+                <CompetitorAdCard
+                  key={ad.id}
+                  ad={ad}
+                  competitor={competitorById.get(ad.competitor_id)!}
+                  marketingPosts={marketingPosts}
+                  onGoToCalendar={onGoToCalendar}
+                />
               ))}
             </div>
           )}

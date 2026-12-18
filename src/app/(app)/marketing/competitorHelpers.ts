@@ -1,3 +1,5 @@
+import type { ContentType, MarketingFormat } from "@/lib/types";
+
 // IDs fijos de unidad de negocio (dados por el relevamiento, mismos
 // valores que usa business_units en el resto de la app).
 export const EQUIPAMIENTOS_MH_ID = "8a4f2e11-6274-4e4d-9a97-641ddfe4592b";
@@ -63,7 +65,7 @@ export const OFFER_TAG_FAMILY_LABELS: Record<OfferTagFamily, string> = {
 // no es necesario: los datos vienen en español sin acentuar raro).
 export function classifyOfferTag(tag: string): OfferTagFamily {
   const t = tag.toLowerCase();
-  if (/cuota|pago por d|pago x d|pago diario|financia/.test(t)) return "cuotas";
+  if (/cuota|pago por d|pago x d|pago diario|pago semanal|financia/.test(t)) return "cuotas";
   if (/off|descuento|contado|transferencia/.test(t)) return "descuento";
   if (/env[ií]o|retir/.test(t)) return "envio";
   if (/combo/.test(t)) return "combos";
@@ -161,6 +163,101 @@ export function compareNullableNumeric(
   if (b === null) return -1;
   return direction === "asc" ? a - b : b - a;
 }
+
+function dateToISO(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+// Próximo día hábil para "Guardar como idea": arranca mañana; si cae
+// domingo, pasa a lunes. Los sábados sí se permiten (el negocio publica
+// los sábados, solo no los domingos).
+export function nextAvailablePublishDate(): string {
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+  return dateToISO(d);
+}
+
+export function isSundayISO(dateISO: string): boolean {
+  const [y, m, d] = dateISO.split("-").map(Number);
+  return new Date(y, m - 1, d).getDay() === 0;
+}
+
+// Unifica el formato de ads (image/video/carousel) y de orgánico
+// (reel/carousel/image) al vocabulario de marketing_posts.format.
+export function mapToMarketingFormat(sourceFormat: string): MarketingFormat {
+  return sourceFormat === "video" || sourceFormat === "reel" ? "Reel" : "Feed";
+}
+
+// Comercial si alguna etiqueta (offer_tags o theme_tags) cae en una
+// familia de oferta/cuotas/descuento/precio; si no, arranca en
+// educacional (el usuario lo puede cambiar a mano en el modal).
+export function suggestContentType(tags: string[] | null): ContentType {
+  const hasCommercialTag = (tags ?? []).some((t) => {
+    const family = classifyOfferTag(t);
+    return family === "cuotas" || family === "descuento" || family === "precio";
+  });
+  return hasCommercialTag ? "comercial" : "educacional";
+}
+
+export function suggestConcept(input: {
+  headline: string | null;
+  bodyText: string | null;
+  tags: string[] | null;
+  competitorName: string;
+}): string {
+  const base =
+    input.headline?.trim() ||
+    (input.tags ?? [])[0] ||
+    input.bodyText?.trim() ||
+    `Idea inspirada en ${input.competitorName}`;
+  return base.length > 60 ? `${base.slice(0, 57).trimEnd()}...` : base;
+}
+
+function referenceSnippet(headline: string | null, bodyText: string | null): string {
+  const text = (headline || bodyText || "").trim();
+  return text.length > 140 ? `${text.slice(0, 140).trimEnd()}...` : text;
+}
+
+const WEEKLY_OR_DAILY_RE = /cuota semanal|pago semanal|pago por d[ií]a|cuota diaria/i;
+
+// Plantilla editable de la bajada: el ángulo cambia según el negocio
+// (ver OPPORTUNITIES más abajo, misma lógica de reglas) y siempre
+// termina con una línea de referencia al competidor original.
+export function suggestIdeaDescription(input: {
+  businessUnitId: string;
+  competitorName: string;
+  headline: string | null;
+  bodyText: string | null;
+  tags: string[] | null;
+}): string {
+  const combinedText = `${input.bodyText ?? ""} ${(input.tags ?? []).join(" ")}`;
+  const mentionsDailyOrWeekly = WEEKLY_OR_DAILY_RE.test(combinedText);
+
+  const angle =
+    input.businessUnitId === EQUIPAMIENTOS_MH_ID
+      ? [
+          "Enfoque: combo armado por rubro (kiosco, carnicería, heladería), destacando entrega, garantía y asesoramiento. Botón principal a WhatsApp. Mencionar Carhué y el oeste bonaerense.",
+          mentionsDailyOrWeekly
+            ? "El competidor ofrece cuota semanal / pago por día: en nuestra pieza, reemplazar esa condición por nuestra financiación real o un combo armado."
+            : null,
+        ]
+          .filter((line): line is string => !!line)
+          .join("\n")
+      : "Enfoque: 3 cuotas sin interés (sumar el valor de la cuota si se conoce). Retiro en el local o envío en Carhué y la zona.";
+
+  const snippet = referenceSnippet(input.headline, input.bodyText);
+  const reference = `Referencia: ${input.competitorName}${snippet ? ` — "${snippet}"` : ""}`;
+
+  return `${angle}\n\n${reference}`;
+}
+
+export const BUSINESS_RULES_REMINDER: Record<string, string> = {
+  [EQUIPAMIENTOS_MH_ID]:
+    "Reglas MH: no ofrecemos cuotas semanales ni pago por día; destacar garantía, asesoramiento, WhatsApp y envío a Carhué y la zona; no publicar domingos.",
+  [MUNDO_HOGAR_ID]:
+    "Reglas Mundo Hogar: destacar 3 cuotas sin interés, retiro en local y envío en Carhué y la zona; no prometer stock si quedan 2 unidades o menos; no publicar domingos.",
+};
 
 export const OPPORTUNITIES: Record<"equipamientos" | "mundoHogar", string[]> = {
   equipamientos: [
