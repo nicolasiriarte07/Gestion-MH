@@ -4,7 +4,10 @@ import type {
   BusinessUnit,
   Competitor,
   CompetitorAd,
+  CompetitorFinancing,
+  CompetitorOrganicPost,
   CompetitorSnapshot,
+  CompetitorSocialProfile,
   MarketingPost,
 } from "@/lib/types";
 import MarketingView from "./MarketingView";
@@ -19,6 +22,9 @@ export default async function MarketingPage() {
     { data: competitors, error: competitorsError },
     { data: competitorAds, error: competitorAdsError },
     { data: competitorSnapshots },
+    { data: socialProfiles, error: socialProfilesError },
+    { data: organicPosts, error: organicPostsError },
+    { data: financing, error: financingError },
   ] = await Promise.all([
     supabase
       .from("marketing_posts")
@@ -35,7 +41,16 @@ export default async function MarketingPage() {
       .from("competitor_snapshots")
       .select("*")
       .order("checked_at", { ascending: true }),
+    supabase.from("competitor_social_profiles").select("*"),
+    supabase
+      .from("competitor_organic_posts")
+      .select("*")
+      .order("posted_at", { ascending: false }),
+    supabase.from("competitor_financing").select("*"),
   ]);
+
+  const competenciaError =
+    competitorsError ?? competitorAdsError ?? socialProfilesError ?? organicPostsError ?? financingError;
 
   return (
     <div className="font-inter space-y-4">
@@ -49,9 +64,9 @@ export default async function MarketingPage() {
           Error al cargar las campañas: {campaignsError.message}
         </p>
       )}
-      {(competitorsError || competitorAdsError) && (
+      {competenciaError && (
         <p className="rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-700">
-          Error al cargar la Competencia: {(competitorsError ?? competitorAdsError)?.message}
+          Error al cargar la Competencia: {competenciaError.message}
         </p>
       )}
       <MarketingView
@@ -61,6 +76,9 @@ export default async function MarketingPage() {
         competitors={(competitors ?? []) as Competitor[]}
         competitorAds={(competitorAds ?? []) as CompetitorAd[]}
         competitorSnapshots={(competitorSnapshots ?? []) as CompetitorSnapshot[]}
+        competitorSocialProfiles={(socialProfiles ?? []) as CompetitorSocialProfile[]}
+        competitorOrganicPosts={(organicPosts ?? []) as CompetitorOrganicPost[]}
+        competitorFinancing={(financing ?? []) as CompetitorFinancing[]}
       />
     </div>
   );

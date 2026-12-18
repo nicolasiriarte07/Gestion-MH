@@ -20,12 +20,12 @@ export function formatDateAR(isoTimestamp: string): string {
   return dateFormatterAR.format(new Date(isoTimestamp));
 }
 
-// started_at es `date` (no timestamptz): se arma a mediodía UTC para no
-// correr de día por el huso horario, igual criterio que el resto de la
-// app con fechas "date".
+// Sirve tanto para columnas `date` (started_at) como `timestamptz`
+// (posted_at): se queda solo con la parte YYYY-MM-DD antes de separar,
+// así un timestamp completo no arrastra la hora al día.
 export function formatDateDMY(isoDate: string | null): string {
   if (!isoDate) return "—";
-  const [y, m, d] = isoDate.split("-");
+  const [y, m, d] = isoDate.slice(0, 10).split("-");
   return `${d}/${m}/${y}`;
 }
 
@@ -96,6 +96,70 @@ export const CATEGORICAL_COLORS = ["#f3437e", "#00429c", "#94a3b8", "#cbd5e1", "
 
 export function colorForIndex(index: number): string {
   return CATEGORICAL_COLORS[Math.min(index, CATEGORICAL_COLORS.length - 1)];
+}
+
+export const ORGANIC_FORMAT_LABELS: Record<"reel" | "carousel" | "image", string> = {
+  reel: "Reel",
+  carousel: "Carrusel",
+  image: "Imagen",
+};
+
+const integerFormatterAR = new Intl.NumberFormat("es-AR");
+
+// Nunca "0" para un dato que en realidad no se relevó: null siempre se
+// muestra como "—"/"Sin dato", nunca como cero.
+export function formatCountOrDash(value: number | null): string {
+  return value === null ? "—" : integerFormatterAR.format(value);
+}
+
+export function formatPerWeekOrDash(value: number | null): string {
+  return value === null ? "—" : `${value.toFixed(1)}/sem`;
+}
+
+export function formatPercentOrDash(value: number | null): string {
+  return value === null ? "—" : `${value}%`;
+}
+
+export function formatLikesOrHidden(value: number | null): string {
+  return value === null ? "Likes ocultos" : integerFormatterAR.format(value);
+}
+
+export function formatCommentsOrDash(value: number | null): string {
+  return value === null ? "—" : integerFormatterAR.format(value);
+}
+
+// financing_methods es texto libre cargado a mano: buscamos por
+// coincidencia en vez de un valor fijo, para no depender de que el
+// relevamiento lo escriba siempre igual ("Cuotas diarias", "Pago por
+// día", etc.)
+export function hasDailyInstallments(methods: string[] | null): boolean {
+  return (methods ?? []).some((m) => /cuota.*diaria|pago por d[ií]a/i.test(m));
+}
+
+export type PricePositioningKind = "mas_barato" | "mas_caro" | "otro";
+
+// Los textos de price_positioning siempre arrancan con "Más barato
+// que..." o "Más caro que..." (dato del relevamiento); cualquier otra
+// redacción queda en "otro" y no suma a ninguno de los dos conteos.
+export function pricePositioningKind(text: string | null): PricePositioningKind | null {
+  if (!text) return null;
+  const t = text.trim().toLowerCase();
+  if (t.startsWith("más barato") || t.startsWith("mas barato")) return "mas_barato";
+  if (t.startsWith("más caro") || t.startsWith("mas caro")) return "mas_caro";
+  return "otro";
+}
+
+// Comparador para columnas numéricas nullable: los null siempre quedan
+// al final, sea cual sea el sentido del orden (asc o desc).
+export function compareNullableNumeric(
+  a: number | null,
+  b: number | null,
+  direction: "asc" | "desc"
+): number {
+  if (a === null && b === null) return 0;
+  if (a === null) return 1;
+  if (b === null) return -1;
+  return direction === "asc" ? a - b : b - a;
 }
 
 export const OPPORTUNITIES: Record<"equipamientos" | "mundoHogar", string[]> = {

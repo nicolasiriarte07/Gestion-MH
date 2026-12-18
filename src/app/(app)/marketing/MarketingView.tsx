@@ -7,7 +7,10 @@ import type {
   BusinessUnit,
   Competitor,
   CompetitorAd,
+  CompetitorFinancing,
+  CompetitorOrganicPost,
   CompetitorSnapshot,
+  CompetitorSocialProfile,
   MarketingPost,
 } from "@/lib/types";
 import {
@@ -48,6 +51,9 @@ export default function MarketingView({
   competitors,
   competitorAds,
   competitorSnapshots,
+  competitorSocialProfiles,
+  competitorOrganicPosts,
+  competitorFinancing,
 }: {
   posts: MarketingPost[];
   campaigns: AdCampaign[];
@@ -55,6 +61,9 @@ export default function MarketingView({
   competitors: Competitor[];
   competitorAds: CompetitorAd[];
   competitorSnapshots: CompetitorSnapshot[];
+  competitorSocialProfiles: CompetitorSocialProfile[];
+  competitorOrganicPosts: CompetitorOrganicPost[];
+  competitorFinancing: CompetitorFinancing[];
 }) {
   const [view, setView] = useState<ViewKey>("calendario");
   const [selectedItem, setSelectedItem] = useState<MarketingItem | null>(null);
@@ -132,6 +141,9 @@ export default function MarketingView({
             competitors={competitors}
             ads={competitorAds}
             snapshots={competitorSnapshots}
+            socialProfiles={competitorSocialProfiles}
+            organicPosts={competitorOrganicPosts}
+            financing={competitorFinancing}
           />
         )}
       </div>

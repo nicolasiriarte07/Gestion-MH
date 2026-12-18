@@ -108,6 +108,62 @@ export type CompetitorSnapshot = {
   created_at: string;
 };
 
+export const ORGANIC_POST_FORMATS = ["reel", "carousel", "image"] as const;
+export type OrganicPostFormat = (typeof ORGANIC_POST_FORMATS)[number];
+
+export type CompetitorSocialProfile = {
+  id: string;
+  competitor_id: string;
+  platform: string;
+  handle: string | null;
+  profile_url: string | null;
+  followers_count: number | null;
+  posts_count: number | null;
+  posts_per_week: number | null;
+  top_formats: OrganicPostFormat[] | null;
+  main_themes: string[] | null;
+  organic_summary: string | null;
+  notes: string | null;
+  last_checked_at: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type CompetitorOrganicPost = {
+  id: string;
+  competitor_id: string;
+  platform: string;
+  post_url: string;
+  format: OrganicPostFormat;
+  caption: string | null;
+  hook: string | null;
+  theme_tags: string[] | null;
+  likes_count: number | null;
+  comments_count: number | null;
+  posted_at: string | null;
+  image_url: string | null;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type CompetitorFinancing = {
+  id: string;
+  competitor_id: string;
+  max_installments: number | null;
+  interest_free_installments: number | null;
+  cash_discount_pct: number | null;
+  financing_methods: string[] | null;
+  financing_summary: string | null;
+  shipping_summary: string | null;
+  price_positioning: string | null;
+  promo_highlight: string | null;
+  source: string | null;
+  last_checked_at: string;
+  created_at: string;
+  updated_at: string;
+};
+
 export type AdCampaign = {
   id: string;
   campaign_name: string;
