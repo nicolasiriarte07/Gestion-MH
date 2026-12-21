@@ -4,7 +4,7 @@ import type { BadgeTone } from "@/components/ds/Badge";
 // No hay una tabla de "campañas de marketing" única: son dos entidades
 // reales y separadas (marketing_posts = Orgánico, ad_campaigns = Pauta).
 // Este archivo las unifica SOLO para poder mostrarlas juntas en las
-// vistas nuevas (Calendario/Agenda/Kanban/panel/dashboard) sin tocar sus
+// vistas (Calendario/Agenda/Lista/panel/dashboard) sin tocar sus
 // tablas, columnas ni mutaciones — cada item guarda su dato original
 // (`data`) y accede a través de estos helpers.
 export type MarketingItem =

@@ -27,7 +27,6 @@ import MarketingViewTabs, { type MarketingView as ViewKey } from "./MarketingVie
 import MarketingToolbar from "./MarketingToolbar";
 import MarketingCalendarGrid from "./MarketingCalendarGrid";
 import MarketingAgendaView from "./MarketingAgendaView";
-import MarketingKanbanView from "./MarketingKanbanView";
 import MarketingListView from "./MarketingListView";
 import MarketingItemDrawer from "./MarketingItemDrawer";
 import MarketingBottomDashboard, { type MonthlyPerformanceRow } from "./MarketingBottomDashboard";
@@ -138,9 +137,6 @@ export default function MarketingView({
         )}
         {view === "agenda" && (
           <MarketingAgendaView items={items} onSelectItem={setSelectedItem} />
-        )}
-        {view === "kanban" && (
-          <MarketingKanbanView items={items} onSelectItem={setSelectedItem} />
         )}
         {view === "competencia" && (
           <CompetenciaView

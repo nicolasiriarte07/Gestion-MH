@@ -10,7 +10,7 @@ import PautaCalendar from "./PautaCalendar";
 // tablas editables inline agrupadas por mes (Orgánico/Pauta), sin
 // tocar su lógica. Las sub-tabs Orgánico/Pauta ahora viven en el
 // cliente (antes eran ?tab= en la URL) para no recargar la página al
-// cambiar entre las 4 vistas nuevas (Calendario/Agenda/Kanban/Lista).
+// cambiar entre las vistas (Calendario/Agenda/Lista).
 export default function MarketingListView({
   posts,
   campaigns,

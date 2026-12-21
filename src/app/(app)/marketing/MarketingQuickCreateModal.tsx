@@ -15,7 +15,7 @@ const labelClass = "mb-1 block text-sm font-semibold text-mh-ink";
 
 // Mismos campos mínimos que ya pedía la fila "borrador" de la tabla
 // Orgánico/Pauta (ver MarketingCalendar.tsx/PautaCalendar.tsx), acá
-// como modal para poder crear desde el Calendario/Agenda/Kanban, que no
+// como modal para poder crear desde el Calendario/Agenda, que no
 // tienen una tabla donde agregar una fila.
 export default function MarketingQuickCreateModal({
   kind,

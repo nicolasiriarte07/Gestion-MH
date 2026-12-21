@@ -18,7 +18,6 @@ const MODULE_LABELS: Record<string, string> = {
   marketing: "Marketing",
   "crm-equipamientos": "CRM Equipamientos",
   "ventas-equipamientos": "Ventas Equipamientos",
-  "simulador-web": "Simulador Web",
   descuentos: "Descuentos",
   equipo: "Equipo",
 };

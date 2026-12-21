@@ -11,7 +11,6 @@ import {
   Megaphone,
   ShoppingCart,
   Users,
-  Calculator,
   Percent,
   Contact,
   Receipt,
@@ -37,7 +36,6 @@ const NAV_LINKS: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/equipo", label: "Equipo", icon: Briefcase },
   { href: "/crm-equipamientos", label: "CRM Equipamientos", icon: Contact },
   { href: "/ventas-equipamientos", label: "Ventas Equipamientos", icon: Receipt },
-  { href: "/simulador-web", label: "Simulador Web", icon: Calculator },
   { href: "/descuentos", label: "Descuentos", icon: Percent },
 ];
 
