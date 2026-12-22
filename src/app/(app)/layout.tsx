@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { Inter } from "next/font/google";
 import { createClient } from "@/lib/supabase/server";
+import { isAdminUser } from "@/lib/auth";
 import type { BusinessUnit } from "@/lib/types";
 import Sidebar from "./Sidebar";
 import Topbar from "./Topbar";
@@ -43,7 +44,7 @@ export default async function AppLayout({
       <BusinessUnitProvider businessUnits={(businessUnits ?? []) as BusinessUnit[]}>
         <ToastProvider>
           <CommandPaletteProvider>
-            <Sidebar userEmail={user.email ?? ""} />
+            <Sidebar userEmail={user.email ?? ""} isAdmin={isAdminUser(user)} />
             <div className="flex min-w-0 flex-1 flex-col">
               <Topbar userEmail={user.email ?? ""} />
               <main className="min-w-0 flex-1 overflow-x-hidden pb-20 md:pb-0">

@@ -15,6 +15,7 @@ import {
   Contact,
   Receipt,
   Briefcase,
+  BadgeDollarSign,
   ChevronLeft,
   ChevronRight,
   CircleHelp,
@@ -39,14 +40,21 @@ const NAV_LINKS: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/descuentos", label: "Descuentos", icon: Percent },
 ];
 
+// Solo visible para administradores (ver src/lib/auth.ts): la pantalla
+// muestra costos y márgenes confidenciales. Ocultar el ítem es nada más
+// una ayuda visual — lo que realmente bloquea el acceso es la pantalla
+// de /precios (ver page.tsx) y el RLS de Supabase.
+const ADMIN_NAV_LINK = { href: "/precios", label: "Precios", icon: BadgeDollarSign };
+
 const COLLAPSED_STORAGE_KEY = "sidebar-collapsed";
 
-export default function Sidebar({ userEmail }: { userEmail: string }) {
+export default function Sidebar({ userEmail, isAdmin }: { userEmail: string; isAdmin: boolean }) {
   const pathname = usePathname();
   const router = useRouter();
   const initial = userEmail.charAt(0).toUpperCase();
   const [collapsed, setCollapsed] = useState(false);
   const { businessUnits, activeId, setActiveId } = useBusinessUnit();
+  const navLinks = isAdmin ? [...NAV_LINKS, ADMIN_NAV_LINK] : NAV_LINKS;
 
   useEffect(() => {
     // Se lee después del montaje (no en el render inicial) para que el
@@ -123,7 +131,7 @@ export default function Sidebar({ userEmail }: { userEmail: string }) {
       )}
 
       <nav className="flex-1 space-y-1 overflow-y-auto px-3">
-        {NAV_LINKS.map((link) => {
+        {navLinks.map((link) => {
           const active =
             pathname === link.href || pathname.startsWith(`${link.href}/`);
           const Icon = link.icon;

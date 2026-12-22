@@ -20,6 +20,7 @@ const MODULE_LABELS: Record<string, string> = {
   "ventas-equipamientos": "Ventas Equipamientos",
   descuentos: "Descuentos",
   equipo: "Equipo",
+  precios: "Precios",
 };
 
 function humanize(segment: string): string {

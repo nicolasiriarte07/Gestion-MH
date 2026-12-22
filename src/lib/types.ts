@@ -537,3 +537,118 @@ export type TnSyncStatus = {
   accion: string | null;
   created_at: string;
 };
+
+// Módulo "Precios" (solo admin): análisis semanal de precios propios vs
+// competencia, cargado desde afuera de la app — acá solo se lee.
+export type PriceAnalysisClassification = "Oportunidad" | "En línea" | "A rever";
+export type PriceAnalysisMatchType = "directo" | "equivalente";
+export type PriceAnalysisActionTag = "CREAR OFERTA" | "BAJAR PRECIO" | "SUBIR PRECIO";
+
+export type PriceAnalysisRun = {
+  id: string;
+  run_date: string;
+  unit_name: string;
+  business_unit_id: string | null;
+  opportunities_count: number;
+  in_line_count: number;
+  to_review_count: number;
+  high_margin_competitive_count: number;
+  products_compared_count: number;
+  competitor_prices_count: number;
+  methodology_notes: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type PriceAnalysisProduct = {
+  id: string;
+  run_date: string;
+  unit_name: string;
+  business_unit_id: string;
+  brand: string | null;
+  product_name: string;
+  category: string | null;
+  sku: string;
+  our_price: number;
+  best_competitor_price: number;
+  best_competitor_name: string;
+  best_competitor_url: string | null;
+  median_competitor_price: number;
+  diff_vs_median_pct: number;
+  classification: PriceAnalysisClassification;
+  is_high_margin_competitive: boolean;
+  cost_price: number | null;
+  margin_pct: number | null;
+  match_type: PriceAnalysisMatchType | null;
+  stock: number | null;
+  competitors_count: number;
+  action_tag: PriceAnalysisActionTag | null;
+  note: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type PriceAnalysisDetail = {
+  id: string;
+  run_date: string;
+  unit_name: string;
+  business_unit_id: string;
+  brand: string | null;
+  product_name: string;
+  category: string | null;
+  sku: string;
+  our_price: number;
+  competitor_name: string;
+  competitor_price: number;
+  diff_vs_competitor_pct: number;
+  price_type: string | null;
+  competitor_url: string;
+  match_type: PriceAnalysisMatchType | null;
+  median_competitor_price: number;
+  diff_vs_median_pct: number;
+  classification_raw: string;
+  classification: PriceAnalysisClassification;
+  is_high_margin_competitive: boolean;
+  cost_price: number | null;
+  margin_pct: number | null;
+  stock: number | null;
+  note: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type PriceAnalysisHistoryRow = {
+  id: string;
+  run_date: string;
+  unit_name: string;
+  business_unit_id: string;
+  brand: string | null;
+  product_name: string;
+  category: string | null;
+  sku: string;
+  our_price: number;
+  median_competitor_price: number;
+  diff_vs_median_pct: number;
+  classification_raw: string;
+  classification: PriceAnalysisClassification;
+  is_high_margin_competitive: boolean;
+  margin_pct: number | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type PriceAnalysisCompetitor = {
+  id: string;
+  run_date: string;
+  unit_name: string;
+  business_unit_id: string;
+  competitor_name: string;
+  website: string | null;
+  location_scope: string | null;
+  analysis_status: string;
+  prices_collected_count: number;
+  products_compared_count: number;
+  note: string | null;
+  created_at: string;
+  updated_at: string;
+};
