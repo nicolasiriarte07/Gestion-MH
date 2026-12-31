@@ -1,5 +1,7 @@
+import { ShoppingCart } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { previousMonthRange } from "@/lib/dates";
+import { isAdminUser } from "@/lib/auth";
 import type { BusinessUnit } from "@/lib/types";
 import type { BreakdownRow } from "./BreakdownCard";
 import type { Metric, Currency } from "./MetricControls";
@@ -8,6 +10,11 @@ import type { WeekdayRow } from "./WeekdayChart";
 import type { TimeSeriesRow } from "./TimeSeriesChart";
 import type { YearSeries } from "./YearComparisonChart";
 import VentasDashboard, { type Bucket, type SalesSummary } from "./VentasDashboard";
+import IatsiModuleToggle from "../_iatsi/IatsiModuleToggle";
+import IatsiAccessRestricted from "../_iatsi/IatsiAccessRestricted";
+import IatsiVentasTab from "../_iatsi/IatsiVentasTab";
+import { fetchIatsiVentas } from "../_iatsi/fetchIatsiVentas";
+import { rangeForShortcut, type DateRangeShortcutKey } from "../_iatsi/iatsiHelpers";
 
 // "previous": mismo largo de días, inmediatamente antes del período
 // actual (ej. últimos 30 días -> los 30 días anteriores a esos).
@@ -113,9 +120,69 @@ export default async function VentasPage({
     currency?: string;
     compare?: string;
     compareMode?: string;
+    tab?: string;
+    ishortcut?: string;
+    ifrom?: string;
+    ito?: string;
+    iunidad?: string;
+    ibucket?: string;
   }>;
 }) {
   const params = await searchParams;
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  const isAdmin = isAdminUser(user);
+  const tab = params.tab === "iatsi" ? "iatsi" : "propio";
+
+  // Rama IATSI: se resuelve antes de cualquier query/estado de la
+  // pestaña "Reportes propios" (que sigue exactamente igual que antes
+  // de este cambio, tanto para admin como para no-admin).
+  if (tab === "iatsi") {
+    if (!isAdmin) {
+      return (
+        <div className="font-inter space-y-6">
+          <IatsiModuleToggle active="iatsi" propioLabel="Reportes propios" propioIcon={ShoppingCart} />
+          <IatsiAccessRestricted />
+        </div>
+      );
+    }
+
+    const ishortcut = (params.ishortcut as DateRangeShortcutKey) || "este_mes";
+    const defaultRange = rangeForShortcut(ishortcut === "personalizado" ? "este_mes" : ishortcut);
+    const ifrom = params.ifrom || defaultRange.from;
+    const ito = params.ito || defaultRange.to;
+    const iunidad = params.iunidad || "";
+    const ibucket: "dia" | "mes" = params.ibucket === "mes" ? "mes" : "dia";
+
+    const iatsiData = await fetchIatsiVentas(supabase, {
+      from: ifrom,
+      to: ito,
+      businessUnitFilter: iunidad,
+      bucket: ibucket,
+    });
+
+    return (
+      <div className="font-inter space-y-6">
+        <IatsiModuleToggle active="iatsi" propioLabel="Reportes propios" propioIcon={ShoppingCart} />
+        <IatsiVentasTab
+          lastRunFinishedAt={iatsiData.lastRunFinishedAt}
+          shortcut={ishortcut}
+          from={ifrom}
+          to={ito}
+          businessUnitFilter={iunidad}
+          bucket={ibucket}
+          kpis={iatsiData.kpis}
+          chartBars={iatsiData.chartBars}
+          topProductos={iatsiData.topProductos}
+          topCategorias={iatsiData.topCategorias}
+          topMarcas={iatsiData.topMarcas}
+        />
+      </div>
+    );
+  }
+
   const def = previousMonthRange();
   const from = params.from || def.from;
   const to = params.to || def.to;
@@ -134,8 +201,6 @@ export default async function VentasPage({
   // fechas).
   const currentYear = new Date().getUTCFullYear();
   const comparisonYears = [currentYear - 2, currentYear - 1, currentYear];
-
-  const supabase = await createClient();
 
   const [
     { data: summaryData },
@@ -272,7 +337,7 @@ export default async function VentasPage({
     line_count: r.line_count,
   }));
 
-  return (
+  const dashboard = (
     <VentasDashboard
       totalLines={totalLines ?? 0}
       pendingCount={pendingCount ?? 0}
@@ -297,5 +362,16 @@ export default async function VentasPage({
       timeseries={(timeseriesData ?? []) as TimeSeriesRow[]}
       yearComparisonSeries={yearComparisonSeries}
     />
+  );
+
+  // Para un usuario no-admin, el módulo queda exactamente como antes de
+  // este cambio: ni siquiera se agrega el selector de pestaña.
+  if (!isAdmin) return dashboard;
+
+  return (
+    <div className="font-inter space-y-6">
+      <IatsiModuleToggle active="propio" propioLabel="Reportes propios" propioIcon={ShoppingCart} />
+      {dashboard}
+    </div>
   );
 }

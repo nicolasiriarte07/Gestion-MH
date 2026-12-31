@@ -1,6 +1,8 @@
+import { Package } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import type { BusinessUnit, Category, Subcategory, Brand, Product } from "@/lib/types";
 import { fetchAllRows } from "@/lib/supabase/fetchAll";
+import { isAdminUser } from "@/lib/auth";
 import InventarioHeader from "./InventarioHeader";
 import InventarioKpis from "./InventarioKpis";
 import InventarioAlerts from "./InventarioAlerts";
@@ -8,6 +10,10 @@ import InventarioFilterBar from "./InventarioFilterBar";
 import InventarioTable from "./InventarioTable";
 import InventarioBottomGrid, { type ImmobilizedRow } from "./InventarioBottomGrid";
 import type { BarListRow } from "@/components/ds/BarList";
+import IatsiModuleToggle from "../_iatsi/IatsiModuleToggle";
+import IatsiAccessRestricted from "../_iatsi/IatsiAccessRestricted";
+import IatsiStockTab from "../_iatsi/IatsiStockTab";
+import { fetchIatsiStock } from "../_iatsi/fetchIatsiStock";
 
 const LOW_STOCK_THRESHOLD = 1;
 
@@ -22,6 +28,7 @@ type SearchParams = {
   stockAll?: string;
   priceWebMin?: string;
   priceWebMax?: string;
+  tab?: string;
 };
 
 function groupBy(
@@ -58,9 +65,33 @@ export default async function InventarioPage({
 }: {
   searchParams: Promise<SearchParams>;
 }) {
-  const { bu, cat, brand, web, q, stockMin, stockMax, stockAll, priceWebMin, priceWebMax } =
+  const { bu, cat, brand, web, q, stockMin, stockMax, stockAll, priceWebMin, priceWebMax, tab: tabParam } =
     await searchParams;
   const supabase = await createClient();
+
+  const tab = tabParam === "iatsi" ? "iatsi" : "propio";
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  const isAdmin = isAdminUser(user);
+
+  if (tab === "iatsi") {
+    if (!isAdmin) {
+      return (
+        <div className="font-inter space-y-6">
+          <IatsiModuleToggle active="iatsi" propioLabel="Inventario" propioIcon={Package} />
+          <IatsiAccessRestricted />
+        </div>
+      );
+    }
+    const iatsiData = await fetchIatsiStock(supabase);
+    return (
+      <div className="font-inter space-y-6">
+        <IatsiModuleToggle active="iatsi" propioLabel="Inventario" propioIcon={Package} />
+        <IatsiStockTab lastRunFinishedAt={iatsiData.lastRunFinishedAt} stock={iatsiData.stock} />
+      </div>
+    );
+  }
 
   const [
     { data: businessUnits },
@@ -165,6 +196,7 @@ export default async function InventarioPage({
 
   return (
     <div className="font-inter space-y-10">
+      {isAdmin && <IatsiModuleToggle active="propio" propioLabel="Inventario" propioIcon={Package} />}
       <InventarioHeader
         businessUnits={(businessUnits ?? []) as BusinessUnit[]}
         categories={(categories ?? []) as Category[]}

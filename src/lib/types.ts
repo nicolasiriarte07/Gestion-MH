@@ -652,3 +652,144 @@ export type PriceAnalysisCompetitor = {
   created_at: string;
   updated_at: string;
 };
+
+// Datos del sistema de gestión IATSI (Mundo Hogar + MH Equipamientos),
+// cargados todas las noches desde afuera — acá solo se lee, solo admin.
+export type IatsiSyncRun = {
+  id: string;
+  started_at: string;
+  finished_at: string | null;
+  status: string;
+  row_counts: Record<string, number> | null;
+  source_counts: Record<string, number> | null;
+  duration_ms: number | null;
+  error: string | null;
+  created_at: string;
+};
+
+export type IatsiVentaDiaria = {
+  fecha: string;
+  business_unit_id: string | null;
+  unidad_negocio: string;
+  equipamiento: string;
+  cant_facturas: number;
+  cant_notas_credito: number;
+  cant_notas_debito: number;
+  venta_bruta: number;
+  notas_credito: number;
+  venta_neta: number;
+  ticket_promedio: number;
+};
+
+export type IatsiVentaMargenDiaria = {
+  fecha: string;
+  business_unit_id: string | null;
+  equipamiento: string;
+  unidades_netas: number;
+  venta_sin_iva: number;
+  costo_sin_iva: number;
+  venta_sin_iva_con_costo: number;
+};
+
+export type IatsiTopProducto = {
+  codigo_articulo: string;
+  descripcion: string | null;
+  marca_nombre: string | null;
+  unidades_netas: number;
+  venta_sin_iva: number;
+  margen_pct: number | null;
+};
+
+export type IatsiTopCategoria = {
+  categoria_nombre: string;
+  unidades_netas: number;
+  venta_sin_iva: number;
+  margen_pct: number | null;
+};
+
+export type IatsiTopMarca = {
+  marca_nombre: string;
+  unidades_netas: number;
+  venta_sin_iva: number;
+  margen_pct: number | null;
+};
+
+export type IatsiCliente = {
+  codigo: string;
+  razon_social: string | null;
+  direccion: string | null;
+  localidad: string | null;
+  provincia: string | null;
+  telefono: string | null;
+};
+
+export type IatsiDeudor = {
+  codigo_cliente: string;
+  razon_social: string | null;
+  telefono: string | null;
+  localidad: string | null;
+  business_unit_id: string | null;
+  unidad_negocio: string;
+  cuotas_abiertas: number;
+  cuotas_vencidas: number;
+  saldo_total: number;
+  saldo_vencido: number;
+  primer_vencimiento: string | null;
+  dias_atraso_max: number;
+};
+
+export type IatsiCtacteMovimiento = {
+  id: number;
+  codigo_cliente: string;
+  fecha_ingreso: string;
+  fecha_vencimiento: string | null;
+  fecha_pago: string | null;
+  tipo_documento: string;
+  numero_documento: string | null;
+  letra_documento: string | null;
+  numero_cuota: string | null;
+  importe: number;
+  saldo: number;
+  detalle: string | null;
+  business_unit_id: string | null;
+  equipamiento: string | null;
+};
+
+export type IatsiAgingTramo = "por_vencer" | "d1_30" | "d31_60" | "d61_90" | "d90_mas";
+
+export type IatsiCtacteAging = {
+  business_unit_id: string | null;
+  tramo: IatsiAgingTramo;
+  cantidad: number;
+  saldo: number;
+};
+
+export type IatsiStockItem = {
+  codigo_articulo: string;
+  descripcion: string | null;
+  adicional: string | null;
+  codigo_marca: string | null;
+  marca_nombre: string | null;
+  codigo_categoria: string | null;
+  categoria_nombre: string | null;
+  stock_real: number;
+  punto_pedido: number | null;
+  stock_critico: number | null;
+  precio_costo_actual: number | null;
+  precio_venta_actual: number | null;
+  precio_oferta: number | null;
+  precio_oferta_desde: string | null;
+  precio_oferta_hasta: string | null;
+  fecha_ult_venta: string | null;
+  lleva_stock: string | null;
+  margen_sobre_venta_pct: number | null;
+  valor_stock_costo: number;
+  estado_stock: "sin_stock" | "critico" | "reponer" | "ok";
+};
+
+export type IatsiCajaDiaria = {
+  fecha: string;
+  tipo_documento: string;
+  debe: number;
+  haber: number;
+};

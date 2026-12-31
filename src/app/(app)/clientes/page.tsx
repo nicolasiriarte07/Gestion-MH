@@ -1,5 +1,7 @@
+import { Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { fetchAllRows } from "@/lib/supabase/fetchAll";
+import { isAdminUser } from "@/lib/auth";
 import type { BusinessUnit } from "@/lib/types";
 import { fetchClientesAggregate, classifyClientes } from "./aggregate";
 import CustomerResultsList, { type SearchMatch } from "./CustomerResultsList";
@@ -12,6 +14,10 @@ import AvgTicketByVisitCard, {
 import ClientesHeader from "./ClientesHeader";
 import ClientesView from "./ClientesView";
 import type { MovementRow } from "./ClientesBottomDashboard";
+import IatsiModuleToggle from "../_iatsi/IatsiModuleToggle";
+import IatsiAccessRestricted from "../_iatsi/IatsiAccessRestricted";
+import IatsiCobranzaTab from "../_iatsi/IatsiCobranzaTab";
+import { fetchIatsiCobranza } from "../_iatsi/fetchIatsiCobranza";
 
 const EXCLUDED_NAME = "consumidor final";
 const NEW_MOVEMENT_DAYS = 30;
@@ -43,11 +49,35 @@ function daysBetween(fromISO: string, toISO: string): number {
 export default async function ClientesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; customer?: string }>;
+  searchParams: Promise<{ q?: string; customer?: string; tab?: string }>;
 }) {
-  const { q, customer } = await searchParams;
+  const { q, customer, tab: tabParam } = await searchParams;
   const query = q?.trim() ?? "";
   const supabase = await createClient();
+
+  const tab = tabParam === "iatsi" ? "iatsi" : "propio";
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  const isAdmin = isAdminUser(user);
+
+  if (tab === "iatsi") {
+    if (!isAdmin) {
+      return (
+        <div className="font-inter space-y-6">
+          <IatsiModuleToggle active="iatsi" propioLabel="Clientes" propioIcon={Users} />
+          <IatsiAccessRestricted />
+        </div>
+      );
+    }
+    const iatsiData = await fetchIatsiCobranza(supabase);
+    return (
+      <div className="font-inter space-y-6">
+        <IatsiModuleToggle active="iatsi" propioLabel="Clientes" propioIcon={Users} />
+        <IatsiCobranzaTab lastRunFinishedAt={iatsiData.lastRunFinishedAt} deudores={iatsiData.deudores} aging={iatsiData.aging} />
+      </div>
+    );
+  }
 
   const [
     { data: summaryData },
@@ -229,6 +259,7 @@ export default async function ClientesPage({
 
   return (
     <div className="font-inter space-y-8">
+      {isAdmin && <IatsiModuleToggle active="propio" propioLabel="Clientes" propioIcon={Users} />}
       <ClientesHeader subtitle={`${totalCount} cliente(s) identificados`} />
       {legacyMetrics}
       <ClientesView

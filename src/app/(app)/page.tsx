@@ -1,7 +1,12 @@
 import { createClient } from "@/lib/supabase/server";
 import { fetchAllRows } from "@/lib/supabase/fetchAll";
 import { previousMonthRange, thisMonthRange } from "@/lib/dates";
+import { isAdminUser } from "@/lib/auth";
 import type { BusinessUnit, EquipamientoContact, MarketingPost } from "@/lib/types";
+import IatsiInicioSection from "./_iatsi/IatsiInicioSection";
+import { fetchIatsiVentasResumen } from "./_iatsi/fetchIatsiVentasResumen";
+import { fetchIatsiCaja } from "./_iatsi/fetchIatsiCaja";
+import { rangeForShortcut, type DateRangeShortcutKey } from "./_iatsi/iatsiHelpers";
 import type { KpiDelta } from "@/components/ds/KpiCard";
 import type { DonutRow } from "@/components/ds/Donut";
 import type { BarRow } from "@/components/ds/MiniBarChart";
@@ -102,7 +107,7 @@ function last30DaysRange(): { from: string; to: string } {
 export default async function InicioPage({
   searchParams,
 }: {
-  searchParams: Promise<{ from?: string; to?: string }>;
+  searchParams: Promise<{ from?: string; to?: string; cfrom?: string; cto?: string; cshortcut?: string }>;
 }) {
   const params = await searchParams;
   const def = previousMonthRange();
@@ -113,6 +118,25 @@ export default async function InicioPage({
   const last30 = last30DaysRange();
 
   const supabase = await createClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  const isAdmin = isAdminUser(user);
+
+  const cshortcut = (params.cshortcut as DateRangeShortcutKey) || "este_mes";
+  const cajaDefaultRange = rangeForShortcut(cshortcut === "personalizado" ? "este_mes" : cshortcut);
+  const cfrom = params.cfrom || cajaDefaultRange.from;
+  const cto = params.cto || cajaDefaultRange.to;
+
+  const [iatsiRun, iatsiVentasAyer, iatsiVentasEsteMes, iatsiCaja] = isAdmin
+    ? await Promise.all([
+        supabase.from("iatsi_sync_runs").select("finished_at, status").eq("status", "completed").order("finished_at", { ascending: false }).limit(1),
+        fetchIatsiVentasResumen(supabase, rangeForShortcut("ayer").from, rangeForShortcut("ayer").to),
+        fetchIatsiVentasResumen(supabase, thisMonth.from, thisMonth.to),
+        fetchIatsiCaja(supabase, cfrom, cto),
+      ])
+    : [null, null, null, null];
 
   // --- Seguimientos vencidos (tablero de hoy) ---
   const today = todayISO();
@@ -282,6 +306,23 @@ export default async function InicioPage({
         byWeekday={byWeekday}
         byBusinessUnit={byBusinessUnit}
       />
+
+      {isAdmin && iatsiVentasAyer && iatsiVentasEsteMes && iatsiCaja && (
+        <IatsiInicioSection
+          lastRunFinishedAt={iatsiRun?.data?.[0]?.finished_at ?? null}
+          ventasAyer={iatsiVentasAyer}
+          ventasEsteMes={iatsiVentasEsteMes}
+          caja={{
+            shortcut: cshortcut,
+            from: cfrom,
+            to: cto,
+            rows: iatsiCaja.rows,
+            ingresos: iatsiCaja.ingresos,
+            egresos: iatsiCaja.egresos,
+            neto: iatsiCaja.neto,
+          }}
+        />
+      )}
     </div>
   );
 }
