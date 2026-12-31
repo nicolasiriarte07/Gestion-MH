@@ -16,6 +16,7 @@ import ClientesView from "./ClientesView";
 import type { MovementRow } from "./ClientesBottomDashboard";
 import IatsiModuleToggle from "../_iatsi/IatsiModuleToggle";
 import IatsiAccessRestricted from "../_iatsi/IatsiAccessRestricted";
+import IatsiErrorState from "../_iatsi/IatsiErrorState";
 import IatsiCobranzaTab from "../_iatsi/IatsiCobranzaTab";
 import { fetchIatsiCobranza } from "../_iatsi/fetchIatsiCobranza";
 
@@ -70,7 +71,17 @@ export default async function ClientesPage({
         </div>
       );
     }
-    const iatsiData = await fetchIatsiCobranza(supabase);
+    let iatsiData;
+    try {
+      iatsiData = await fetchIatsiCobranza(supabase);
+    } catch (err) {
+      return (
+        <div className="font-inter space-y-6">
+          <IatsiModuleToggle active="iatsi" propioLabel="Clientes" propioIcon={Users} />
+          <IatsiErrorState detail={err instanceof Error ? err.message : String(err)} />
+        </div>
+      );
+    }
     return (
       <div className="font-inter space-y-6">
         <IatsiModuleToggle active="iatsi" propioLabel="Clientes" propioIcon={Users} />

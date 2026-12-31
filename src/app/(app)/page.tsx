@@ -4,6 +4,7 @@ import { previousMonthRange, thisMonthRange } from "@/lib/dates";
 import { isAdminUser } from "@/lib/auth";
 import type { BusinessUnit, EquipamientoContact, MarketingPost } from "@/lib/types";
 import IatsiInicioSection from "./_iatsi/IatsiInicioSection";
+import IatsiErrorState from "./_iatsi/IatsiErrorState";
 import { fetchIatsiVentasResumen } from "./_iatsi/fetchIatsiVentasResumen";
 import { fetchIatsiCaja } from "./_iatsi/fetchIatsiCaja";
 import { rangeForShortcut, type DateRangeShortcutKey } from "./_iatsi/iatsiHelpers";
@@ -129,14 +130,24 @@ export default async function InicioPage({
   const cfrom = params.cfrom || cajaDefaultRange.from;
   const cto = params.cto || cajaDefaultRange.to;
 
-  const [iatsiRun, iatsiVentasAyer, iatsiVentasEsteMes, iatsiCaja] = isAdmin
-    ? await Promise.all([
+  let iatsiRun = null;
+  let iatsiVentasAyer = null;
+  let iatsiVentasEsteMes = null;
+  let iatsiCaja = null;
+  let iatsiError: string | null = null;
+
+  if (isAdmin) {
+    try {
+      [iatsiRun, iatsiVentasAyer, iatsiVentasEsteMes, iatsiCaja] = await Promise.all([
         supabase.from("iatsi_sync_runs").select("finished_at, status").eq("status", "completed").order("finished_at", { ascending: false }).limit(1),
         fetchIatsiVentasResumen(supabase, rangeForShortcut("ayer").from, rangeForShortcut("ayer").to),
         fetchIatsiVentasResumen(supabase, thisMonth.from, thisMonth.to),
         fetchIatsiCaja(supabase, cfrom, cto),
-      ])
-    : [null, null, null, null];
+      ]);
+    } catch (err) {
+      iatsiError = err instanceof Error ? err.message : String(err);
+    }
+  }
 
   // --- Seguimientos vencidos (tablero de hoy) ---
   const today = todayISO();
@@ -307,7 +318,13 @@ export default async function InicioPage({
         byBusinessUnit={byBusinessUnit}
       />
 
-      {isAdmin && iatsiVentasAyer && iatsiVentasEsteMes && iatsiCaja && (
+      {isAdmin && iatsiError && (
+        <div className="border-t border-mh-border pt-8">
+          <IatsiErrorState detail={iatsiError} />
+        </div>
+      )}
+
+      {isAdmin && !iatsiError && iatsiVentasAyer && iatsiVentasEsteMes && iatsiCaja && (
         <IatsiInicioSection
           lastRunFinishedAt={iatsiRun?.data?.[0]?.finished_at ?? null}
           ventasAyer={iatsiVentasAyer}

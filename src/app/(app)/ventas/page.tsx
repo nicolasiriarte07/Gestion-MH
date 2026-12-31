@@ -12,6 +12,7 @@ import type { YearSeries } from "./YearComparisonChart";
 import VentasDashboard, { type Bucket, type SalesSummary } from "./VentasDashboard";
 import IatsiModuleToggle from "../_iatsi/IatsiModuleToggle";
 import IatsiAccessRestricted from "../_iatsi/IatsiAccessRestricted";
+import IatsiErrorState from "../_iatsi/IatsiErrorState";
 import IatsiVentasTab from "../_iatsi/IatsiVentasTab";
 import { fetchIatsiVentas } from "../_iatsi/fetchIatsiVentas";
 import { rangeForShortcut, type DateRangeShortcutKey } from "../_iatsi/iatsiHelpers";
@@ -156,12 +157,22 @@ export default async function VentasPage({
     const iunidad = params.iunidad || "";
     const ibucket: "dia" | "mes" = params.ibucket === "mes" ? "mes" : "dia";
 
-    const iatsiData = await fetchIatsiVentas(supabase, {
-      from: ifrom,
-      to: ito,
-      businessUnitFilter: iunidad,
-      bucket: ibucket,
-    });
+    let iatsiData;
+    try {
+      iatsiData = await fetchIatsiVentas(supabase, {
+        from: ifrom,
+        to: ito,
+        businessUnitFilter: iunidad,
+        bucket: ibucket,
+      });
+    } catch (err) {
+      return (
+        <div className="font-inter space-y-6">
+          <IatsiModuleToggle active="iatsi" propioLabel="Reportes propios" propioIcon={ShoppingCart} />
+          <IatsiErrorState detail={err instanceof Error ? err.message : String(err)} />
+        </div>
+      );
+    }
 
     return (
       <div className="font-inter space-y-6">
