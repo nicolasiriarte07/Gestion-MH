@@ -1,8 +1,13 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { BadgeDollarSign } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { BadgeDollarSign, Package, ShoppingCart, Users } from "lucide-react";
+
+const PROPIO_ICONS = {
+  ventas: ShoppingCart,
+  clientes: Users,
+  inventario: Package,
+};
 
 // Alterna entre la vista propia de un módulo (Ventas/Clientes/
 // Inventario) y su pestaña "IATSI", vía ?tab=iatsi — mismo patrón de
@@ -10,15 +15,20 @@ import type { LucideIcon } from "lucide-react";
 // el Server Component recarga con los datos correctos. Solo se
 // renderiza cuando el usuario es admin (se decide en el page.tsx del
 // módulo): para un no-admin, esta pestaña directamente no existe.
+//
+// propioIcon recibe una clave (no el componente) porque este toggle es
+// un Client Component: un ícono de lucide-react es una función, y una
+// función no se puede pasar como prop desde un Server Component.
 export default function IatsiModuleToggle({
   active,
   propioLabel,
-  propioIcon: PropioIcon,
+  propioIcon,
 }: {
   active: "propio" | "iatsi";
   propioLabel: string;
-  propioIcon: LucideIcon;
+  propioIcon: keyof typeof PROPIO_ICONS;
 }) {
+  const PropioIcon = PROPIO_ICONS[propioIcon];
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();

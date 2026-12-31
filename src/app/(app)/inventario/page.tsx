@@ -1,4 +1,3 @@
-import { Package } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import type { BusinessUnit, Category, Subcategory, Brand, Product } from "@/lib/types";
 import { fetchAllRows } from "@/lib/supabase/fetchAll";
@@ -81,7 +80,7 @@ export default async function InventarioPage({
     if (!isAdmin) {
       return (
         <div className="font-inter space-y-6">
-          <IatsiModuleToggle active="iatsi" propioLabel="Inventario" propioIcon={Package} />
+          <IatsiModuleToggle active="iatsi" propioLabel="Inventario" propioIcon="inventario" />
           <IatsiAccessRestricted />
         </div>
       );
@@ -92,14 +91,14 @@ export default async function InventarioPage({
     } catch (err) {
       return (
         <div className="font-inter space-y-6">
-          <IatsiModuleToggle active="iatsi" propioLabel="Inventario" propioIcon={Package} />
+          <IatsiModuleToggle active="iatsi" propioLabel="Inventario" propioIcon="inventario" />
           <IatsiErrorState detail={err instanceof Error ? err.message : String(err)} />
         </div>
       );
     }
     return (
       <div className="font-inter space-y-6">
-        <IatsiModuleToggle active="iatsi" propioLabel="Inventario" propioIcon={Package} />
+        <IatsiModuleToggle active="iatsi" propioLabel="Inventario" propioIcon="inventario" />
         <IatsiBoundary>
           <IatsiStockTab lastRunFinishedAt={iatsiData.lastRunFinishedAt} stock={iatsiData.stock} />
         </IatsiBoundary>
@@ -210,7 +209,7 @@ export default async function InventarioPage({
 
   return (
     <div className="font-inter space-y-10">
-      {isAdmin && <IatsiModuleToggle active="propio" propioLabel="Inventario" propioIcon={Package} />}
+      {isAdmin && <IatsiModuleToggle active="propio" propioLabel="Inventario" propioIcon="inventario" />}
       <InventarioHeader
         businessUnits={(businessUnits ?? []) as BusinessUnit[]}
         categories={(categories ?? []) as Category[]}

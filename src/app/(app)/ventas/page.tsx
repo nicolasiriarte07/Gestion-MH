@@ -1,4 +1,3 @@
-import { ShoppingCart } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { previousMonthRange } from "@/lib/dates";
 import { isAdminUser } from "@/lib/auth";
@@ -145,7 +144,7 @@ export default async function VentasPage({
     if (!isAdmin) {
       return (
         <div className="font-inter space-y-6">
-          <IatsiModuleToggle active="iatsi" propioLabel="Reportes propios" propioIcon={ShoppingCart} />
+          <IatsiModuleToggle active="iatsi" propioLabel="Reportes propios" propioIcon="ventas" />
           <IatsiAccessRestricted />
         </div>
       );
@@ -169,7 +168,7 @@ export default async function VentasPage({
     } catch (err) {
       return (
         <div className="font-inter space-y-6">
-          <IatsiModuleToggle active="iatsi" propioLabel="Reportes propios" propioIcon={ShoppingCart} />
+          <IatsiModuleToggle active="iatsi" propioLabel="Reportes propios" propioIcon="ventas" />
           <IatsiErrorState detail={err instanceof Error ? err.message : String(err)} />
         </div>
       );
@@ -177,7 +176,7 @@ export default async function VentasPage({
 
     return (
       <div className="font-inter space-y-6">
-        <IatsiModuleToggle active="iatsi" propioLabel="Reportes propios" propioIcon={ShoppingCart} />
+        <IatsiModuleToggle active="iatsi" propioLabel="Reportes propios" propioIcon="ventas" />
         <IatsiBoundary>
           <IatsiVentasTab
             lastRunFinishedAt={iatsiData.lastRunFinishedAt}
@@ -229,7 +228,6 @@ export default async function VentasPage({
     { data: timeseriesData },
     { data: businessUnits },
     { count: totalLines },
-    { count: pendingCount },
   ] = await Promise.all([
     supabase.rpc("sales_summary", { from_date: from, to_date: to }),
     compareRange
@@ -252,10 +250,6 @@ export default async function VentasPage({
     }),
     supabase.from("business_units").select("id, name"),
     supabase.from("sale_items").select("id", { count: "exact", head: true }),
-    supabase
-      .from("sale_items")
-      .select("id", { count: "exact", head: true })
-      .eq("match_status", "pending"),
   ]);
 
   const yearlyTimeseries = await Promise.all(
@@ -354,7 +348,6 @@ export default async function VentasPage({
   const dashboard = (
     <VentasDashboard
       totalLines={totalLines ?? 0}
-      pendingCount={pendingCount ?? 0}
       from={from}
       to={to}
       bucket={bucket}
@@ -384,7 +377,7 @@ export default async function VentasPage({
 
   return (
     <div className="font-inter space-y-6">
-      <IatsiModuleToggle active="propio" propioLabel="Reportes propios" propioIcon={ShoppingCart} />
+      <IatsiModuleToggle active="propio" propioLabel="Reportes propios" propioIcon="ventas" />
       {dashboard}
     </div>
   );

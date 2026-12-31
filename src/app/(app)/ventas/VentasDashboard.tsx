@@ -106,7 +106,6 @@ function StatTile({
 
 export default function VentasDashboard({
   totalLines,
-  pendingCount,
   from,
   to,
   bucket,
@@ -129,7 +128,6 @@ export default function VentasDashboard({
   yearComparisonSeries,
 }: {
   totalLines: number;
-  pendingCount: number;
   from: string;
   to: string;
   bucket: Bucket;
@@ -324,17 +322,6 @@ export default function VentasDashboard({
               currency={currency}
             />
           </div>
-
-          {pendingCount > 0 && (
-            <div className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm font-medium text-amber-800">
-              {pendingCount} línea(s) de venta todavía no están vinculadas a
-              un producto del inventario.{" "}
-              <Link href="/ventas/revisar" className="font-semibold underline">
-                Revisar coincidencias
-              </Link>
-              .
-            </div>
-          )}
         </>
       )}
     </div>

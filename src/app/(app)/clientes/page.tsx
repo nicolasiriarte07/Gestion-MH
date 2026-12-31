@@ -1,4 +1,3 @@
-import { Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { fetchAllRows } from "@/lib/supabase/fetchAll";
 import { isAdminUser } from "@/lib/auth";
@@ -67,7 +66,7 @@ export default async function ClientesPage({
     if (!isAdmin) {
       return (
         <div className="font-inter space-y-6">
-          <IatsiModuleToggle active="iatsi" propioLabel="Clientes" propioIcon={Users} />
+          <IatsiModuleToggle active="iatsi" propioLabel="Clientes" propioIcon="clientes" />
           <IatsiAccessRestricted />
         </div>
       );
@@ -78,14 +77,14 @@ export default async function ClientesPage({
     } catch (err) {
       return (
         <div className="font-inter space-y-6">
-          <IatsiModuleToggle active="iatsi" propioLabel="Clientes" propioIcon={Users} />
+          <IatsiModuleToggle active="iatsi" propioLabel="Clientes" propioIcon="clientes" />
           <IatsiErrorState detail={err instanceof Error ? err.message : String(err)} />
         </div>
       );
     }
     return (
       <div className="font-inter space-y-6">
-        <IatsiModuleToggle active="iatsi" propioLabel="Clientes" propioIcon={Users} />
+        <IatsiModuleToggle active="iatsi" propioLabel="Clientes" propioIcon="clientes" />
         <IatsiBoundary>
           <IatsiCobranzaTab lastRunFinishedAt={iatsiData.lastRunFinishedAt} deudores={iatsiData.deudores} aging={iatsiData.aging} />
         </IatsiBoundary>
@@ -273,7 +272,7 @@ export default async function ClientesPage({
 
   return (
     <div className="font-inter space-y-8">
-      {isAdmin && <IatsiModuleToggle active="propio" propioLabel="Clientes" propioIcon={Users} />}
+      {isAdmin && <IatsiModuleToggle active="propio" propioLabel="Clientes" propioIcon="clientes" />}
       <ClientesHeader subtitle={`${totalCount} cliente(s) identificados`} />
       {legacyMetrics}
       <ClientesView
