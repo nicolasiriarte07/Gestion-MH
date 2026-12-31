@@ -13,6 +13,7 @@ import type { BarListRow } from "@/components/ds/BarList";
 import IatsiModuleToggle from "../_iatsi/IatsiModuleToggle";
 import IatsiAccessRestricted from "../_iatsi/IatsiAccessRestricted";
 import IatsiErrorState from "../_iatsi/IatsiErrorState";
+import IatsiBoundary from "../_iatsi/IatsiBoundary";
 import IatsiStockTab from "../_iatsi/IatsiStockTab";
 import { fetchIatsiStock } from "../_iatsi/fetchIatsiStock";
 
@@ -99,7 +100,9 @@ export default async function InventarioPage({
     return (
       <div className="font-inter space-y-6">
         <IatsiModuleToggle active="iatsi" propioLabel="Inventario" propioIcon={Package} />
-        <IatsiStockTab lastRunFinishedAt={iatsiData.lastRunFinishedAt} stock={iatsiData.stock} />
+        <IatsiBoundary>
+          <IatsiStockTab lastRunFinishedAt={iatsiData.lastRunFinishedAt} stock={iatsiData.stock} />
+        </IatsiBoundary>
       </div>
     );
   }

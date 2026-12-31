@@ -5,6 +5,7 @@ import { isAdminUser } from "@/lib/auth";
 import type { BusinessUnit, EquipamientoContact, MarketingPost } from "@/lib/types";
 import IatsiInicioSection from "./_iatsi/IatsiInicioSection";
 import IatsiErrorState from "./_iatsi/IatsiErrorState";
+import IatsiBoundary from "./_iatsi/IatsiBoundary";
 import { fetchIatsiVentasResumen } from "./_iatsi/fetchIatsiVentasResumen";
 import { fetchIatsiCaja } from "./_iatsi/fetchIatsiCaja";
 import { rangeForShortcut, type DateRangeShortcutKey } from "./_iatsi/iatsiHelpers";
@@ -325,20 +326,22 @@ export default async function InicioPage({
       )}
 
       {isAdmin && !iatsiError && iatsiVentasAyer && iatsiVentasEsteMes && iatsiCaja && (
-        <IatsiInicioSection
-          lastRunFinishedAt={iatsiRun?.data?.[0]?.finished_at ?? null}
-          ventasAyer={iatsiVentasAyer}
-          ventasEsteMes={iatsiVentasEsteMes}
-          caja={{
-            shortcut: cshortcut,
-            from: cfrom,
-            to: cto,
-            rows: iatsiCaja.rows,
-            ingresos: iatsiCaja.ingresos,
-            egresos: iatsiCaja.egresos,
-            neto: iatsiCaja.neto,
-          }}
-        />
+        <IatsiBoundary>
+          <IatsiInicioSection
+            lastRunFinishedAt={iatsiRun?.data?.[0]?.finished_at ?? null}
+            ventasAyer={iatsiVentasAyer}
+            ventasEsteMes={iatsiVentasEsteMes}
+            caja={{
+              shortcut: cshortcut,
+              from: cfrom,
+              to: cto,
+              rows: iatsiCaja.rows,
+              ingresos: iatsiCaja.ingresos,
+              egresos: iatsiCaja.egresos,
+              neto: iatsiCaja.neto,
+            }}
+          />
+        </IatsiBoundary>
       )}
     </div>
   );

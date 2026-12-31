@@ -17,6 +17,7 @@ import type { MovementRow } from "./ClientesBottomDashboard";
 import IatsiModuleToggle from "../_iatsi/IatsiModuleToggle";
 import IatsiAccessRestricted from "../_iatsi/IatsiAccessRestricted";
 import IatsiErrorState from "../_iatsi/IatsiErrorState";
+import IatsiBoundary from "../_iatsi/IatsiBoundary";
 import IatsiCobranzaTab from "../_iatsi/IatsiCobranzaTab";
 import { fetchIatsiCobranza } from "../_iatsi/fetchIatsiCobranza";
 
@@ -85,7 +86,9 @@ export default async function ClientesPage({
     return (
       <div className="font-inter space-y-6">
         <IatsiModuleToggle active="iatsi" propioLabel="Clientes" propioIcon={Users} />
-        <IatsiCobranzaTab lastRunFinishedAt={iatsiData.lastRunFinishedAt} deudores={iatsiData.deudores} aging={iatsiData.aging} />
+        <IatsiBoundary>
+          <IatsiCobranzaTab lastRunFinishedAt={iatsiData.lastRunFinishedAt} deudores={iatsiData.deudores} aging={iatsiData.aging} />
+        </IatsiBoundary>
       </div>
     );
   }

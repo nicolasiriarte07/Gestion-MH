@@ -13,6 +13,7 @@ import VentasDashboard, { type Bucket, type SalesSummary } from "./VentasDashboa
 import IatsiModuleToggle from "../_iatsi/IatsiModuleToggle";
 import IatsiAccessRestricted from "../_iatsi/IatsiAccessRestricted";
 import IatsiErrorState from "../_iatsi/IatsiErrorState";
+import IatsiBoundary from "../_iatsi/IatsiBoundary";
 import IatsiVentasTab from "../_iatsi/IatsiVentasTab";
 import { fetchIatsiVentas } from "../_iatsi/fetchIatsiVentas";
 import { rangeForShortcut, type DateRangeShortcutKey } from "../_iatsi/iatsiHelpers";
@@ -177,19 +178,21 @@ export default async function VentasPage({
     return (
       <div className="font-inter space-y-6">
         <IatsiModuleToggle active="iatsi" propioLabel="Reportes propios" propioIcon={ShoppingCart} />
-        <IatsiVentasTab
-          lastRunFinishedAt={iatsiData.lastRunFinishedAt}
-          shortcut={ishortcut}
-          from={ifrom}
-          to={ito}
-          businessUnitFilter={iunidad}
-          bucket={ibucket}
-          kpis={iatsiData.kpis}
-          chartBars={iatsiData.chartBars}
-          topProductos={iatsiData.topProductos}
-          topCategorias={iatsiData.topCategorias}
-          topMarcas={iatsiData.topMarcas}
-        />
+        <IatsiBoundary>
+          <IatsiVentasTab
+            lastRunFinishedAt={iatsiData.lastRunFinishedAt}
+            shortcut={ishortcut}
+            from={ifrom}
+            to={ito}
+            businessUnitFilter={iunidad}
+            bucket={ibucket}
+            kpis={iatsiData.kpis}
+            chartBars={iatsiData.chartBars}
+            topProductos={iatsiData.topProductos}
+            topCategorias={iatsiData.topCategorias}
+            topMarcas={iatsiData.topMarcas}
+          />
+        </IatsiBoundary>
       </div>
     );
   }
