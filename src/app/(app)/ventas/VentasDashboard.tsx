@@ -1,57 +1,27 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import {
-  ArrowUp,
-  ArrowDown,
-  Wallet,
-  ShoppingBag,
-  Receipt,
-  Package,
-  Users,
-  Upload,
-  ListChecks,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowUp, ArrowDown, Wallet, ShoppingBag, Receipt, Package, Upload, ListChecks, type LucideIcon } from "lucide-react";
 import { formatCurrency } from "@/lib/currency";
 import { BUSINESS_UNIT_COLORS } from "@/lib/businessUnitColors";
 import IconTile, { type IconTone } from "@/components/ds/IconTile";
 import { buttonClasses } from "@/components/ds/Button";
 import PeriodFilter from "./PeriodFilter";
-import MetricControls, { type Metric, type Currency } from "./MetricControls";
-import CompareControls, { type CompareMode } from "./CompareControls";
-import { VentasBreakdownCard } from "./VentasBreakdownCard";
 import { PieChart } from "./PieChart";
-import { WeekdayChart, type WeekdayRow } from "./WeekdayChart";
-import { TimeSeriesChart, type TimeSeriesRow } from "./TimeSeriesChart";
-import YearComparisonChart, { type YearSeries } from "./YearComparisonChart";
-import { TopCustomersCard } from "./TopCustomersCard";
 import type { BreakdownRow } from "./BreakdownCard";
+import type { VentasEquipoKpis } from "../_iatsi/fetchIatsiVentasEquipo";
+import type { IatsiTopCategoriaEquipo, IatsiTopMarcaEquipo, IatsiTopProductoEquipo } from "@/lib/types";
+import IatsiSalesChart, { type SalesChartBar } from "../_iatsi/IatsiSalesChart";
+import IatsiRankingTable, { type IatsiRankingRow } from "../_iatsi/IatsiRankingTable";
+import { formatInt } from "../_iatsi/iatsiHelpers";
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } };
 const item = { hidden: { opacity: 0, y: 6 }, show: { opacity: 1, y: 0, transition: { duration: 0.16 } } };
 
-export type Bucket = "day" | "week" | "month";
-
-export type SalesSummary = {
-  total_ars: number;
-  total_usd: number;
-  line_count: number;
-  unit_count: number;
-  unique_customers: number;
-};
-
-// undefined => no hay comparación habilitada, no se muestra nada.
-// null => hay comparación pero el período anterior no tiene datos
-// (dividir por cero no tiene un "% de cambio" con sentido).
-function percentDelta(current: number, previous: number): number | null {
-  if (previous === 0) return null;
-  return ((current - previous) / previous) * 100;
-}
-
-function DeltaBadge({ delta }: { delta: number | null | undefined }) {
-  if (delta === undefined || delta === null) return null;
+function DeltaBadge({ delta }: { delta: number | null }) {
+  if (delta === null) return null;
   const rounded = Math.round(delta);
   const isPositive = rounded > 0;
   const isNegative = rounded < 0;
@@ -59,11 +29,7 @@ function DeltaBadge({ delta }: { delta: number | null | undefined }) {
   return (
     <span
       className={`inline-flex items-center gap-0.5 text-sm font-semibold ${
-        isPositive
-          ? "text-emerald-600"
-          : isNegative
-            ? "text-red-500"
-            : "text-mh-ink-muted"
+        isPositive ? "text-emerald-600" : isNegative ? "text-red-500" : "text-mh-ink-muted"
       }`}
     >
       {isPositive && <ArrowUp size={14} />}
@@ -79,12 +45,14 @@ function StatTile({
   label,
   value,
   delta,
+  sublabel,
 }: {
   icon: LucideIcon;
   tone: IconTone;
   label: string;
   value: string;
   delta?: number | null;
+  sublabel?: string;
 }) {
   return (
     <div className="font-inter min-w-0 rounded-2xl border border-mh-border bg-mh-surface p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
@@ -92,10 +60,9 @@ function StatTile({
         <IconTile icon={icon} tone={tone} />
         <p className="text-sm font-medium text-mh-ink-muted">{label}</p>
       </div>
-      <p className="tabular-nums-mh mt-4 text-[2rem] leading-none font-extrabold tracking-tight text-mh-ink">
-        {value}
-      </p>
-      {(delta ?? null) !== null && delta !== undefined && (
+      <p className="tabular-nums-mh mt-4 text-[2rem] leading-none font-extrabold tracking-tight text-mh-ink">{value}</p>
+      {sublabel && <p className="mt-2 text-xs font-medium text-mh-ink-muted">{sublabel}</p>}
+      {delta !== undefined && delta !== null && (
         <div className="mt-3">
           <DeltaBadge delta={delta} />
         </div>
@@ -108,86 +75,60 @@ export default function VentasDashboard({
   totalLines,
   from,
   to,
-  bucket,
-  metric,
-  currency,
-  compareEnabled,
-  compareMode,
-  compareFrom,
-  compareTo,
-  summary,
-  compareSummary,
-  byLetterRows,
+  kpis,
+  chartBars,
   byBusinessUnitRows,
-  byCategoryRows,
-  byProductRows,
-  byPaymentRows,
-  byWeekdayRows,
-  byCustomerRows,
-  timeseries,
-  yearComparisonSeries,
+  topProductos,
+  topCategorias,
+  topMarcas,
 }: {
   totalLines: number;
   from: string;
   to: string;
-  bucket: Bucket;
-  metric: Metric;
-  currency: Currency;
-  compareEnabled: boolean;
-  compareMode: CompareMode;
-  compareFrom?: string;
-  compareTo?: string;
-  summary: SalesSummary;
-  compareSummary: SalesSummary | null;
-  byLetterRows: BreakdownRow[];
+  kpis: VentasEquipoKpis;
+  chartBars: SalesChartBar[];
   byBusinessUnitRows: BreakdownRow[];
-  byCategoryRows: BreakdownRow[];
-  byProductRows: BreakdownRow[];
-  byPaymentRows: BreakdownRow[];
-  byWeekdayRows: WeekdayRow[];
-  byCustomerRows: BreakdownRow[];
-  timeseries: TimeSeriesRow[];
-  yearComparisonSeries: YearSeries[];
+  topProductos: IatsiTopProductoEquipo[];
+  topCategorias: IatsiTopCategoriaEquipo[];
+  topMarcas: IatsiTopMarcaEquipo[];
 }) {
-  const total = currency === "usd" ? summary.total_usd : summary.total_ars;
-  const avgTicket = summary.line_count > 0 ? total / summary.line_count : 0;
+  const [rankingTab, setRankingTab] = useState<"productos" | "categorias" | "marcas">("productos");
 
-  const compareTotal = compareSummary
-    ? currency === "usd"
-      ? compareSummary.total_usd
-      : compareSummary.total_ars
-    : null;
-  const compareAvgTicket =
-    compareSummary && compareSummary.line_count > 0
-      ? (compareTotal ?? 0) / compareSummary.line_count
-      : null;
-
-  const deltas = compareSummary
-    ? {
-        total: percentDelta(total, compareTotal ?? 0),
-        lineCount: percentDelta(summary.line_count, compareSummary.line_count),
-        avgTicket:
-          compareAvgTicket !== null
-            ? percentDelta(avgTicket, compareAvgTicket)
-            : null,
-        unitCount: percentDelta(summary.unit_count, compareSummary.unit_count),
-        uniqueCustomers: percentDelta(
-          summary.unique_customers,
-          compareSummary.unique_customers
-        ),
-      }
-    : null;
+  const rankingRows: IatsiRankingRow[] = useMemo(() => {
+    if (rankingTab === "productos") {
+      return topProductos.map((p) => ({
+        key: p.codigo_articulo,
+        label: p.descripcion ?? p.codigo_articulo,
+        sublabel: [p.marca_nombre, p.codigo_articulo].filter(Boolean).join(" · "),
+        unidades_netas: p.unidades_netas,
+        venta_sin_iva: p.venta_sin_iva,
+        margen_pct: null,
+      }));
+    }
+    if (rankingTab === "categorias") {
+      return topCategorias.map((c) => ({
+        key: c.categoria_nombre,
+        label: c.categoria_nombre,
+        unidades_netas: c.unidades_netas,
+        venta_sin_iva: c.venta_sin_iva,
+        margen_pct: null,
+      }));
+    }
+    return topMarcas.map((m) => ({
+      key: m.marca_nombre,
+      label: m.marca_nombre,
+      unidades_netas: m.unidades_netas,
+      venta_sin_iva: m.venta_sin_iva,
+      margen_pct: null,
+    }));
+  }, [rankingTab, topProductos, topCategorias, topMarcas]);
 
   return (
     <div className="font-inter space-y-10">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-[1.75rem] leading-tight font-extrabold tracking-tight text-mh-ink">
-            Ventas
-          </h1>
-          <p className="mt-1 text-sm font-medium text-mh-ink-muted">
-            {totalLines} línea(s) de venta importadas
-          </p>
+          <h1 className="text-[1.75rem] leading-tight font-extrabold tracking-tight text-mh-ink">Ventas</h1>
+          <p className="mt-1 text-sm font-medium text-mh-ink-muted">{totalLines} línea(s) de venta importadas</p>
         </div>
         <div className="flex items-center gap-3">
           <Link href="/ventas/revisar" className={buttonClasses("secondary")}>
@@ -201,129 +142,87 @@ export default function VentasDashboard({
         </div>
       </div>
 
-      {!totalLines ? (
-        <div className="rounded-2xl border border-dashed border-mh-border bg-mh-surface p-10 text-center text-sm text-mh-ink-muted">
-          Todavía no importaste ningún histórico de ventas.{" "}
-          <Link href="/ventas/import" className="font-semibold text-mh-pink hover:text-mh-pink-dark">
-            Importar ahora
-          </Link>
-        </div>
-      ) : (
-        <>
-          <div className="space-y-4">
-            <PeriodFilter from={from} to={to} />
-            <MetricControls metric={metric} currency={currency} />
-            <CompareControls
-              enabled={compareEnabled}
-              mode={compareMode}
-              compareFrom={compareFrom}
-              compareTo={compareTo}
-            />
-          </div>
+      <div className="space-y-4">
+        <PeriodFilter from={from} to={to} />
+      </div>
 
-          <motion.div
-            variants={container}
-            initial="hidden"
-            animate="show"
-            className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5"
-          >
-            <motion.div variants={item}>
-              <StatTile
-                icon={Wallet}
-                tone="pink"
-                label="Total vendido"
-                value={formatCurrency(total, currency)}
-                delta={deltas?.total}
-              />
-            </motion.div>
-            <motion.div variants={item}>
-              <StatTile
-                icon={ShoppingBag}
-                tone="blue"
-                label="Cantidad de ventas"
-                value={String(summary.line_count)}
-                delta={deltas?.lineCount}
-              />
-            </motion.div>
-            <motion.div variants={item}>
-              <StatTile
-                icon={Receipt}
-                tone="blue-light"
-                label="Ticket promedio"
-                value={formatCurrency(avgTicket, currency)}
-                delta={deltas?.avgTicket}
-              />
-            </motion.div>
-            <motion.div variants={item}>
-              <StatTile
-                icon={Package}
-                tone="gray"
-                label="Unidades vendidas"
-                value={String(Math.round(summary.unit_count))}
-                delta={deltas?.unitCount}
-              />
-            </motion.div>
-            <motion.div variants={item}>
-              <StatTile
-                icon={Users}
-                tone="pink"
-                label="Clientes únicos"
-                value={String(summary.unique_customers)}
-                delta={deltas?.uniqueCustomers}
-              />
-            </motion.div>
-          </motion.div>
-
-          <TimeSeriesChart
-            rows={timeseries}
-            bucket={bucket}
-            metric={metric}
-            currency={currency}
+      <motion.div
+        variants={container}
+        initial="hidden"
+        animate="show"
+        className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+      >
+        <motion.div variants={item}>
+          <StatTile
+            icon={Wallet}
+            tone="pink"
+            label="Facturación neta"
+            value={formatCurrency(kpis.facturacionNeta, "ars")}
+            delta={kpis.facturacionNetaDeltaPct}
+            sublabel={kpis.facturacionNetaDeltaPct === null ? "Sin datos del año anterior" : "vs. mismo período año anterior"}
           />
+        </motion.div>
+        <motion.div variants={item}>
+          <StatTile
+            icon={Receipt}
+            tone="blue-light"
+            label="Comprobantes"
+            value={formatInt(kpis.cantFacturas)}
+            sublabel={kpis.cantNotasCredito > 0 ? `${formatInt(kpis.cantNotasCredito)} nota(s) de crédito` : undefined}
+          />
+        </motion.div>
+        <motion.div variants={item}>
+          <StatTile
+            icon={ShoppingBag}
+            tone="blue"
+            label="Ticket promedio"
+            value={formatCurrency(kpis.ticketPromedio, "ars")}
+          />
+        </motion.div>
+        <motion.div variants={item}>
+          <StatTile icon={Package} tone="gray" label="Unidades vendidas" value={formatInt(kpis.unidadesVendidas)} />
+        </motion.div>
+      </motion.div>
 
-          <YearComparisonChart series={yearComparisonSeries} />
+      <div className="font-inter rounded-2xl border border-mh-border bg-mh-surface p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+        <p className="mb-4 text-sm font-bold text-mh-ink">Evolución de facturación neta</p>
+        <IatsiSalesChart bars={chartBars} />
+      </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <PieChart
-              title="Por tipo de comprobante"
-              rows={byLetterRows}
-              metric={metric}
-              currency={currency}
-            />
-            <WeekdayChart rows={byWeekdayRows} metric={metric} currency={currency} />
-            <PieChart
-              title="Por unidad de negocio"
-              rows={byBusinessUnitRows}
-              metric={metric}
-              currency={currency}
-              colorMap={BUSINESS_UNIT_COLORS}
-            />
-            <VentasBreakdownCard
-              title="Por categoría"
-              rows={byCategoryRows}
-              metric={metric}
-              currency={currency}
-            />
-            <VentasBreakdownCard
-              title="Por producto"
-              rows={byProductRows}
-              metric={metric}
-              currency={currency}
-            />
-            <PieChart
-              title="Por forma de pago"
-              rows={byPaymentRows}
-              metric={metric}
-              currency={currency}
-            />
-            <TopCustomersCard
-              rows={byCustomerRows}
-              metric={metric}
-              currency={currency}
-            />
-          </div>
-        </>
-      )}
+      <PieChart
+        title="Por unidad de negocio"
+        rows={byBusinessUnitRows}
+        metric="facturacion"
+        currency="ars"
+        colorMap={BUSINESS_UNIT_COLORS}
+      />
+
+      <div className="space-y-3">
+        <div className="font-inter inline-flex gap-1 rounded-2xl border border-mh-border bg-mh-surface p-1.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+          {(
+            [
+              { key: "productos", label: "Top productos" },
+              { key: "categorias", label: "Top rubros" },
+              { key: "marcas", label: "Top marcas" },
+            ] as const
+          ).map((t) => (
+            <button
+              key={t.key}
+              onClick={() => setRankingTab(t.key)}
+              className={`rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
+                rankingTab === t.key ? "bg-mh-pink text-white" : "text-mh-ink-muted hover:bg-slate-50 hover:text-mh-ink"
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <IatsiRankingTable
+          title={rankingTab === "productos" ? "Top productos" : rankingTab === "categorias" ? "Top rubros" : "Top marcas"}
+          rows={rankingRows}
+          showMargin={false}
+        />
+      </div>
     </div>
   );
 }

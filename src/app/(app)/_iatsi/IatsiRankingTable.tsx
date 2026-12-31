@@ -36,9 +36,20 @@ function SortIcon({ active, dir }: { active: boolean; dir: "asc" | "desc" }) {
 }
 
 // Tabla de ranking reutilizada por Top productos / Top rubros / Top
-// marcas: mismas 3 columnas numéricas ordenables y un selector de
-// "mostrar Top N" arriba.
-export default function IatsiRankingTable({ title, rows }: { title: string; rows: IatsiRankingRow[] }) {
+// marcas: mismas columnas numéricas ordenables y un selector de
+// "mostrar Top N" arriba. showMargin=false (pantalla principal de
+// Ventas, abierta a todo el equipo) oculta directamente la columna de
+// margen en vez de mostrarla siempre vacía.
+export default function IatsiRankingTable({
+  title,
+  rows,
+  showMargin = true,
+}: {
+  title: string;
+  rows: IatsiRankingRow[];
+  showMargin?: boolean;
+}) {
+  const columnKeys = (Object.keys(COLUMN_LABELS) as SortKey[]).filter((k) => showMargin || k !== "margen_pct");
   const [sortKey, setSortKey] = useState<SortKey>("venta_sin_iva");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
   const [topN, setTopN] = useState(10);
@@ -79,7 +90,7 @@ export default function IatsiRankingTable({ title, rows }: { title: string; rows
             <thead>
               <tr className="border-b border-mh-border bg-mh-bg text-left text-xs font-semibold text-mh-ink-muted uppercase">
                 <th className="px-4 py-3">Nombre</th>
-                {(Object.keys(COLUMN_LABELS) as SortKey[]).map((key) => (
+                {columnKeys.map((key) => (
                   <th key={key} className="px-3 py-3 font-semibold whitespace-nowrap">
                     <button onClick={() => toggleSort(key)} className="flex items-center gap-1 uppercase hover:text-mh-ink">
                       {COLUMN_LABELS[key]}
@@ -98,9 +109,11 @@ export default function IatsiRankingTable({ title, rows }: { title: string; rows
                   </td>
                   <td className="tabular-nums-mh px-3 py-3 text-mh-ink">{formatInt(row.unidades_netas)}</td>
                   <td className="tabular-nums-mh px-3 py-3 font-semibold text-mh-ink">{formatArs(row.venta_sin_iva)}</td>
-                  <td className="tabular-nums-mh px-3 py-3 text-mh-ink-muted">
-                    {row.margen_pct === null ? "—" : formatPctPlain(row.margen_pct)}
-                  </td>
+                  {showMargin && (
+                    <td className="tabular-nums-mh px-3 py-3 text-mh-ink-muted">
+                      {row.margen_pct === null ? "—" : formatPctPlain(row.margen_pct)}
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>

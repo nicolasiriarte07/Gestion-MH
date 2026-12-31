@@ -30,7 +30,7 @@ function sumVentaNetaByBucket(rows: IatsiVentaDiaria[], bucket: "dia" | "mes"): 
   return map;
 }
 
-function buildChartBars(
+export function buildChartBars(
   currentRows: IatsiVentaDiaria[],
   compareRows: IatsiVentaDiaria[],
   bucket: "dia" | "mes"

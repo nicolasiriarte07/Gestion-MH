@@ -714,6 +714,35 @@ export type IatsiTopMarca = {
   margen_pct: number | null;
 };
 
+// Equivalentes sin margen/costo de los 3 tipos de arriba, para la
+// pantalla principal de Ventas (abierta a todo el equipo, no solo
+// admin) — ver iatsi_rpc_top_*_equipo en 0057_iatsi_ventas_equipo.sql.
+export type IatsiTopProductoEquipo = {
+  codigo_articulo: string;
+  descripcion: string | null;
+  marca_nombre: string | null;
+  unidades_netas: number;
+  venta_sin_iva: number;
+};
+
+export type IatsiTopCategoriaEquipo = {
+  categoria_nombre: string;
+  unidades_netas: number;
+  venta_sin_iva: number;
+};
+
+export type IatsiTopMarcaEquipo = {
+  marca_nombre: string;
+  unidades_netas: number;
+  venta_sin_iva: number;
+};
+
+export type IatsiVentaUnidadDiaria = {
+  fecha: string;
+  business_unit_id: string | null;
+  unidades_netas: number;
+};
+
 export type IatsiCliente = {
   codigo: string;
   razon_social: string | null;
